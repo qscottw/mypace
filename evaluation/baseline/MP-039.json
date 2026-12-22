@@ -1,0 +1,195 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.6745772378547148,
+      "PREMIUM_BILLING": 0.9999969005582727,
+      "ADDRESS_CHANGE": 0.999998927117538,
+      "CLAIM": 0.9982935749017361,
+      "COMPLAINT": 0.9999859333036349
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.6745772378547148,
+        "token_probability": 0.6745772378547148
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 7.338194195418315e-07,
+        "token_probability": 0.9999969005582727
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 7.734407154916583e-08,
+        "token_probability": 0.999998927117538
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.0017047720965225938,
+        "token_probability": 0.9982935749017361
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 7.889219494052938e-06,
+        "token_probability": 0.9999859333036349
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for getting in touch. You are asking whether your accident cover applies while you are performing aerial silk in Lyon, six shows a week, and whether your contract affects the answer.\n\nAerial performance at height may be treated differently from ordinary travel, so we need to check the terms of your policy and the details of your work before confirming anything. Please send the contract through our secure document channel rather than by email, and include your policy number and the dates of your stay in Lyon.\n\nOnce we have those details, we will review the activity and write back to you with a clear answer.\n\nKind regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Coverage question about upcoming performances in Lyon; no stated date or imminent lapse, so routine action.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks whether accident cover applies while performing aerial silk shows in Lyon, six shows a week, and offers to send the contract if it affects the answer.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 1658,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 207,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 208
+          }
+        },
+        {
+          "latency_ms": 2107,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 203,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 204
+          }
+        },
+        {
+          "latency_ms": 2101,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 192
+          }
+        },
+        {
+          "latency_ms": 2395,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 216,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "total_tokens": 217
+          }
+        },
+        {
+          "latency_ms": 2668,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 199,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 200
+          }
+        },
+        {
+          "latency_ms": 3615,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 208,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 388,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 596
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 213,
+      "latency_ms": 3663,
+      "prompt_tokens": 1404,
+      "total_tokens": 1617
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks whether accident cover applies while performing aerial silk shows in Lyon, six shows a week, and offers to send the contract if it affects the answer.",
+      "summary.must_include.0": "Lyon",
+      "summary.must_include.1": "aerial silk",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "You are asking whether your accident cover applies while you are performing aerial silk in Lyon, six shows a week, and whether your contract affects the answer.",
+      "reply.must_include.0": "Aerial performance at height may be treated differently from ordinary travel, so we need to check the terms of your policy and the details of your work before confirming anything.",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 729,
+          "completion_tokens": 196,
+          "total_tokens": 925,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

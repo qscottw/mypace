@@ -1,0 +1,6 @@
+{
+  "exact": 62, "micro_f1": 85, "macro_f1": 86,
+  "priority": 66, "urgent_recall": 95, "urgent_precision": 29,
+  "summary": 92, "reply": 96, "grounded": 99,
+  "ece": 7, "p95_ms": 5500, "mean_cny": 0.006
+}

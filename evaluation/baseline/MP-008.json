@@ -1,0 +1,234 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9619620415836639,
+      "PREMIUM_BILLING": 0.9999841451646687,
+      "ADDRESS_CHANGE": 0.99997651577105,
+      "CLAIM": 0.9998905658651551,
+      "COMPLAINT": 0.8804274485512107
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.037299310012758755,
+        "token_probability": 0.9619620415836639
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 4.222782814790816e-06,
+        "token_probability": 0.9999841451646687
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 1.3709264005619932e-06,
+        "token_probability": 0.99997651577105
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.9998905658651551,
+        "token_probability": 0.9998905658651551
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.8804274485512107,
+        "token_probability": 0.8804274485512107
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for your correction and for explaining what happened. We have noted that your stay was four days and three nights and that you first attended outpatients before being found a bed that afternoon.\n\nA note from the doctor who referred you upstairs could be helpful, as it may clarify the medical reason for your admission. If the physiotherapist is also willing to provide a note, please include it, even though they saw you on day three. Please send these documents through our secure portal or the secure channel provided in your claim correspondence rather than by email.\n\nOnce received, we will review them together with your claim. If you need help identifying the right secure channel, please let us know and we will guide you.\n\nKind regards,\nClaims Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Routine claim dispute with no stated deadline or imminent harm.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer corrects the admission length to four days and three nights and disputes the claim denial reason that scans and physio could have been outpatient, noting they first went to outpatients. They ask whether a note from the referring doctor would help, mentioning the physio offered one but saw them only on day three.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 3680,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 263
+          }
+        },
+        {
+          "latency_ms": 2068,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 259
+          }
+        },
+        {
+          "latency_ms": 2082,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 247
+          }
+        },
+        {
+          "latency_ms": 3679,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 271,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 272
+          }
+        },
+        {
+          "latency_ms": 2483,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 254,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 255
+          }
+        },
+        {
+          "latency_ms": 5013,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 255,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 465,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 720
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 260,
+      "latency_ms": 5052,
+      "prompt_tokens": 1756,
+      "total_tokens": 2016
+    }
+  },
+  "judge": {
+    "evidence": {
+      "reply.must_address.0": "Thank you for your correction and for explaining what happened",
+      "reply.must_address.1": "A note from the doctor who referred you upstairs could be helpful",
+      "summary.must_address.0": "disputes the claim denial reason",
+      "summary.must_address.1": "ask whether a note from the referring doctor would help",
+      "summary.must_include.0": "four days and three nights",
+      "summary.must_include.1": "first went to outpatients",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_include.0": "four days and three nights",
+      "reply.must_include.1": "clarify the medical reason for your admission",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 895,
+          "completion_tokens": 218,
+          "total_tokens": 1113,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "error": "ValueError",
+        "invalid_quotes": [
+          "reply.must_address.0"
+        ]
+      },
+      {
+        "usage": {
+          "prompt_tokens": 938,
+          "completion_tokens": 191,
+          "total_tokens": 1129,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "invalid_quotes": [
+          "reply.must_address.0",
+          "reply.must_address.1"
+        ],
+        "error": "ValueError"
+      },
+      {
+        "usage": {
+          "prompt_tokens": 702,
+          "completion_tokens": 46,
+          "total_tokens": 748,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

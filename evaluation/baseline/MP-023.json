@@ -1,0 +1,194 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999954700677601,
+      "PREMIUM_BILLING": 0.9999969005582727,
+      "ADDRESS_CHANGE": 0.9999997615814784,
+      "CLAIM": 1.0,
+      "COMPLAINT": 0.9999996423722639
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9999954700677601,
+        "token_probability": 0.9999954700677601
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 4.4508355217969405e-07,
+        "token_probability": 0.9999969005582727
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 3.058572415739953e-08,
+        "token_probability": 0.9999997615814784
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 8.152020714470167e-09,
+        "token_probability": 1.0
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 4.088382697772466e-08,
+        "token_probability": 0.9999996423722639
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for reaching out. Beneficiaries do not generally need to be family members; you can typically name a person of your choosing, subject to the terms of your policy and applicable rules. To confirm what applies to your coverage, please contact us through your secure account portal or call our service line so we can review your policy with you.\n\nKind regards,\nCustomer Support",
+    "priority": "LOW",
+    "priority_reason": "General informational question about beneficiary eligibility; no deadline or risk of harm.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks whether a life insurance beneficiary must be family, wanting to leave something to the chef who helped open their first restaurant.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2757,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 177,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 178
+          }
+        },
+        {
+          "latency_ms": 2039,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 173,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 174
+          }
+        },
+        {
+          "latency_ms": 2397,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 161,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 162
+          }
+        },
+        {
+          "latency_ms": 2272,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 187
+          }
+        },
+        {
+          "latency_ms": 2584,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 169,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 170
+          }
+        },
+        {
+          "latency_ms": 3616,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 141,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 358,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 499
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 146,
+      "latency_ms": 3662,
+      "prompt_tokens": 1224,
+      "total_tokens": 1370
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks whether a life insurance beneficiary must be family",
+      "summary.must_include.0": "wanting to leave something to the chef who helped open their first restaurant",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "Beneficiaries do not generally need to be family members",
+      "reply.must_include.0": "you can typically name a person of your choosing, subject to the terms of your policy and applicable rules",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 623,
+          "completion_tokens": 144,
+          "total_tokens": 767,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

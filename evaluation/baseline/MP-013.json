@@ -1,0 +1,197 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.999006211709606,
+      "PREMIUM_BILLING": 0.9991540918222169,
+      "ADDRESS_CHANGE": 0.9999892711623777,
+      "CLAIM": 0.9988144403318129,
+      "COMPLAINT": 0.8669023990337478
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.999006211709606,
+        "token_probability": 0.999006211709606
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0008341275724556697,
+        "token_probability": 0.9991540918222169
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 8.939665391115953e-06,
+        "token_probability": 0.9999892711623777
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.001183179897279601,
+        "token_probability": 0.9988144403318129
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.8669023990337478,
+        "token_probability": 0.8669023990337478
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for contacting us. I understand you are concerned that the beneficiary form was submitted with ADD selected instead of REPLACE, and you want to correct it before it is processed.\n\nPlease reply to confirm the policy or reference number and the date the form was submitted, without including sensitive details such as full account or identification numbers. We will use that information to locate the form and review the next steps with you. If any information needs secure verification, we will direct you to an appropriate secure channel.\n\nKind regards,\nCustomer Support",
+    "priority": "URGENT",
+    "priority_reason": "Concrete imminent risk of incorrect beneficiary payout if the form is processed before correction.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks to catch a submitted form before processing because ADD was ticked instead of REPLACE, which would give the brother the whole amount instead of the ex-wife.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2184,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 187
+          }
+        },
+        {
+          "latency_ms": 2071,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 182,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 183
+          }
+        },
+        {
+          "latency_ms": 2297,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 170,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 171
+          }
+        },
+        {
+          "latency_ms": 2806,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 195,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 196
+          }
+        },
+        {
+          "latency_ms": 2731,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 179
+          }
+        },
+        {
+          "latency_ms": 3840,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 187,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 554
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 192,
+      "latency_ms": 3886,
+      "prompt_tokens": 1278,
+      "total_tokens": 1470
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks to catch a submitted form before processing because ADD was ticked instead of REPLACE, which would give the brother the whole amount instead of the ex-wife.",
+      "summary.must_include.0": "ADD was ticked instead of REPLACE",
+      "summary.must_include.1": "give the brother the whole amount instead of the ex-wife",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "you want to correct it before it is processed",
+      "reply.must_include.0": "We will use that information to locate the form and review the next steps with you",
+      "reply.must_include.1": "If any information needs secure verification, we will direct you to an appropriate secure channel",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 709,
+          "completion_tokens": 208,
+          "total_tokens": 917,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

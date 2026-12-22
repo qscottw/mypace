@@ -1,0 +1,202 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.995385226395439,
+      "PREMIUM_BILLING": 0.9625981738240107,
+      "ADDRESS_CHANGE": 0.9997679533758232,
+      "CLAIM": 0.9912961722115915,
+      "COMPLAINT": 0.9131809456657481
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.995385226395439,
+        "token_probability": 0.995385226395439
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0373239780351791,
+        "token_probability": 0.9625981738240107
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 7.887496744340837e-06,
+        "token_probability": 0.9997679533758232
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.9912961722115915,
+        "token_probability": 0.9912961722115915
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.08407992584367849,
+        "token_probability": 0.9131809456657481
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for your email, and I am sorry to hear about your surgery and the six weeks away from work.\n\nI have noted your reference H-471 and your questions about whether your current cover includes loss of voice and whether a disability add-on can be added to your life plan with a start date before the operation. I cannot confirm cover, eligibility or start dates by email, so a colleague will need to review this with you through a secure channel. Please do not send medical or other sensitive details by email.\n\nI have also noted your request to cancel tomorrow's 9am call. Please confirm by reply that you would like it cancelled, and let us know a safe way and time to contact you when you feel able to talk.\n\nKind regards,\nCustomer Support",
+    "priority": "URGENT",
+    "priority_reason": "Customer is unable to work for six weeks after surgery and asks to backdate a disability add-on to before the operation, which could affect cover and income protection.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer recovering from surgery with six weeks off work asks whether hospital ref H-471 has been received, whether existing cover includes loss of voice, and whether a disability add-on can start the day before the operation. They also ask to cancel tomorrow's 9am call because they cannot talk.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2735,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 263
+          }
+        },
+        {
+          "latency_ms": 2070,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 259
+          }
+        },
+        {
+          "latency_ms": 2256,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 247
+          }
+        },
+        {
+          "latency_ms": 2517,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 271,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 272
+          }
+        },
+        {
+          "latency_ms": 2410,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 254,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 255
+          }
+        },
+        {
+          "latency_ms": 4119,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 277,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 443,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 720
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 282,
+      "latency_ms": 4168,
+      "prompt_tokens": 1734,
+      "total_tokens": 2016
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "asks whether hospital ref H-471 has been received, whether existing cover includes loss of voice",
+      "summary.must_address.1": "whether a disability add-on can start the day before the operation",
+      "summary.must_address.2": "They also ask to cancel tomorrow's 9am call",
+      "summary.must_include.0": "recovering from surgery with six weeks off work",
+      "summary.must_include.1": "",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "I have noted your reference H-471 and your questions about whether your current cover includes loss of voice",
+      "reply.must_address.1": "whether a disability add-on can be added to your life plan with a start date before the operation",
+      "reply.must_address.2": "I have also noted your request to cancel tomorrow's 9am call",
+      "reply.must_include.0": "Please do not send medical or other sensitive details by email",
+      "reply.must_include.1": "whether your current cover includes loss of voice and whether a disability add-on can be added",
+      "reply.must_include.2": "I have also noted your request to cancel tomorrow's 9am call",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 80.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 932,
+          "completion_tokens": 312,
+          "total_tokens": 1244,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

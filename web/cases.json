@@ -1,0 +1,579 @@
+[
+  {
+    "id": "MP-001",
+    "subject": "Where to send my post",
+    "text": "Hi Jo,\n\nI’ve got a bit of a gap between flats. Eight months, actually. The show goes on the road on Monday and I’ve given up my lease rather than pay rent on an empty place. I’ll be staying in a different hotel pretty much every fortnight.\n\nMy manager says I can use the office for anything that needs opening. There’s someone there to sign during the day and they send a bag out to us on Fridays. The address I’ve entered on the change form is the office one.\n\nI got as far as the declaration and stopped. It asks me to confirm that I live at the address above. I don’t. I thought I’d ticked the box for post only, but when I go back a page both boxes are ticked and one is greyed out.\n\nIs there another form for a temporary mailing address? I’d like the office to get my letters from Monday until the end of August. I don’t have a permanent place lined up for when we get back, so please don’t set it to switch back to the flat automatically. Somebody else will be living there by then.\n\nCheers,\nKit",
+    "sender": "customer-001@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "ADDRESS_CHANGE"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-002",
+    "subject": "Lens allowance — two claims",
+    "text": "Morning,\n\nI'm trying to reconcile two payments for my cataract operations. I did the right eye in May and the left in July. Separate claims, same surgeon, same price.\n\nWhat threw me was that I got exactly $3,000 less than I paid each time. I thought it was an excess until I read the line about the lens. The clinic billed $5,000 per lens and the statement shows $2,000. Is that the most you pay for any lens or is it because I picked the ones you can read with as well?\n\nIf it's the latter, please send me the wording that says so. My wife has her appointment next month and we’d like to know before she chooses.\n\nK. Yip",
+    "sender": "customer-002@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-003",
+    "subject": "yesterday's payment",
+    "text": "back on land now. missed the premium yesterday when they extended my shift offshore. do you try the account again or shall i pay it myself?",
+    "sender": "customer-003@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-004",
+    "subject": "Please keep the recording",
+    "text": "There’s a bit near the end of the call where I asked what would happen if we both died together. That’s the bit I particularly want you to listen to. I remember the man having to go away and check something and I remember my husband laughing at me for asking such a gloomy question over breakfast.\n\nWe were replacing life cover we’d had through work. I’d just gone self-employed and we wanted our boys to have enough to stay in the flat if anything happened to us. I asked about illness too. In my recollection the figure he gave me for a death from natural causes was the same as for an accident.\n\nTwo years on, our eldest is doing a project on household budgets of all things, and he’s spotted the word “accident” on both schedules. I rang your office on Monday. The woman I spoke to said the amount I quoted was only payable for accidental death. She offered to send the schedules again.\n\nI have the schedules. What I want is for someone to go back to what we actually asked for and tell me how we ended up with these two plans. We’ve priced up replacing them now and it’s a fair bit more each month. Would you consider that extra cost as part of my complaint?\n\nPlease leave both plans running while you look into it. My husband is away and I haven’t had a chance to discuss any cancellation with him.",
+    "sender": "customer-004@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "COMPLAINT",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-005",
+    "subject": "Baby girl :)",
+    "text": "We had her on Sunday! Can I put her on my life policy now or do I need to wait till we’ve registered her name?",
+    "sender": "customer-005@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "POLICY_QUERY"
+    ],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-006",
+    "subject": "I have never lived at Flat 9C",
+    "text": "Please take 9C off my records today. The sale fell through before we even got the keys.\n\nThe estate agent just sent me a photo of an envelope with my full name and your logo on it. The people who did buy the place move in tomorrow. I don’t know what else has gone there. Your branch says a second envelope is due to go out this afternoon.\n\nCan you tell me what you’ve posted since February and stop anything else going out until I give you the right details? I’m also worried that the life cover on my mortgage might be tied to a flat I never bought.",
+    "sender": "customer-006@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "ADDRESS_CHANGE",
+      "POLICY_QUERY"
+    ],
+    "priority": "URGENT"
+  },
+  {
+    "id": "MP-007",
+    "subject": "William’s policy",
+    "text": "I pay for my grandson’s insurance, have done since he was at school. He’s married now. Just tell me if his wife is down for the money and put 30% aside for my daughter.\n\nHe doesn’t know I’m writing and I’d rather keep it that way. You can see the payments come from me.",
+    "sender": "customer-007@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-008",
+    "subject": "About the admission",
+    "text": "Correction to my email below — I was there FOUR DAYS, three nights. The bill is right.\n\nI went to outpatients because I’d lost feeling down my left arm. They found me a bed that afternoon. Now the reason given for declining my claim is that the scans and physio could have been done as an outpatient. That was where I went in the first place!\n\nWould a note from the doctor who sent me upstairs make any difference? The physio has offered to write one but she only saw me on day three.",
+    "sender": "customer-008@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-009",
+    "subject": "Standing instructions",
+    "text": "Can my company pay my personal life premiums?",
+    "sender": "customer-009@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-010",
+    "subject": "Review pack only arrived this morning",
+    "text": "Cover now: HK$800,000\nMonthly debit now: HK$920\nMonthly debit to keep the same cover: HK$1,670\n\nThe letter is dated the 3rd. It came today, the 19th, and you want my choice by noon TOMORROW.\n\nI can’t get my adviser until Monday. What happens if you don’t hear from me by noon? I want the calculation behind that increase and a few more days to decide. Please don’t treat this email as my agreement to the higher debit.",
+    "sender": "customer-010@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "priority": "URGENT"
+  },
+  {
+    "id": "MP-011",
+    "subject": "Re: claim lodged yesterday",
+    "text": "One thing I forgot yesterday. Been living with my daughter since April. Please change my postal address. Has the claim letter already gone out?",
+    "sender": "customer-011@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "ADDRESS_CHANGE",
+      "CLAIM"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-012",
+    "subject": "The scan you asked about",
+    "text": "Dear Ms Lee,\n\nIt took me a while to reply because the clinic has moved twice. My sister-in-law eventually got the report at the new premises. I’ve attached the Chinese copy and the translation. The date across the top is when they printed it for her last week. The examination itself was in 2012.\n\nMy husband and I didn’t meet until 2015. All I can tell you about that visit is what his sister remembers. She went with him and says he left thinking there was nothing he needed to do. On the translation I can see a line recommending another scan. I can’t tell whether he ever went back for it.\n\nIn your letter you say the kidney findings should have been mentioned when he took out the policy in 2018. He died two years later of a brain haemorrhage. I’ve since taken the report to a kidney specialist who thinks these might have been simple cysts. He’s written a short opinion, which I’m sending as well. He never treated my husband.\n\nCould you put both documents to the person who turned down the claim? I’d like to understand what you would have done differently in 2018 if you’d had that report. And if there’s a particular question you think he answered wrongly, could I see how it was worded back then?\n\nYours sincerely,\nMay",
+    "sender": "customer-012@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-013",
+    "subject": "Wrong box ticked",
+    "text": "I ticked ADD. Should’ve ticked REPLACE. My brother gets the whole amount instead of my ex-wife. Can you catch the form before it goes through?",
+    "sender": "customer-013@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-014",
+    "subject": "Pago desde España / life cover",
+    "text": "Hola, the form still won’t take my Spanish IBAN. Can I pay this month by transfer while you sort out the direct debit?",
+    "sender": "customer-014@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-015",
+    "subject": "teeth",
+    "text": "Dad says wisdom teeth come under dental. Dentist says hospital if I’m put under. Which bit of our family plan should I read?",
+    "sender": "customer-015@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "POLICY_QUERY"
+    ],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-016",
+    "subject": "Same clinic, same laser",
+    "text": "Four laser sessions paid, next six declined. Same child, same clinic. Is there a limit or did the six identical receipt dates cause a duplicate flag?",
+    "sender": "customer-016@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-017",
+    "subject": "Two dates",
+    "text": "Tomorrow — premium due. We’re short after my husband’s trip to A&E. Can we pay on the 15th when I get paid, without a fee?\n\nNext month — moving on the 1st. Please leave the mailing address alone till then.\n\nPayment question first please, if possible.",
+    "sender": "customer-017@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-018",
+    "subject": "Sorting out Mum’s papers",
+    "text": "Mum kept everything in an old biscuit tin. Receipts, renewal notices, even the envelopes. I have one of your birthday cards from the year you say she was no longer covered.\n\nWhen she tried to claim last spring she was told the plan had stopped some years before. She asked me to find the letter telling her that. I never did. She’s since died and I’m dealing with her estate.\n\nI know a birthday card doesn’t prove she was insured. What I’m trying to establish is whether she was ever told the payments had stopped and given a chance to put it right. I’d like to complain about the lack of warning. Could you review the refused claim and check what notices went out, when and to which address? Let me know what you need from me as executor before you can release copies.",
+    "sender": "customer-018@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "COMPLAINT",
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-019",
+    "subject": "email only",
+    "text": "Please switch my login email. Old work inbox closed.",
+    "sender": "customer-019@example.com",
+    "receiver": "support@mypace.example",
+    "label": [],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-020",
+    "subject": "Diagnosis on the acknowledgment",
+    "text": "It’s NMOSD. I only picked MS because your claim form made me choose something. Can you correct it before assessment?",
+    "sender": "customer-020@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-021",
+    "subject": "Grandad’s birthday gift to me",
+    "text": "so i turned 18 and grandad handed me this folder and said it's all mine to look after now. gran is still on the life insurance and she's been gone two years.\n\ncan you send me his list of beneficiaries and switch the verification texts to my mobile? we both moved out of the old place but we don't live together. would save me having to go over there every time a code comes through.",
+    "sender": "customer-021@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-022",
+    "subject": "Transfer trace needed before close of business",
+    "text": "My bank in Lisbon shows the transfer as completed on Monday. Your reminder this afternoon says the annual premium is still outstanding and the last day to pay is today.\n\nThe reference on my receipt ends 81. My policy ends 18. I think I’ve transposed the digits.\n\nPlease see if the payment can be traced today. If I pay by card as well, how would I get the extra payment back if the transfer turns up?",
+    "sender": "customer-022@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING"
+    ],
+    "priority": "URGENT"
+  },
+  {
+    "id": "MP-023",
+    "subject": "Odd question on my lunch break",
+    "text": "Does a beneficiary have to be family? I’d like to leave something to the chef who helped me open my first place.",
+    "sender": "customer-023@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "POLICY_QUERY"
+    ],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-024",
+    "subject": "That liver biopsy wasn’t mine",
+    "text": "I realise how this is going to sound. My father used my medical card when he was visiting and had to go into hospital. The ten days in the liver unit and the biopsy are his. They’re showing under my name.\n\nI wrote to you about it the week my cover started. I’ve still got the sent email, although I can’t find a reply. When I claimed for breast cancer in March I was asked for follow-up records from that liver admission.\n\nI can’t supply follow-up records for a procedure I didn’t have. Can someone check for my earlier disclosure and tell me how to get the two histories separated? I’d prefer not to send Dad’s entire medical file by email.",
+    "sender": "customer-024@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-025",
+    "subject": "All three, please",
+    "text": "Dear Daisy,\n\nRe your query “which policy” — all three please. I gave the new address to the lady at the branch when I moved next door to my granddaughter. One envelope came here and two went to the old building. The caretaker there is very good but he’s finishing up on Friday.\n\nFor clarity, the flat number is 12B. My granddaughter is in 12A. If you see her address anywhere on my form it’s because she filled in the part for emergency contact.\n\nShe’s expecting twins. Once they arrive I’d like to know how soon I can put them down on the life policy. Just the life one for that part!\n\nBest wishes,\nMrs Poon",
+    "sender": "customer-025@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "ADDRESS_CHANGE",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-026",
+    "subject": "Those two payments are both hers",
+    "text": "I owe the lady on the phone an apology. I was quite sharp with her when she said she couldn’t see anything coming in for my life insurance. I had the bank app open in front of me and there were two payments to you every month, plain as day.\n\nWe’ve dug out the old statements tonight. There used to be five.\n\nWhen we switched banks I gave you the new details for everything coming out of our joint account. At the time I was paying for my partner’s two plans and my three. She’s matched both of the payments we can still see to her own policy numbers. That leaves my term cover, the one with disability benefit and the income plan unaccounted for.\n\nI don’t know when the other three stopped. We moved the account just before I went part time so there were all sorts of changes going through and I missed it. I’ve had no letter that I can remember. We’ve lived here the whole time.\n\nI want this logged as a complaint about how the bank change was handled. Please give me a separate answer for each of my three plans showing the last premium received and whether I’m covered today. If any have stopped, what would it take to get them back on the original terms?\n\nLeave my partner’s payments exactly as they are. It took us all evening to work this out and I don’t want to create another problem for her.",
+    "sender": "customer-026@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "COMPLAINT",
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-027",
+    "subject": "To the guy in Cusco",
+    "text": "You again. What an absolute clown. I’m going to fill your inbox with this every day until you quit.",
+    "sender": "customer-027@example.com",
+    "receiver": "support@mypace.example",
+    "label": [],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-028",
+    "subject": "Email only for now",
+    "text": "Writing this from recovery. They’ve told me six weeks without singing, which is six weeks without work.\n\nThe hospital gave me ref H-471. Has anything come through on that yet? I also want to know if the cover I already pay for includes loss of voice.\n\nMy doctor mentioned a disability add-on. Could you put that on the life plan with a start date the day BEFORE the operation so this spell off work counts?\n\nI know I booked a call for tomorrow at nine. Please cancel it. Can’t talk.",
+    "sender": "customer-028@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-029",
+    "subject": "The little red book",
+    "text": "I’m sending the pages of my son’s growth record again, this time in colour. The two lines looked like one on the photocopy. The red one is his weight and the black one is the printed curve.\n\nYou asked why we answered no to the question about developmental problems when we bought the cover around his first birthday. At eight months my wife had mentioned at clinic that sometimes he didn’t turn when she called his name. We also asked if he was too small. What I took away from that visit was that he was following his own curve and we should carry on bringing him for the usual checks. We put his exact height and weight on the application. I measured him twice on the kitchen floor because the space on the form said centimetres.\n\nIt was about six months after the policy started that the centre gave us the autism diagnosis. Your letter about the early stage benefit puts the clinic visit and the diagnosis in the same paragraph and I’m worried they’re being treated as the same thing.\n\nCould you review the decision with the dates on these pages in mind? If you need the clinic to explain what we were told at eight months, please let me know what question you want them to answer. They charge for a report and I’d rather get the right one first time.",
+    "sender": "customer-029@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-030",
+    "subject": "Pls hold renewal letter",
+    "text": "Moved out yesterday. Pls don’t post the premium notice to my old place. Where can I enter the new address securely?",
+    "sender": "customer-030@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "ADDRESS_CHANGE"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-031",
+    "subject": "Silver anniversary",
+    "text": "Twenty-five years with you this winter. Do premiums get any cheaper for long service or do I just get a calendar again?",
+    "sender": "customer-031@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-032",
+    "subject": "Can you show me where I opted in?",
+    "text": "I went looking for my mortgage discharge papers and came across a life insurance schedule with the original loan amount on it. This is the first I’ve heard of a separate policy.\n\nI remember the broker asking what would happen to the mortgage if I died. I thought that was part of the loan interview. I don’t recall saying yes to buying anything.\n\nPlease investigate how it was sold to me and send me the record of my consent. Has the bank been taking a separate premium all this time? If so, I’d like a breakdown by year.",
+    "sender": "customer-032@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "COMPLAINT",
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-033",
+    "subject": "Can I start this from the ward?",
+    "text": "My husband had a heart attack yesterday. Admissions need a payment guarantee by 2 pm today or I have to find the deposit myself.\n\nAll our papers are at home and a pipe burst while we were here. I’ve got a photo of his medical card on my phone. Is that enough to get the hospital claim started? Please tell me who the ward should contact now.",
+    "sender": "customer-033@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM"
+    ],
+    "priority": "URGENT"
+  },
+  {
+    "id": "MP-034",
+    "subject": "Re: re:",
+    "text": "thurs fri thurs ????? asdf asdf",
+    "sender": "customer-034@example.com",
+    "receiver": "support@mypace.example",
+    "label": [],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-035",
+    "subject": "What did you compare my bill with?",
+    "text": "I’m challenging the amount allowed for the surgeon. I’ve no issue with the room charge.\n\nMy bill was $64,000 all up. Of that, $9,000 was the room. You’ve reduced the doctor’s part from $55,000 to $15,000 on the grounds that this is the usual charge. Usual for how many?\n\nThey removed several hundred little growths over my neck, back and face in that sitting. The receptionist said the code on the receipt is the same one they use if you have a single wart taken off your finger.\n\nWould you check whether the number treated was taken into account and give me the basis for the figure you used? I can get an itemised treatment sheet if that’s what’s missing.",
+    "sender": "customer-035@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-036",
+    "subject": "Nomination percentages",
+    "text": "Thanks for sending the illustration. The total is right. The names against the numbers are wrong.\n\nHere’s what I sent on Tuesday:\n> Take 15 from my wife's 80 for my nephew. Leave my son's 20 where it is.\n\nWhat came back on Wednesday:\n> Spouse 65% / Son 15% / Nephew 20%\n\nYou can see how it happened. The boys have the same surname and their initials are the same too. My son is the older one. The nephew is the one whose passport copy I had to resend because I’d cropped the bottom off it.\n\nPlease redo the illustration with my wife at 65%, my son at 20% and my nephew at 15%. I’m travelling and I can only open the preview on my phone. Is that preview what’s actually on file now, or do you wait for me to sign? If you’re waiting, please withdraw the link you sent on Wednesday so nobody signs the wrong one by mistake.",
+    "sender": "customer-036@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-037",
+    "subject": "Before I sign the maturity form",
+    "text": "Dear Sir or Madam,\n\nI have had this endowment since my first job. It has been through so many changes of company name that I had to lay the letters out by date to make sense of the figures you sent me.\n\nI moved in 2009. There is a letter from the previous company thanking me for the new address, followed a few months later by a statement sent here. That is why I was surprised when your colleague read out my old address on the phone yesterday. She said that was where the missed payment letters had gone.\n\nThe maturity calculation shows no contributions from September 2010. I can't get bank statements that far back through the app. I can see a regular payment to a company with a very similar name on a later statement, but I also had a small pension with them. I can't honestly say which it was for.\n\nWhat I am disputing at this stage is the calculation. I can follow the line for unpaid premiums. The next two figures appear to be a deduction for the growth those premiums might have earned and a charge for administering the policy. I would like those explained separately, including the dates and rates used. I'd also like you to look into why the address I gave you seems to have disappeared and make sure the maturity cheque doesn't go to my old flat.\n\nThe form asks me to sign in full and final settlement. If I return the bank details page on its own, can you release the amount we agree on while the rest is looked at? I am not accepting the quoted total by sending you this email.\n\nYours faithfully,\nC. Lau",
+    "sender": "customer-037@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "COMPLAINT",
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-038",
+    "subject": "Field season",
+    "text": "Can I register a satellite phone for three months?",
+    "sender": "customer-038@example.com",
+    "receiver": "support@mypace.example",
+    "label": [],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-039",
+    "subject": "Does touring count as work abroad?",
+    "text": "The travel page says I’m covered in Europe. I’ll be hanging from a silk ten metres above a stage in Lyon, six shows a week. Does my accident cover apply while I’m actually performing? Happy to send the contract if it makes a difference.",
+    "sender": "customer-039@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "POLICY_QUERY"
+    ],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-040",
+    "subject": "Please replace my earlier list of invoices",
+    "text": "I got one thing wrong in the email I sent on Monday. The pharmacy bill from the day my wife came home was paid. I was looking at the first statement, before the adjustment. Please cross that one off.\n\nThere are still two courses of treatment I want reviewed. On the statement they look like four separate items because the hospital billed each drug separately. The doctor used the first pair together and later switched to the second pair. I’ve put a pencil mark beside the four lines on the copy I’m sending. Everything else on those pages has been settled as far as I can tell.\n\nWhen we met the oncologist he was quite frank with us. The first treatment had stopped working and there was very little in the way of a standard next step. My wife asked him whether there was anything that might give her a bit more time at home. He talked us through what he’d tried in similar circumstances and what the side effects might be. She took a few days to think about it. We even went back with a written list of questions because she was worried she’d be too tired to see the grandchildren.\n\nThe phrase in your letter that has upset me is “experimental treatment”. We knew there was no guarantee it would work. We didn’t understand her to be taking part in an experiment. When I rang to ask about it I was told the combinations weren’t in a set of guidelines. I asked which guidelines and was sent a link to the general claims page.\n\nMy wife died in October. The hospital has agreed to hold the balance for another month while I try to sort this out. Her doctor is willing to write to you about why he used those particular combinations. He has asked whether you need one report covering both or a separate explanation for each.\n\nThere’s another letter in the same envelope about the follow-up scan in September. My daughter has already dealt with that separately and she has the receipt for it. I’m mentioning it because the reference number at the top is almost identical. The one I’m writing about ends in 06, not 60.\n\nWould you let me know what you need from him, identify the exclusion you’re relying on and have the two courses reviewed together? I really would prefer a written answer this time. Trying to match the names of the medicines over the phone was very difficult.",
+    "sender": "customer-040@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "COMPLAINT",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-041",
+    "subject": "Receipt for 1,850?",
+    "text": "HK$1,850 paid by my assistant last week. Received?",
+    "sender": "customer-041@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-042",
+    "subject": "Day 13",
+    "text": "According to the breakdown the first twelve days in hospital were covered in full. What changed on day thirteen?\n\nI was still having the wound dressed every day. They were adjusting the pain medicine most mornings and at that point I needed two people to get me from the bed into a chair. My first chemo was on day eight. The next one was three weeks later. I think the gap between those two entries on the chemo sheet makes it look as if I was just waiting around for the next dose.\n\nI’m disputing that cut-off. Would you reconsider the rest of the stay using the nursing notes and the pain team's chart? I can request those from records. Please tell me the dates you need before I pay for copies.",
+    "sender": "customer-042@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-043",
+    "subject": "March admission / staying with my sister",
+    "text": "Typing left handed so bear with me.\n\nBike accident on the 12th. In hospital till the 18th. I put 17th on the claim because that was when they said I could go, but they kept me overnight. Do I need to start over or can you correct it from the discharge slip?\n\nSend any post to my sister’s for now please. I’m sleeping on her sofa till I can manage the stairs at home. It’s a mailing change only. I’ll send the address through the app if you tell me where.\n\nAlso the debit on the 25th. Any chance of pushing that back three weeks? No shifts means no pay this month.",
+    "sender": "customer-043@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "ADDRESS_CHANGE",
+      "PREMIUM_BILLING"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-044",
+    "subject": "There is no biopsy report",
+    "text": "You’ve asked twice now for the result of a needle biopsy on my thyroid. I can’t send you one. The scan centre suggested it, but I opted for repeat ultrasounds. I never had the needle test.\n\nI’m appealing the refusal of my breast cancer claim. Please check whether the decision was based on the suggestion in the report or on an assumption that a biopsy took place. I have the later scans if they’re relevant.",
+    "sender": "customer-044@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-045",
+    "subject": "Still taking money for Ben",
+    "text": "Ben was my brother. He left me the farm and I’ve taken over the bills, which is how I spotted another medical premium going out after he died.\n\nHis life claim has gone quiet. The solicitor is handling that for the estate. I’m only trying to stop the monthly charge and find out where to send proof of death. Can I do that myself or does it have to go through her too?",
+    "sender": "customer-045@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-046",
+    "subject": "Moving on the 15th",
+    "text": "I hand back the keys on the 15th but we can’t get into the new flat until the 22nd. Could you hold my mail for that week and use the new address from the 22nd? I can collect anything time-sensitive from the branch.",
+    "sender": "customer-046@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "ADDRESS_CHANGE"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-047",
+    "subject": "For the attention of the team dealing with policies in trust",
+    "text": "I am one of three trustees. We meet once a year and I prepare the figures for the meeting. In copying the sum assured from your latest statement I thought at first that I had missed a zero.\n\nThe premium in our cash book has barely moved. The amount payable on death, however, is now less than half the figure in the last schedule we hold. Your colleague referred to a series of reviews. The only papers I can find under that heading are invitations to meet an adviser, which is rather a different thing.\n\nOne of the original trustees retired some years ago. The remaining two of us have checked our files and neither has a notice offering us a choice between paying more and accepting a lower sum. I have yet to hear back from the replacement trustee.\n\nI wish to raise a formal complaint about the missing notices. Please investigate where they went. For each review I would like the date, the sum before and after it, the alternatives offered and the name or capacity of the person to whom the notice was addressed. If you require a joint request from all three current trustees, send me the form and I will circulate it before we meet.\n\nI have no mandate to agree to an increase in premiums. This is a request for the history and an explanation of the reduction.\n\nR. Ho\nTrustee",
+    "sender": "customer-047@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "COMPLAINT",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL"
+  },
+  {
+    "id": "MP-048",
+    "subject": "LAST CHANCE — fill your studio in 7 days",
+    "text": "Dance teachers! Get 500 local leads delivered to your inbox for one low price. Reply YES for our free demo. Forward this offer to three studios and get your first month FREE!!!",
+    "sender": "customer-048@example.com",
+    "receiver": "support@mypace.example",
+    "label": [],
+    "priority": "LOW"
+  },
+  {
+    "id": "MP-049",
+    "subject": "Which of you is collecting this?",
+    "text": "The broker’s shop shut in June. I kept the standing arrangement in place as instructed. October went by without a debit and now November’s missing as well.\n\nI’ve just found two reminders in an email account I stopped using when I retired. The second says my cover ends at midnight tonight unless I pay. I rang the number at the bottom and got a recording saying the office has closed permanently.\n\nI need a way to pay both months TODAY. Who is looking after this policy now? Please also log a complaint about sending me to a dead number when you’re about to cut off my cover.",
+    "sender": "customer-049@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING",
+      "COMPLAINT",
+      "POLICY_QUERY"
+    ],
+    "priority": "URGENT"
+  },
+  {
+    "id": "MP-050",
+    "subject": "I think I confused the young man yesterday",
+    "text": "He was very patient. I kept saying fifty when I meant fifty thousand and at one point I had my husband’s papers in front of me instead of mine. I said I would put it in writing.\n\nMy husband died last month. On my own life policy his name is still in the box for who gets the money. I want my granddaughter there instead. She has the same first name as her mother so please send me a fresh form and I’ll put her full details on it myself.\n\nThe amount on my certificate is $100,000. I asked yesterday what it would cost me each month to keep $50,000. Since then my son has offered to help with the difference if I keep the full amount. I’d like to see both prices on paper before I decide. Please leave the hundred thousand alone for now. There used to be something extra if I died in an accident. Would that stay on at the lower amount? I can’t find it on the little slip that came with the renewal.\n\nMy neighbour says she gets a cheaper rate because of her age. I’m 94 so do ask about that for me when you work out the two prices.\n\nOne more thing. The payment is three days late. I thought I had until the renewal on the 15th next month but my son has just read me a separate notice that says the last day to put this right is tomorrow. The account you used to take it from was closed after the funeral. Can I pay at the counter first thing in the morning? Please answer that bit today if you can. The rest can wait.",
+    "sender": "customer-050@example.com",
+    "receiver": "support@mypace.example",
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "priority": "URGENT"
+  }
+]

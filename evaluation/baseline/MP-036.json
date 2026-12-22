@@ -1,0 +1,198 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9993128776251148,
+      "PREMIUM_BILLING": 0.9992362138332626,
+      "ADDRESS_CHANGE": 0.9999823570243526,
+      "CLAIM": 0.9999953508594073,
+      "COMPLAINT": 0.9993928670662802
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9993128776251148,
+        "token_probability": 0.9993128776251148
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0006404575269504427,
+        "token_probability": 0.9992362138332626
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 2.9022678196266544e-06,
+        "token_probability": 0.9999823570243526
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 1.4694405959830618e-06,
+        "token_probability": 0.9999953508594073
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9993928670662802,
+        "token_probability": 0.9993928670662802
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for flagging the error in the nomination percentages. I understand the correct split should be Spouse 65%, Son 20% and Nephew 15%, and that the mix-up arose from the shared surname and initials.\n\nI will arrange for the illustration to be reviewed and corrected. Regarding your question about the preview, I am unable to confirm from here whether it reflects the current file or is awaiting your signature, so I will have this checked and clarify the position to you.\n\nI have also noted your request to withdraw the link sent on Wednesday so that the incorrect version cannot be signed. Please do not sign the existing link in the meantime.\n\nAs you are travelling and limited to your phone, we will keep any next steps simple. For anything requiring identity or sensitive details, we will direct you to a secure channel rather than email.\n\nKind regards,\nCustomer Support",
+    "priority": "URGENT",
+    "priority_reason": "Wrong nomination percentages are live in a preview link that could be signed, risking incorrect beneficiary allocation.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks to correct the illustration to Spouse 65%, Son 20% and Nephew 15%, and to confirm whether the phone preview reflects the file or awaits signature. If signature is pending, withdraw Wednesday's link to prevent signing the wrong version.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2462,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 368,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 369
+          }
+        },
+        {
+          "latency_ms": 2069,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 364,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 365
+          }
+        },
+        {
+          "latency_ms": 3022,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 352,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 353
+          }
+        },
+        {
+          "latency_ms": 2068,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 377,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "total_tokens": 378
+          }
+        },
+        {
+          "latency_ms": 3480,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 360,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 361
+          }
+        },
+        {
+          "latency_ms": 4471,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 281,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 549,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 830
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 286,
+      "latency_ms": 4511,
+      "prompt_tokens": 2370,
+      "total_tokens": 2656
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks to correct the illustration to Spouse 65%, Son 20% and Nephew 15%",
+      "summary.must_address.1": "confirm whether the phone preview reflects the file or awaits signature. If signature is pending, withdraw Wednesday's link",
+      "summary.must_include.0": "Spouse 65%, Son 20% and Nephew 15%",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "the correct split should be Spouse 65%, Son 20% and Nephew 15%",
+      "reply.must_address.1": "I have also noted your request to withdraw the link sent on Wednesday",
+      "reply.must_include.0": "the correct split should be Spouse 65%, Son 20% and Nephew 15%",
+      "reply.must_include.1": "I will have this checked and clarify the position to you",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 1013,
+          "completion_tokens": 244,
+          "total_tokens": 1257,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

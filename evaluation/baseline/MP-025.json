@@ -1,0 +1,199 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "ADDRESS_CHANGE"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9939225592100042,
+      "PREMIUM_BILLING": 0.9525227544644695,
+      "ADDRESS_CHANGE": 0.8518265551540426,
+      "CLAIM": 0.9997361302491462,
+      "COMPLAINT": 0.999800364305984
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9939225592100042,
+        "token_probability": 0.9939225592100042
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.04742331920844673,
+        "token_probability": 0.9525227544644695
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "p_yes": 0.8518265551540426,
+        "token_probability": 0.8518265551540426
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.00026118955032221623,
+        "token_probability": 0.9997361302491462
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.00017952441942350932,
+        "token_probability": 0.999800364305984
+      }
+    },
+    "draft_reply": "Dear Mrs Poon,\n\nThank you for your email. I understand you would like all three policies updated to your new address at flat 12B, and that the 12A address belongs to your granddaughter as your emergency contact, not you.\n\nTo update your address securely, please contact us through your online account or call our customer service line so we can verify your identity before making any changes. Please do not send identity documents by email.\n\nRegarding your granddaughter's twins, I am unable to confirm eligibility or timing by email. Once they arrive, please contact us and we can explain the options for adding them to the life policy only.\n\nIf the caretaker at the old building is leaving on Friday, you may wish to ask him to hold or forward any post until the address update is completed.\n\nKind regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Address correction and policy information request; caretaker leaving Friday adds mild time pressure but no imminent harm or lapse.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Mrs Poon asks that all three policies use her new address, flat 12B, and that her granddaughter's 12A address not be mistaken for hers. She also asks how soon newborn twins can be added to the life policy only.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2028,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 303,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 304
+          }
+        },
+        {
+          "latency_ms": 2972,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 299,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 300
+          }
+        },
+        {
+          "latency_ms": 2028,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 287,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 288
+          }
+        },
+        {
+          "latency_ms": 2119,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 313
+          }
+        },
+        {
+          "latency_ms": 1685,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 295,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 296
+          }
+        },
+        {
+          "latency_ms": 3841,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 268,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 484,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 752
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 273,
+      "latency_ms": 3881,
+      "prompt_tokens": 1980,
+      "total_tokens": 2253
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "all three policies use her new address, flat 12B",
+      "summary.must_address.1": "how soon newborn twins can be added to the life policy only",
+      "summary.must_include.0": "flat 12B, and that her granddaughter's 12A address not be mistaken for hers",
+      "summary.must_include.1": "newborn twins",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "all three policies updated to your new address at flat 12B",
+      "reply.must_address.1": "Once they arrive, please contact us and we can explain the options for adding them to the life policy only",
+      "reply.must_include.0": "the 12A address belongs to your granddaughter as your emergency contact, not you",
+      "reply.must_include.1": "adding them to the life policy only",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 944,
+          "completion_tokens": 237,
+          "total_tokens": 1181,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

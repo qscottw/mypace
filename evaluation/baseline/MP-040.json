@@ -1,0 +1,205 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.7052818208142158,
+      "PREMIUM_BILLING": 0.9993369210340853,
+      "ADDRESS_CHANGE": 0.9999971389852362,
+      "CLAIM": 0.999882831004823,
+      "COMPLAINT": 0.9977943897912169
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.7052818208142158,
+        "token_probability": 0.7052818208142158
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0005414071687883812,
+        "token_probability": 0.9993369210340853
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 4.691155074157667e-08,
+        "token_probability": 0.9999971389852362
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.999882831004823,
+        "token_probability": 0.999882831004823
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9977943897912169,
+        "token_probability": 0.9977943897912169
+      }
+    },
+    "draft_reply": "Dear Mr. [Name],\n\nThank you for your email and please accept my sincere condolences on the loss of your wife.\n\nI have noted your correction: the pharmacy bill from the day your wife came home was paid and should be removed from the earlier list. I have also noted that the four statement lines relate to two treatment courses, and that the reference number you are writing about ends in 06, not 60; the September follow-up scan is being handled separately by your daughter.\n\nTo review the two courses together, please ask the doctor to write to us. A single report covering both courses, explaining why he used those particular combinations, would be sufficient, though he is welcome to send separate explanations if he prefers. Please do not send medical details by email; we can arrange a secure way for him to provide the report.\n\nI understand your concern about the phrase \"experimental treatment\" and your request to identify the exclusion we are relying on. I will arrange for a written response setting out the specific exclusion and the review outcome. I cannot confirm the outcome or any timeline here, but I note the hospital has agreed to hold the balance for one month and will treat this as time-sensitive.\n\nYours sincerely,\n[Name]\nLife Insurance Support Team",
+    "priority": "URGENT",
+    "priority_reason": "Hospital has agreed to hold the balance for only one more month, creating a real deadline for the disputed claims review.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks to remove a paid pharmacy bill from his earlier invoice list and have two treatment courses reviewed together, with the doctor ready to explain the drug combinations. He disputes the \"experimental treatment\" exclusion, requests the specific exclusion in writing, and notes the hospital will hold the balance for one month.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2602,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 641,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 642
+          }
+        },
+        {
+          "latency_ms": 1939,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 637,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 638
+          }
+        },
+        {
+          "latency_ms": 2585,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 625,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 626
+          }
+        },
+        {
+          "latency_ms": 2037,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 650,
+            "prompt_tokens_details": {
+              "cache_creation_input_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 128
+            },
+            "total_tokens": 651
+          }
+        },
+        {
+          "latency_ms": 2259,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 633,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 634
+          }
+        },
+        {
+          "latency_ms": 5056,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 368,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 822,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 1190
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 373,
+      "latency_ms": 5099,
+      "prompt_tokens": 4008,
+      "total_tokens": 4381
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "have two treatment courses reviewed together",
+      "summary.must_address.1": "requests the specific exclusion in writing",
+      "summary.must_include.0": "remove a paid pharmacy bill",
+      "summary.must_include.1": "requests the specific exclusion in writing",
+      "summary.must_include.2": "",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "To review the two courses together",
+      "reply.must_address.1": "I will arrange for a written response setting out the specific exclusion and the review outcome",
+      "reply.must_include.0": "please accept my sincere condolences on the loss of your wife",
+      "reply.must_include.1": "the four statement lines relate to two treatment courses",
+      "reply.must_include.2": "A single report covering both courses, explaining why he used those particular combinations, would be sufficient",
+      "reply.must_include.3": "I will arrange for a written response",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 80.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 1416,
+          "completion_tokens": 259,
+          "total_tokens": 1675,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

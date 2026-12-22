@@ -1,0 +1,266 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9975748656787482,
+      "PREMIUM_BILLING": 0.6224517241199807,
+      "ADDRESS_CHANGE": 0.9999675750714346,
+      "CLAIM": 0.9914138320584839,
+      "COMPLAINT": 0.9999803308534402
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9975748656787482,
+        "token_probability": 0.9975748656787482
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.6224517241199807,
+        "token_probability": 0.6224517241199807
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 6.144013130922572e-06,
+        "token_probability": 0.9999675750714346
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.008577407219619084,
+        "token_probability": 0.9914138320584839
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9999803308534402,
+        "token_probability": 0.9999803308534402
+      }
+    },
+    "draft_reply": "Dear R. Ho,\n\nThank you for your email. We understand you are raising a formal complaint about notices for the policy reviews and the reduction in the sum payable on death, and that you want the review history explained.\n\nWe will record your complaint and investigate where the notices were sent. To help us locate the correct records, please confirm the policy reference and the names of the current trustees. Please send these details through our secure customer portal rather than by email.\n\nYou have asked for each review's date, the sum assured before and after, the alternatives offered and the name or capacity of the person the notice was addressed to. We will look into what information we can provide. If a request from all three current trustees is needed, we will send you the form so you can circulate it before your meeting.\n\nWe note that you have no mandate to agree to a premium increase and that this is a request for the history and an explanation of the reduction. We will not treat it as an instruction to change the policy.\n\nKind regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Formal complaint and records request about missing review notices; no stated deadline or imminent financial, medical or privacy harm.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "A trustee of three requests a formal complaint investigation into missing notices for policy reviews that reduced the death benefit, plus each review's date, sums before and after, alternatives offered and notice addressee. They ask for a joint-request form if all three trustees must sign, and clarify they cannot agree to a premium increase.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2226,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 427,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 428
+          }
+        },
+        {
+          "latency_ms": 2521,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 423,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 424
+          }
+        },
+        {
+          "latency_ms": 2959,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 411,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 412
+          }
+        },
+        {
+          "latency_ms": 2186,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 436,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 437
+          }
+        },
+        {
+          "latency_ms": 2553,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 419,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 420
+          }
+        },
+        {
+          "latency_ms": 5491,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 555,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 608,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 1163
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 560,
+      "latency_ms": 5537,
+      "prompt_tokens": 2724,
+      "total_tokens": 3284
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "",
+      "summary.must_address.1": "",
+      "summary.must_include.0": "",
+      "summary.must_include.1": "",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "investigate where the notices were sent",
+      "reply.must_address.1": "review history explained",
+      "reply.must_include.0": "raising a formal complaint",
+      "reply.must_include.1": "alternatives offered and the name or capacity",
+      "reply.must_include.2": "",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 0,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 0.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 80.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 1139,
+          "completion_tokens": 198,
+          "total_tokens": 1337,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "error": "ValueError",
+        "invalid_quotes": [
+          "summary.must_address.0",
+          "summary.must_address.1",
+          "summary.must_include.0",
+          "summary.must_include.1",
+          "reply.must_address.0",
+          "reply.must_address.1",
+          "reply.must_include.0",
+          "reply.must_include.1",
+          "reply.must_include.2"
+        ]
+      },
+      {
+        "usage": {
+          "prompt_tokens": 1182,
+          "completion_tokens": 191,
+          "total_tokens": 1373,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "invalid_quotes": [
+          "summary.must_address.0",
+          "summary.must_address.1",
+          "summary.must_include.0",
+          "summary.must_include.1"
+        ],
+        "error": "ValueError"
+      },
+      {
+        "usage": {
+          "prompt_tokens": 808,
+          "completion_tokens": 72,
+          "total_tokens": 880,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "invalid_quotes": [
+          "summary.must_address.0",
+          "summary.must_address.1",
+          "summary.must_include.0",
+          "summary.must_include.1"
+        ],
+        "error": "ValueError"
+      },
+      {
+        "usage": {
+          "prompt_tokens": 806,
+          "completion_tokens": 44,
+          "total_tokens": 850,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

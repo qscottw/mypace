@@ -1,0 +1,194 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.999933485642178,
+      "PREMIUM_BILLING": 0.9992890647647493,
+      "ADDRESS_CHANGE": 0.9999966621508707,
+      "CLAIM": 0.9999338432228186,
+      "COMPLAINT": 0.9999234676399239
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.999933485642178,
+        "token_probability": 0.999933485642178
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0007096696597177096,
+        "token_probability": 0.9992890647647493
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 1.9497023771152356e-06,
+        "token_probability": 0.9999966621508707
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 6.605216142043291e-05,
+        "token_probability": 0.9999338432228186
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 7.484604798533887e-05,
+        "token_probability": 0.9999234676399239
+      }
+    },
+    "draft_reply": "Hi,\n\nCongratulations on your new arrival! Thank you for getting in touch.\n\nYou can usually start the process of adding a child to your policy before the birth is registered, but the exact requirements depend on your policy terms. To get a clear answer, please contact us through your secure online account or call our customer service line so we can review your policy and confirm what information we need from you.\n\nPlease don't send sensitive details such as identification documents by email.\n\nKind regards,\nCustomer Support",
+    "priority": "NORMAL",
+    "priority_reason": "Routine request about adding a newborn to an existing policy; no deadline or risk stated.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer had a baby on Sunday and asks whether the newborn can be added to their life policy now or whether they must wait until the birth is registered and named.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 1915,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 177,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 178
+          }
+        },
+        {
+          "latency_ms": 1969,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 173,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 174
+          }
+        },
+        {
+          "latency_ms": 1744,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 161,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 162
+          }
+        },
+        {
+          "latency_ms": 2387,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 187
+          }
+        },
+        {
+          "latency_ms": 2001,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 169,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 170
+          }
+        },
+        {
+          "latency_ms": 3742,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 177,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 358,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 535
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 182,
+      "latency_ms": 3782,
+      "prompt_tokens": 1224,
+      "total_tokens": 1406
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer had a baby on Sunday and asks whether the newborn can be added to their life policy now or whether they must wait until the birth is registered and named.",
+      "summary.must_include.0": "Customer had a baby on Sunday",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "You can usually start the process of adding a child to your policy before the birth is registered",
+      "reply.must_include.0": "the exact requirements depend on your policy terms",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 654,
+          "completion_tokens": 151,
+          "total_tokens": 805,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

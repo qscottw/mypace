@@ -1,0 +1,198 @@
+{
+  "prediction": {
+    "classification": [
+      "ADDRESS_CHANGE"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9998873599103809,
+      "PREMIUM_BILLING": 0.9999746084217361,
+      "ADDRESS_CHANGE": 0.9996576308978734,
+      "CLAIM": 0.9999995231628418,
+      "COMPLAINT": 0.9999783039081968
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.00010889651465203648,
+        "token_probability": 0.9998873599103809
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 1.670127074023914e-05,
+        "token_probability": 0.9999746084217361
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "p_yes": 0.9996576308978734,
+        "token_probability": 0.9996576308978734
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 9.237449661970594e-09,
+        "token_probability": 0.9999995231628418
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 1.8925109345290664e-05,
+        "token_probability": 0.9999783039081968
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for letting us know about your move. I understand you need your mail held from the 15th until the 22nd, and then sent to your new address from the 22nd. You also mentioned you can collect anything time-sensitive from the branch.\n\nTo set this up, please reply with the new address and confirm the branch you would like to collect from. We will then review what can be arranged and let you know the next steps. Please do not send any sensitive information by email; we can verify that through a secure channel if needed.\n\nKind regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Routine mail hold and address change request with dates on the 15th and 22nd; no imminent risk or financial loss indicated.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer requests mail be held from the 15th, when keys are returned, until the 22nd, when the new flat is available, then sent to the new address. They can collect time-sensitive items from the branch.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2775,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 206,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 207
+          }
+        },
+        {
+          "latency_ms": 2351,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 202,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 203
+          }
+        },
+        {
+          "latency_ms": 2475,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 190,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 191
+          }
+        },
+        {
+          "latency_ms": 2108,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 215,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 216
+          }
+        },
+        {
+          "latency_ms": 2270,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 198,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 199
+          }
+        },
+        {
+          "latency_ms": 4081,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 223,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 387,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 610
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 228,
+      "latency_ms": 4121,
+      "prompt_tokens": 1398,
+      "total_tokens": 1626
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer requests mail be held from the 15th, when keys are returned, until the 22nd, when the new flat is available, then sent to the new address.",
+      "summary.must_address.1": "then sent to the new address.",
+      "summary.must_include.0": "keys are returned",
+      "summary.must_include.1": "They can collect time-sensitive items from the branch.",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "I understand you need your mail held from the 15th until the 22nd",
+      "reply.must_address.1": "then sent to your new address from the 22nd",
+      "reply.must_include.0": "please reply with the new address and confirm the branch you would like to collect from",
+      "reply.must_include.1": "confirm the branch you would like to collect from",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 781,
+          "completion_tokens": 240,
+          "total_tokens": 1021,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

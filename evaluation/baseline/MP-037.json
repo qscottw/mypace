@@ -1,0 +1,225 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "ADDRESS_CHANGE",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9918214941420197,
+      "PREMIUM_BILLING": 0.7548333256385865,
+      "ADDRESS_CHANGE": 0.9977279190922604,
+      "CLAIM": 0.8669862657879461,
+      "COMPLAINT": 0.9980296648638068
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9918214941420197,
+        "token_probability": 0.9918214941420197
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.24505849430956342,
+        "token_probability": 0.7548333256385865
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "p_yes": 0.9977279190922604,
+        "token_probability": 0.9977279190922604
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.8669862657879461,
+        "token_probability": 0.8669862657879461
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9980296648638068,
+        "token_probability": 0.9980296648638068
+      }
+    },
+    "draft_reply": "Dear C. Lau,\n\nThank you for your email and for setting out your concerns so clearly. I understand you are disputing the maturity calculation and want the growth deduction and administration charge explained separately, including the dates and rates used. I also note your request that the address you provided be investigated and that the maturity cheque not be sent to your old flat.\n\nPlease do not sign the full and final settlement form while your dispute is open. I will arrange for the calculation to be reviewed and for the address history to be checked, and I will write to you with the explanations you have asked for.\n\nOn your question about returning only the bank details page: I am unable to confirm by email whether a partial release is possible. I will look into this and include the answer in my response. Please do not send bank details by email; we will direct you to a secure channel for anything sensitive.\n\nSending this email does not mean you have accepted the quoted total.\n\nYours sincerely,\nCustomer Support Team",
+    "priority": "URGENT",
+    "priority_reason": "Maturity cheque at imminent risk of being sent to the old flat, and signing the full and final settlement form could waive the disputed calculation.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "C. Lau disputes the maturity calculation, requesting separate explanations of the growth deduction and administration charge with dates and rates, an investigation into why the updated address was lost, and assurance the maturity cheque is not sent to the old flat. Asks whether returning only the bank details page can release the agreed amount while the rest is reviewed; does not accept the quoted total.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 3035,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 486,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 487
+          }
+        },
+        {
+          "latency_ms": 2456,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 482,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 483
+          }
+        },
+        {
+          "latency_ms": 2431,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 470,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 471
+          }
+        },
+        {
+          "latency_ms": 2871,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 495,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 496
+          }
+        },
+        {
+          "latency_ms": 2135,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 478,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 479
+          }
+        },
+        {
+          "latency_ms": 4590,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 333,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 689,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 1022
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 338,
+      "latency_ms": 4632,
+      "prompt_tokens": 3100,
+      "total_tokens": 3438
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "disputes the maturity calculation, requesting separate explanations",
+      "summary.must_address.1": "investigation into why the updated address was lost",
+      "summary.must_address.2": "returning only the bank details page can release",
+      "summary.must_include.0": "",
+      "summary.must_include.1": "does not accept the quoted total",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "disputing the maturity calculation and want the growth deduction",
+      "reply.must_address.1": "address you provided be investigated and that the maturity cheque",
+      "reply.must_address.2": "returning only the bank details page",
+      "reply.must_include.0": "including the dates and rates used",
+      "reply.must_include.1": "address history to be checked",
+      "reply.must_include.2": "Sending this email does not mean you have accepted",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 80.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 1228,
+          "completion_tokens": 305,
+          "total_tokens": 1533,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "error": "ValueError",
+        "invalid_quotes": [
+          "summary.must_address.0",
+          "summary.must_address.1",
+          "summary.must_address.2",
+          "summary.must_include.0",
+          "summary.must_include.1"
+        ]
+      },
+      {
+        "usage": {
+          "prompt_tokens": 1271,
+          "completion_tokens": 250,
+          "total_tokens": 1521,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

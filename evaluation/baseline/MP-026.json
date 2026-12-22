@@ -1,0 +1,203 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9998730582277887,
+      "PREMIUM_BILLING": 0.9999953508594287,
+      "ADDRESS_CHANGE": 0.9999692449489462,
+      "CLAIM": 0.8515859894325906,
+      "COMPLAINT": 0.999937295915171
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9998730582277887,
+        "token_probability": 0.9998730582277887
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9999953508594287,
+        "token_probability": 0.9999953508594287
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 4.804872133870989e-06,
+        "token_probability": 0.9999692449489462
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.1479834401349739,
+        "token_probability": 0.8515859894325906
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.999937295915171,
+        "token_probability": 0.999937295915171
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for writing, and for setting out what you found in your statements. I'm sorry for the worry this has caused, and I understand your frustration with how the bank change was handled.\n\nI have noted your request to log a complaint about that handling. I cannot confirm any action or outcome here, but your complaint will be reviewed through our complaints process.\n\nYou asked for a separate answer for each of your three plans: the term cover with disability benefit, the income plan, and the third plan. For each, please confirm the last premium received and whether you are covered today. If any have stopped, please also explain what would be needed to restore them on the original terms. We will provide this plan by plan. To verify your identity securely, please use our secure customer portal or contact us through the verified phone number on our website; please do not send sensitive details by email.\n\nYour partner's two payments will be left exactly as they are.\n\nKind regards,\nCustomer Support Team",
+    "priority": "URGENT",
+    "priority_reason": "Possible lapse of three plans including term cover with disability benefit and income plan; customer reports no lapse letter and needs coverage status confirmed.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer wants a complaint logged about how the bank change was handled and a separate answer for each of their three plans showing the last premium received and whether they are covered today. If any have stopped, they ask what it would take to restore the original terms, and they want their partner's two payments left unchanged.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2060,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 453,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 454
+          }
+        },
+        {
+          "latency_ms": 2638,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 449,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 450
+          }
+        },
+        {
+          "latency_ms": 2145,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 437,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 438
+          }
+        },
+        {
+          "latency_ms": 3338,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 462,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 463
+          }
+        },
+        {
+          "latency_ms": 2005,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 445,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 446
+          }
+        },
+        {
+          "latency_ms": 4843,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 321,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 634,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 955
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 326,
+      "latency_ms": 4887,
+      "prompt_tokens": 2880,
+      "total_tokens": 3206
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer wants a complaint logged about how the bank change was handled",
+      "summary.must_address.1": "a separate answer for each of their three plans showing the last premium received and whether they are covered today",
+      "summary.must_address.2": "If any have stopped, they ask what it would take to restore the original terms",
+      "summary.must_include.0": "three plans",
+      "summary.must_include.1": "they want their partner's two payments left unchanged",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "I have noted your request to log a complaint about that handling.",
+      "reply.must_address.1": "For each, please confirm the last premium received and whether you are covered today.",
+      "reply.must_address.2": "If any have stopped, please also explain what would be needed to restore them on the original terms.",
+      "reply.must_include.0": "We will provide this plan by plan.",
+      "reply.must_include.1": "Your partner's two payments will be left exactly as they are.",
+      "reply.must_include.2": "please also explain what would be needed to restore them on the original terms",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 1180,
+          "completion_tokens": 306,
+          "total_tokens": 1486,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

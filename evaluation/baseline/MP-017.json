@@ -1,0 +1,233 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9822702989399131,
+      "PREMIUM_BILLING": 0.9999880790711592,
+      "ADDRESS_CHANGE": 0.7310345257354129,
+      "CLAIM": 0.9999880790711592,
+      "COMPLAINT": 0.7979619548073625
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.017648051840602957,
+        "token_probability": 0.9822702989399131
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9999880790711592,
+        "token_probability": 0.9999880790711592
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 0.268932588834205,
+        "token_probability": 0.7310345257354129
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 1.994708970393078e-06,
+        "token_probability": 0.9999880790711592
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.7979619548073625,
+        "token_probability": 0.7979619548073625
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for reaching out, and I'm sorry to hear about your husband's trip to A&E. I understand the premium is due tomorrow and that you'd like to pay on the 15th when you're paid, without a fee.\n\nI can't confirm or arrange a payment extension or fee waiver by email, so please contact us through your secure account or call our customer service line as soon as possible before the due date to discuss your options. Please don't send payment or bank details by email.\n\nI've noted your request to leave your mailing address unchanged until after your move on the 1st. To update it later, please use your secure account or contact us directly.\n\nKind regards,\nCustomer Support",
+    "priority": "URGENT",
+    "priority_reason": "Premium is due tomorrow and the customer reports being short of funds, creating imminent lapse risk; requests a fee-free deferral to the 15th.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks to pay tomorrow's premium on the 15th without a fee after husband's A&E trip, and asks that the mailing address stay unchanged until next month's move on the 1st. Payment question is the priority.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 1991,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 214,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 215
+          }
+        },
+        {
+          "latency_ms": 2650,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 210,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 211
+          }
+        },
+        {
+          "latency_ms": 2845,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 198,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 199
+          }
+        },
+        {
+          "latency_ms": 3455,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 223,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 224
+          }
+        },
+        {
+          "latency_ms": 2783,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 206,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 207
+          }
+        },
+        {
+          "latency_ms": 4336,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 253,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 417,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 670
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 258,
+      "latency_ms": 4381,
+      "prompt_tokens": 1468,
+      "total_tokens": 1726
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_include.0": "pay tomorrow's premium on the 15th",
+      "summary.must_address.0": "pay tomorrow's premium on the 15th without a fee",
+      "summary.must_address.1": "mailing address stay unchanged until next month's move",
+      "summary.must_include.1": "Payment question is the priority",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "pay on the 15th when you're paid, without a fee",
+      "reply.must_address.1": "leave your mailing address unchanged until after your move",
+      "reply.must_include.0": "premium is due tomorrow",
+      "reply.must_include.1": "leave your mailing address unchanged until after your move",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 828,
+          "completion_tokens": 259,
+          "total_tokens": 1087,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "error": "ValueError",
+        "invalid_quotes": [
+          "summary.must_include.0"
+        ]
+      },
+      {
+        "usage": {
+          "prompt_tokens": 871,
+          "completion_tokens": 201,
+          "total_tokens": 1072,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "invalid_quotes": [
+          "summary.must_include.0"
+        ],
+        "error": "ValueError"
+      },
+      {
+        "usage": {
+          "prompt_tokens": 524,
+          "completion_tokens": 23,
+          "total_tokens": 547,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

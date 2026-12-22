@@ -1,0 +1,235 @@
+[
+  {
+    "id": "MP-002",
+    "previous_label": [
+      "CLAIM"
+    ],
+    "label": [
+      "CLAIM",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "previous_exact": false,
+    "revised_exact": true,
+    "reason": "The claimant asks about a benefit limit and requests the applicable wording for future treatment."
+  },
+  {
+    "id": "MP-009",
+    "previous_label": [
+      "PREMIUM_BILLING"
+    ],
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "previous_exact": false,
+    "revised_exact": true,
+    "reason": "Corporate payment of personal premiums raises a third-party payer eligibility question."
+  },
+  {
+    "id": "MP-010",
+    "previous_label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "prediction": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "previous_exact": false,
+    "revised_exact": true,
+    "reason": "The sender criticizes the short notice and seeks more time. Responsibility for postal delay need not be established."
+  },
+  {
+    "id": "MP-012",
+    "previous_label": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "label": [
+      "CLAIM",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "CLAIM"
+    ],
+    "previous_exact": false,
+    "revised_exact": false,
+    "reason": "The sender asks how the disclosure would have affected underwriting and requests the original application question. Supplying new evidence and asking for review alone do not establish dissatisfaction."
+  },
+  {
+    "id": "MP-014",
+    "previous_label": [
+      "PREMIUM_BILLING"
+    ],
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "PREMIUM_BILLING"
+    ],
+    "previous_exact": true,
+    "revised_exact": false,
+    "reason": "The sender seeks permission for a temporary payment-method exception while direct debit is unavailable."
+  },
+  {
+    "id": "MP-016",
+    "previous_label": [
+      "CLAIM"
+    ],
+    "label": [
+      "CLAIM",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "POLICY_QUERY"
+    ],
+    "previous_exact": false,
+    "revised_exact": false,
+    "reason": "The sender asks whether a benefit limit or duplicate processing explains six rejected sessions."
+  },
+  {
+    "id": "MP-017",
+    "previous_label": [
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE"
+    ],
+    "label": [
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "previous_exact": false,
+    "revised_exact": false,
+    "reason": "The sender asks whether deferred payment is permitted without a fee and specifies when the mailing address must stay unchanged."
+  },
+  {
+    "id": "MP-029",
+    "previous_label": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "label": [
+      "CLAIM"
+    ],
+    "prediction": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "previous_exact": false,
+    "revised_exact": false,
+    "reason": "The sender asks to reconsider the chronology and clarify evidence. Concern about a possible interpretation alone does not establish a grievance or a general rule enquiry."
+  },
+  {
+    "id": "MP-031",
+    "previous_label": [
+      "PREMIUM_BILLING"
+    ],
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "previous_exact": false,
+    "revised_exact": true,
+    "reason": "The sender asks about eligibility for a loyalty discount on premiums."
+  },
+  {
+    "id": "MP-033",
+    "previous_label": [
+      "CLAIM"
+    ],
+    "label": [
+      "CLAIM",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "previous_exact": false,
+    "revised_exact": true,
+    "reason": "The sender asks if a photo can satisfy the evidence requirement to initiate a hospital claim."
+  },
+  {
+    "id": "MP-040",
+    "previous_label": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "label": [
+      "CLAIM",
+      "COMPLAINT",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "previous_exact": false,
+    "revised_exact": true,
+    "reason": "The sender explicitly requests the exclusion relied on, alongside a review and a grievance."
+  },
+  {
+    "id": "MP-043",
+    "previous_label": [
+      "CLAIM",
+      "ADDRESS_CHANGE",
+      "PREMIUM_BILLING"
+    ],
+    "label": [
+      "CLAIM",
+      "ADDRESS_CHANGE",
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "CLAIM"
+    ],
+    "previous_exact": true,
+    "revised_exact": false,
+    "reason": "The sender asks whether a discharge slip suffices instead of refiling a claim, alongside a mailing change and payment deferral."
+  },
+  {
+    "id": "MP-045",
+    "previous_label": [
+      "PREMIUM_BILLING"
+    ],
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "prediction": [
+      "PREMIUM_BILLING",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "previous_exact": false,
+    "revised_exact": false,
+    "reason": "The sender asks who is authorized to stop deductions after death. The estate claim belongs to the solicitor and is background."
+  }
+]

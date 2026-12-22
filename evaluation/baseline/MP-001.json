@@ -1,0 +1,198 @@
+{
+  "prediction": {
+    "classification": [
+      "ADDRESS_CHANGE"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9764984519219936,
+      "PREMIUM_BILLING": 0.9995734127943965,
+      "ADDRESS_CHANGE": 0.9981600583717708,
+      "CLAIM": 0.9999049992201816,
+      "COMPLAINT": 0.9625543364901034
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.02207781290809324,
+        "token_probability": 0.9764984519219936
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0002033816504723814,
+        "token_probability": 0.9995734127943965
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "p_yes": 0.9981600583717708,
+        "token_probability": 0.9981600583717708
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 5.143995424945253e-05,
+        "token_probability": 0.9999049992201816
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.03732227841648434,
+        "token_probability": 0.9625543364901034
+      }
+    },
+    "draft_reply": "Hi Kit,\n\nThanks for getting in touch, and I understand the concern about confirming an address you don't live at.\n\nPlease don't tick the declaration if it doesn't accurately reflect your situation. I'm unable to confirm whether a separate temporary mailing address form exists or what the exact requirements are, so I'll need to check this with the relevant team. In the meantime, could you reply with the date you need the office address to start receiving post and the date it should stop, so we can look at the right option?\n\nI can't guarantee the change will be in place by Monday, so please keep that in mind for any urgent letters.\n\nFor anything sensitive, we'll direct you to a secure channel rather than email.\n\nBest regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Routine address-change query with a Monday deadline for mail redirection, but no imminent harm, lapse or financial loss stated.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Kit needs a temporary mailing address form so office post can be received from Monday until end of August, without automatic reversion to the old flat. The current change form requires confirming residence at the address, which Kit cannot do.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2469,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 402,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 403
+          }
+        },
+        {
+          "latency_ms": 2429,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 398,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 399
+          }
+        },
+        {
+          "latency_ms": 2658,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 386,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 387
+          }
+        },
+        {
+          "latency_ms": 2840,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 411,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 412
+          }
+        },
+        {
+          "latency_ms": 2602,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 394,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 395
+          }
+        },
+        {
+          "latency_ms": 4276,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 253,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 605,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 858
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 258,
+      "latency_ms": 4373,
+      "prompt_tokens": 2596,
+      "total_tokens": 2854
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "temporary mailing address form so office post can be received",
+      "summary.must_address.1": "without automatic reversion to the old flat",
+      "summary.must_include.0": "from Monday until end of August",
+      "summary.must_include.1": "requires confirming residence at the address, which Kit cannot do",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "temporary mailing address form",
+      "reply.must_address.1": "",
+      "reply.must_include.0": "Please don't tick the declaration if it doesn't accurately reflect your situation",
+      "reply.must_include.1": "I'll need to check this with the relevant team",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 75.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 1020,
+          "completion_tokens": 198,
+          "total_tokens": 1218,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9982307321030172,
+      "PREMIUM_BILLING": 0.9796351791355266,
+      "ADDRESS_CHANGE": 0.9999988079084972,
+      "CLAIM": 0.9999985694905718,
+      "COMPLAINT": 0.9999974966111335
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9982307321030172,
+        "token_probability": 0.9982307321030172
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9796351791355266,
+        "token_probability": 0.9796351791355266
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 2.1024318473456359e-07,
+        "token_probability": 0.9999988079084972
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 3.059020287707785e-07,
+        "token_probability": 0.9999985694905718
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 1.9207851904578365e-07,
+        "token_probability": 0.9999974966111335
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for your message. Whether a company can pay an individual's personal life insurance premiums depends on the policy structure, ownership and tax rules in your jurisdiction, so I'm unable to confirm this by email.\n\nA practical next step is to check with a tax or legal adviser about your specific arrangement. If you'd like, you can also contact us through our secure channel with your policy number so we can review the policy details and explain any options available.\n\nKind regards,\nCustomer Support",
+    "priority": "LOW",
+    "priority_reason": "General tax and payment-structure question with no deadline or imminent risk.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks whether their company can pay their personal life insurance premiums. No policy details, amounts or deadlines are provided, so eligibility and tax implications need review.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 1952,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 157,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 158
+          }
+        },
+        {
+          "latency_ms": 1975,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 153,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 154
+          }
+        },
+        {
+          "latency_ms": 2186,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 141,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 142
+          }
+        },
+        {
+          "latency_ms": 1807,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 166,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 167
+          }
+        },
+        {
+          "latency_ms": 2069,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 149,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 150
+          }
+        },
+        {
+          "latency_ms": 3160,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 170,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 360,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 530
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 175,
+      "latency_ms": 3199,
+      "prompt_tokens": 1126,
+      "total_tokens": 1301
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks whether their company can pay their personal life insurance premiums.",
+      "summary.must_include.0": "",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "Whether a company can pay an individual's personal life insurance premiums depends on the policy structure, ownership and tax rules in your jurisdiction",
+      "reply.must_include.0": "check with a tax or legal adviser about your specific arrangement",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 50.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 635,
+          "completion_tokens": 135,
+          "total_tokens": 770,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

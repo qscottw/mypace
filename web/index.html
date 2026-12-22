@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyPace · Enquiry review</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark"><i></i><i></i><i></i></span>MyPace</div>
+  <span class="divider"></span>Enquiry review
+  <span class="spacer"></span><span class="demo">Synthetic inbox</span>
+  <button id="new">＋ New email</button>
+</header>
+<main>
+  <aside>
+    <div class="top"><h2>Inbox <small id="count"></small></h2>
+    <input id="search" type="search" placeholder="Search cases…" aria-label="Search cases">
+    <select id="filter" aria-label="Filter by reference label"><option value="">All reference labels</option></select></div>
+    <nav id="list"></nav>
+  </aside>
+  <article>
+    <div class="row"><span class="eyebrow" id="number"></span><span class="spacer"></span>
+    <button id="edit">Edit email</button></div>
+    <section id="message"><h1 id="title"></h1>
+    <div class="address"><span>From</span><b id="from"></b><span>To</span><b id="to"></b></div>
+    <div id="reference"></div>
+    <div id="body"></div></section>
+    <form hidden id="editor">
+      <label>Subject<input name="subject"></label>
+      <label>From<input name="sender" required></label>
+      <label>To<input name="receiver" required></label>
+      <label>Message<textarea name="text" required rows="15"></textarea></label>
+    </form>
+    <div class="run"><button class="primary" id="analyze">Analyze email</button>
+    <span id="mode"></span></div>
+  </article>
+  <section id="review">
+    <div class="row"><h2>Analysis</h2><span class="spacer"></span><span id="status"></span></div>
+    <p role="status" id="notice"></p>
+    <div id="output" hidden>
+      <div class="card">
+        <div class="row"><h3>Summary</h3><span class="spacer"></span><span id="priority"></span></div>
+        <p id="summary"></p><div id="reason"></div>
+      </div>
+      <div class="card"><h3>Classification</h3>
+        <div class="tags" id="original"></div>
+        <div class="tags"><strong>Predicted</strong><div class="tags" id="tags"></div></div>
+        <table><thead><tr><th>Intent</th><th>Decision</th><th>Confidence</th><th>P(Yes)</th></tr></thead>
+        <tbody id="scores"></tbody></table>
+      </div>
+      <div class="card">
+        <div class="row"><h3>Draft reply</h3><span class="spacer"></span><small id="state"></small></div>
+        <textarea readonly id="draft" aria-label="Draft reply"></textarea>
+        <div class="row" id="actions"><button id="accept" class="primary">Accept</button>
+        <button id="revise">Edit</button><button id="discard">Discard</button></div>
+      </div>
+    </div>
+    <details hidden id="usage"><summary id="total"></summary><pre id="calls"></pre></details>
+  </section>
+</main>
+</body></html>

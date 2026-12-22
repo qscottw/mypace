@@ -1,0 +1,195 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9459096830036945,
+      "PREMIUM_BILLING": 0.9398968826900483,
+      "ADDRESS_CHANGE": 0.9999746084217361,
+      "CLAIM": 0.999998927117538,
+      "COMPLAINT": 0.9999922513961864
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9459096830036945,
+        "token_probability": 0.9459096830036945
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9398968826900483,
+        "token_probability": 0.9398968826900483
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 9.422212199716861e-07,
+        "token_probability": 0.9999746084217361
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 9.833195224350998e-09,
+        "token_probability": 0.999998927117538
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 2.9022982657874184e-06,
+        "token_probability": 0.9999922513961864
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for reaching out, and congratulations on twenty-five years with us this winter.\n\nI'm sorry for the frustration behind your question. I can't confirm any long-service discount or calendar from this mailbox, so I'd like to have your policy reviewed properly. Please reply with your policy number, or contact us through your secure online account, and we'll check what your policy currently provides and whether any loyalty options apply.\n\nKind regards,\nCustomer Support",
+    "priority": "LOW",
+    "priority_reason": "General loyalty question about possible long-service premium discounts; no deadline or risk indicated.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Long-standing customer asks whether 25 years of membership brings any premium reduction for long service, or only a calendar. No specific policy, amount or deadline is mentioned.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 1961,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 172,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 173
+          }
+        },
+        {
+          "latency_ms": 2290,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 168,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 169
+          }
+        },
+        {
+          "latency_ms": 2257,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 156,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 157
+          }
+        },
+        {
+          "latency_ms": 2402,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 181,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 182
+          }
+        },
+        {
+          "latency_ms": 2370,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 164,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 165
+          }
+        },
+        {
+          "latency_ms": 3338,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 375,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 542
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 172,
+      "latency_ms": 3381,
+      "prompt_tokens": 1216,
+      "total_tokens": 1388
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "asks whether 25 years of membership brings any premium reduction for long service",
+      "summary.must_include.0": "25 years of membership",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "whether any loyalty options apply",
+      "reply.must_include.0": "we'll check what your policy currently provides and whether any loyalty options apply",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 125,
+          "total_tokens": 766,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

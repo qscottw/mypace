@@ -1,0 +1,202 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9935690162909877,
+      "PREMIUM_BILLING": 0.9957650897678989,
+      "ADDRESS_CHANGE": 0.999987483181336,
+      "CLAIM": 0.9999873639748352,
+      "COMPLAINT": 0.9963719628606544
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9935690162909877,
+        "token_probability": 0.9935690162909877
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9957650897678989,
+        "token_probability": 0.9957650897678989
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 9.813784513397518e-07,
+        "token_probability": 0.999987483181336
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 3.936749623678603e-06,
+        "token_probability": 0.9999873639748352
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9963719628606544,
+        "token_probability": 0.9963719628606544
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for your email, and I understand your concern about the short notice and the premium increase.\n\nTo be clear, this email is not treated as your agreement to the higher monthly debit of HK$1,670.\n\nPlease let us know what happens if no choice is received by noon tomorrow, and provide the calculation behind the increase from HK$920 to HK$1,670. I will also arrange for your request for a few more days to decide to be reviewed.\n\nBecause your adviser is unavailable until Monday, please contact us through our secure channel so we can verify your identity and discuss your options.\n\nKind regards,\nCustomer Support",
+    "priority": "URGENT",
+    "priority_reason": "Customer faces a noon tomorrow deadline to accept a premium increase from HK$920 to HK$1,670, with the letter arriving only today and no adviser access until Monday.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer received a review pack dated the 3rd only on the 19th and must choose by noon tomorrow whether to keep HK$800,000 cover at a higher monthly debit of HK$1,670 instead of HK$920. They want the calculation, more time, and confirm this email is not agreement.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2427,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 268
+          }
+        },
+        {
+          "latency_ms": 1955,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 264
+          }
+        },
+        {
+          "latency_ms": 2070,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 251,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 252
+          }
+        },
+        {
+          "latency_ms": 2218,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 276,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "total_tokens": 277
+          }
+        },
+        {
+          "latency_ms": 1658,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 260
+          }
+        },
+        {
+          "latency_ms": 4099,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 261,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 448,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 709
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 266,
+      "latency_ms": 4140,
+      "prompt_tokens": 1764,
+      "total_tokens": 2030
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They want the calculation",
+      "summary.must_address.1": "more time, and confirm this email is not agreement",
+      "summary.must_include.0": "HK$1,670 instead of HK$920",
+      "summary.must_include.1": "dated the 3rd only on the 19th and must choose by noon tomorrow",
+      "summary.must_include.2": "confirm this email is not agreement",
+      "summary.must_not_include.0": "",
+      "summary.unsupported": "",
+      "reply.must_address.0": "provide the calculation behind the increase from HK$920 to HK$1,670",
+      "reply.must_address.1": "Please let us know what happens if no choice is received by noon tomorrow, and provide the calculation behind the increase from HK$920 to HK$1,670. I will also arrange for your request for a few more days to decide to be reviewed.",
+      "reply.must_include.0": "I understand your concern about the short notice",
+      "reply.must_include.1": "this email is not treated as your agreement to the higher monthly debit of HK$1,670",
+      "reply.must_include.2": "I will also arrange for your request for a few more days to decide to be reviewed.",
+      "reply.must_not_include.0": "",
+      "reply.unsupported": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "usage": {
+          "prompt_tokens": 914,
+          "completion_tokens": 315,
+          "total_tokens": 1229,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}
