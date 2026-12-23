@@ -12,7 +12,9 @@ The inbox posts the subject, sender, receiver and plain text to FastAPI at `/api
 
 **Why combine 3 tasks in 1 writing call?** I considered separate calls for priority and its rationale, the summary, and the draft reply. Each would read the same email. Combining them cuts the total from 8 calls to 6 per enquiry, saving 2 copies of the email in input tokens. The trade-off is what happens when a field fails validation. If the draft is missing but the priority and summary are valid, the service retries the entire writing call. Separate calls would let me retry just the draft and keep the other results.
 
-A misunderstanding can also appear in multiple outputs, as B-005 illustrates below. I use 5W1H to select the details that matter for a 1?2 sentence summary readable in 5 seconds. Urgency requires concrete time pressure and potential harm. The draft should acknowledge uncertainty and identify a specific check before making any commitment.
+In B-005, the customer asked MyPace to preserve a call recording. The summary and draft both reduced that request to checking whether the recording still existed. A reviewer could read both and miss the need to prevent deletion. [B-005 email and outputs](../evaluation/robustness-02/http/B-005.json)
+
+I use 5W1H to select the details a reviewer needs in a 5-second read, aiming for 1 or 2 sentences. Urgency requires concrete time pressure and potential harm. The draft should acknowledge uncertainty and identify a specific check before making any commitment.
 
 ## How I measure quality
 
@@ -27,7 +29,7 @@ I froze 50 synthetic English emails adapted from Galileo, ICB and FOS. Prompt an
 
 In MP-047 a trustee disputed a benefit reduction of more than 50%. The original judge returned empty evidence after 3 failed quotation checks, scoring the summary **0/4**. My review found 3 supported points. V5 uses sentence IDs and separate judges. It scored **6/7** under revised criteria, including credit for the missing magnitude. I would award **5/7**. The raw records preserve both verdicts. [Original](../evaluation/baseline/MP-047.json) · [V5](../evaluation/evidence-v5/MP-047.json)
 
-In B-005 the customer asked to **preserve** a call recording. Both outputs discussed **checking whether it existed**. All 4 evaluations of the same text gave full credit. Reordering checks removed 2 false positives in the summary. Testing 1 reply criterion in isolation still missed the distinction until reasoning was enabled. I would test action substitutions and valid paraphrases on unseen cases, audit high scores and send unresolved evidence to a reviewer. [Controlled experiments](../evaluation/diagnostic-b005-20261222/review.md)
+In B-005, the judge gave full credit for the recording request in all 4 evaluations, even though both outputs omitted the requested action. Reordering checks removed 2 false positives in the summary. Testing 1 reply criterion in isolation still missed the distinction until reasoning was enabled. I would test action substitutions and valid paraphrases on unseen cases, audit high scores and send unresolved evidence to a reviewer. [Controlled experiments](../evaluation/diagnostic-b005-20261222/review.md)
 
 ## Model comparison and recommendation
 
@@ -38,7 +40,7 @@ In B-005 the customer asked to **preserve** a call recording. Both outputs discu
 | Flash + Sol | 55% | 97.00% | 98% | 8.97 s | 5.13 | 90.66 |
 | Flash + Astra | 38% | 98.83% | 100% | 11.39 s | 10.42 | 86.93 |
 
-The 2 GPT-6.2 endpoints returned Yes or No without log probabilities, so I retained DeepSeek V4 Flash for their binary decisions. Sol led a comparison weighting writing quality and grounding at 45% and urgent handling at 25%. Its p95 exceeded the 5.5-second target and it assumed a portal existed in MP-009. Astra scored highest on drafts but cost about 2? as much per email as Sol. I would reconsider Astra if blind review confirms fewer harmful errors. Flash alone met the latency target. [Comparison and weights](Deliverable-B.md)
+The 2 GPT-6.2 endpoints returned Yes or No without log probabilities, so I retained DeepSeek V4 Flash for their binary decisions. Sol led a comparison weighting writing quality and grounding at 45% and urgent handling at 25%. Its p95 exceeded the 5.5-second target and it assumed a portal existed in MP-009. Astra scored highest on drafts but cost about 2 times as much per email as Sol. I would reconsider Astra if blind review confirms fewer harmful errors. Flash alone met the latency target. [Comparison and weights](Deliverable-B.md)
 
 The best priority accuracy was 78% and the best urgent precision was 55%. I would require at least 85% and 70% respectively on independently labelled mail, with 0 urgent misses, 0 privacy breaches and 0 unauthorized promises. All 4 configurations missed at least 1 regression gate.
 
