@@ -14,7 +14,11 @@ The inbox posts the subject, sender, receiver and plain text to FastAPI at `/api
 
 In B-005, the customer asked MyPace to preserve a call recording. The summary and draft both reduced that request to checking whether the recording still existed. A reviewer could read both and miss the need to prevent deletion. [B-005 email and outputs](../evaluation/robustness-02/http/B-005.json)
 
-I use 5W1H to select the details a reviewer needs in a 5-second read, aiming for 1 or 2 sentences. Urgency requires concrete time pressure and potential harm. The draft should acknowledge uncertainty and identify a specific check before making any commitment.
+I use 5W1H to select the details a reviewer needs in a 5-second read, aiming for 1 or 2 sentences. The draft should acknowledge uncertainty and identify a specific check before making any commitment.
+
+**Why give urgent recall more weight than precision?** In MP-049, the customer reported that cover could lapse at midnight. A missed alert could leave CS too little time to help the customer pay. I therefore weight recall at 15% and precision at 10% in the model comparison. False alarms still matter because they compete for the same reviewers. I require evidence of time pressure and potential harm. Anger or an "ASAP" alone is insufficient.
+
+Flash and Flash + Sol both caught 6/6 urgent cases. Flash raised 20 alerts (30% precision), while Sol raised 11 (54.5% precision). That would mean 9 fewer unnecessary priority reviews per 50 emails in this sample. Tightening the rule further could miss a genuine emergency. With only 6 urgent examples, I would test any stricter rule on a larger, independently labelled sample before adopting it.
 
 ## How I measure quality
 
