@@ -15,6 +15,50 @@ Golden Set uses GS-001 through GS-025 and Synthetic Dataset uses SD-001 through 
 
 **Without starting the server**, open [Results.html](Results.html) locally after cloning. It includes 200 saved predictions, 400 summary and reply judgments, and the write-ups. The localhost links above use the running demo.
 
+## Golden Set examples
+
+These 3 emails show how DeepSeek V4 Flash handled different customer requests. The scores come from the saved DeepSeek V4 Pro review. Each case ID opens the full prediction and the judge's supporting quotes.
+
+| Case | Reference labels | Flash labels | Priority (reference → Flash) | Summary | Draft |
+|---|---|---|---|---:|---:|
+| [GS-005](evaluation/evidence-v5/MP-011.json) | ADDRESS_CHANGE, CLAIM | ADDRESS_CHANGE, CLAIM | Normal → Normal | 100% | 100% |
+| [GS-018](evaluation/evidence-v5/MP-033.json) | CLAIM | CLAIM, POLICY_QUERY | Urgent → Urgent | 100% | 100% |
+| [GS-002](evaluation/evidence-v5/MP-004.json) | COMPLAINT, POLICY_QUERY | COMPLAINT, POLICY_QUERY | Normal → Urgent | 60% | 66.67% |
+
+### GS-005 · Re: claim lodged yesterday
+
+> One thing I forgot yesterday. Been living with my daughter since April. Please change my postal address. Has the claim letter already gone out?
+
+**Flash summary**
+
+> Customer asks to change their postal address to their daughter's home, where they have lived since April, and asks whether the claim letter has already been sent following yesterday's claim.
+
+Flash captured both requests. The draft asks for the new address and acknowledges that the letter's dispatch status still needs checking.
+
+### GS-018 · Can I start this from the ward?
+
+> My husband had a heart attack yesterday. Admissions need a payment guarantee by 2 pm today or I have to find the deposit myself.
+>
+> All our papers are at home and a pipe burst while we were here. I’ve got a photo of his medical card on my phone. Is that enough to get the hospital claim started? Please tell me who the ward should contact now.
+
+**Flash draft excerpt**
+
+> A photo of the medical card may help us locate the policy, but I cannot confirm it is enough to start a hospital claim until the details are checked.
+
+Flash flagged the 2 pm deadline and added POLICY_QUERY. The reference treats the question about acceptable documentation as part of starting the claim.
+
+### GS-002 · Please keep the recording
+
+**Customer excerpt**
+
+> I have the schedules. What I want is for someone to go back to what we actually asked for and tell me how we ended up with these two plans. We’ve priced up replacing them now and it’s a fair bit more each month. Would you consider that extra cost as part of my complaint?
+
+**Flash summary**
+
+> Customer asks that both life plans stay in force while the complaint is investigated, and wants to know how the plans ended up covering accidental death only. Customer also asks whether the extra monthly cost of replacing cover can be included in the complaint.
+
+The summary earned 3 of 5 points. It missed the request in the subject line to preserve the recording and the customer's recollection that natural and accidental death carried the same benefit.
+
 ## Start the demo
 
 From the repository root, with Python 3.12 and [uv](https://docs.astral.sh/uv/), run
