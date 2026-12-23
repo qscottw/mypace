@@ -4,6 +4,27 @@ import json
 from evaluate import GOLD, PARTS, ROOT, SYSTEM_HASH, checks, golden, grade, invalid_quotes, save
 
 
+def review_parts(case, prediction, verdict):
+    items = checks(case)
+    evidence = verdict["evidence"]
+    parts = {}
+    for part, field in PARTS.items():
+        criteria = []
+        for name, criterion in items.items():
+            section, group, index = name.split(".")
+            if section != part:
+                continue
+            source = None
+            if index.isdigit():
+                note = case["reference_notes"][part][group][int(index)]
+                source = dict(field=note["source_field"], span=note["source_span"])
+            criteria.append(dict(group=group, criterion=criterion, source=source,
+                                 quote=evidence[name]))
+        parts[part] = dict(output=prediction[field], score=verdict["scores"][part],
+                           criteria=criteria)
+    return parts
+
+
 def main():
     folder = ROOT / "evaluation/evidence-v5"
     run = json.loads((folder / "run.json").read_text())
@@ -22,22 +43,7 @@ def main():
         items = checks(case)
         if invalid_quotes(evidence, prediction) or grade(items, evidence) != verdict["scores"]:
             raise ValueError(f"Invalid judgment for {key}")
-        parts = {}
-        for part, field in PARTS.items():
-            criteria = []
-            for name, criterion in items.items():
-                section, group, index = name.split(".")
-                if section != part:
-                    continue
-                source = None
-                if index.isdigit():
-                    note = case["reference_notes"][part][group][int(index)]
-                    source = dict(field=note["source_field"], span=note["source_span"])
-                criteria.append(dict(group=group, criterion=criterion, source=source,
-                                     quote=evidence[name]))
-            parts[part] = dict(output=prediction[field], score=verdict["scores"][part],
-                               criteria=criteria)
-        reviews[key] = parts
+        reviews[key] = review_parts(case, prediction, verdict)
     save(ROOT / "web/judgments.json", dict(model=run["judge"], cases=reviews))
 
 

@@ -2,25 +2,21 @@ import asyncio
 import math
 import os
 import time
-from pathlib import Path
 from typing import Literal
 
 import httpx
-from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field
 
-ROOT = Path(__file__).parent
-load_dotenv(ROOT / ".env")
-load_dotenv(Path.home() / ".config/mypace/env")
+from provider import ROOT, URL, Email, Strict, Tokens, slots, usage
+from live_evaluation import router
+
 MBC = os.getenv("MBC_MODEL", "deepseek-v4-flash")
 WRITER = os.getenv("WRITER_MODEL", "deepseek-v4-flash")
-URL = "https://4sapi.org/v1/chat/completions"
 app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-slots = asyncio.Semaphore(12)
+app.include_router(router)
 
 RULES = {
     "POLICY_QUERY": "Policy terms, benefits, cover, eligibility, status or servicing such as beneficiary, cancellation, surrender or reinstatement. Exclude mere mentions of policy, claim-only decisions, billing-only issues and contact changes.",
@@ -54,30 +50,11 @@ secure channel. Never ask for sensitive data by email. For spam, pure abuse or n
 the exact text "No reply recommended." Write in English."""
 
 
-class Strict(BaseModel):
-    model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True,
-                              str_min_length=1)
-
-
-class Email(Strict):
-    subject: str = Field(max_length=1000, min_length=0)
-    sender: str = Field(max_length=500)
-    receiver: str = Field(max_length=500)
-    text: str = Field(max_length=40000)
-
-
 class Draft(Strict):
     priority: Literal["LOW", "NORMAL", "URGENT"]
     priority_reason: str
     summary: str
     draft_reply: str
-
-
-class Tokens(BaseModel):
-    model_config = ConfigDict(extra="allow", strict=True)
-    prompt_tokens: int = Field(ge=0)
-    completion_tokens: int = Field(ge=0)
-    total_tokens: int = Field(ge=0)
 
 
 def score(choice):
@@ -131,16 +108,10 @@ async def invoke(client, task, email):
     return record, value
 
 
-def usage(calls, elapsed=0):
-    totals = {k: sum(c["usage"][k] for c in calls if c["usage"] is not None)
-              for k in Tokens.model_fields}
-    return dict(**totals, complete=all(c["usage"] is not None for c in calls),
-                latency_ms=elapsed, calls=calls)
-
-
 @app.exception_handler(RequestValidationError)
-async def invalid(_, exc):
-    return JSONResponse(dict(error="Invalid email", fields=[e["loc"] for e in exc.errors()],
+async def invalid(request, exc):
+    message = "Invalid email" if request.url.path == "/api/triage" else "Invalid evaluation request"
+    return JSONResponse(dict(error=message, fields=[e["loc"] for e in exc.errors()],
                              usage=usage([])), status_code=422)
 
 
@@ -184,7 +155,7 @@ async def results():
 
 # Serve only the published evidence linked from the report, including the frozen V5 runs.
 REPORT_FILES = {
-    "app.py", "metrics.py", "web/app.js", "web/cases.json",
+    "app.py", "metrics.py", "live_evaluation.py", "web/app.js", "web/cases.json",
     "docs/Deliverable-A.md", "docs/Deliverable-B.md", "docs/Deliverable-C.md",
     "data/cases.json", "data/cases.v3.json", "data/cases.v4.json", "data/system-constraints.json",
     "evaluation/thresholds.json", "evaluation/judge-checks.json",

@@ -9,17 +9,21 @@ const percent = p => p == null ? '—' : (p * 100).toFixed(2) + '%'
 const reviews = new Map()
 let judgments = {}
 let view = 'analysis'
+let savedJudge = ''
 const groups = {must_address:'Must address', must_include:'Must include', must_not_include:'Must not include'}
 
 function displayView(next) {
-  const record = selected && el('editor').hidden && judgments[selected.id]
+  const live = !el('output').hidden && current?.liveReview
+  const savedRecord = selected && el('editor').hidden && judgments[selected.id]
+  const record = live || (current?.source === 'Saved run' && !el('output').hidden && savedRecord)
+  el('judgeModel').textContent = live ? 'Live \u00b7 ' + current.liveJudge : 'Saved V5 \u00b7 ' + savedJudge
   view = record ? next : 'analysis'
   el('judgeBar').hidden = !record
   const analysis = view === 'analysis'
   el('analysis').hidden = !analysis
   el('rubrics').hidden = analysis
   el('heading').textContent = analysis ? 'Analysis' : 'Rubric & evidence'
-  el('status').textContent = analysis ? (el('output').hidden ? '' : current.source) : 'Saved run'
+  el('status').textContent = analysis ? (el('output').hidden ? '' : current.source) : (live ? 'Live evaluation' : 'Saved run')
   el('review').scrollTop = 0
   if (!record) return
   for (const key of ['analysis','summary','reply']) {
@@ -150,6 +154,7 @@ function draft(state) {
   el('revise').textContent = state === 'Editing' ? 'Save edit' : 'Edit'
   el('actions').hidden = ['Accepted', 'Discarded', 'No reply recommended'].includes(state)
   el('draft').hidden = state === 'Discarded'
+  updateEvaluation()
   resizeDraft()
 }
 
@@ -216,7 +221,79 @@ el('revise').onclick = () => {
   draft(el('draft').readOnly ? 'Editing' : 'Pending review')
   el('draft').focus()
 }
-el('draft').oninput = () => { current.text = el('draft').value }
+el('draft').oninput = () => {
+  current.text = el('draft').value
+  if (current.liveReview) {
+    delete current.liveReview
+    current.evaluationStatus = 'Draft changed. Evaluate again to update the scores.'
+    displayView('analysis')
+  }
+  updateEvaluation()
+}
+
+function updateEvaluation() {
+  const running = current?.evaluating
+  el('evaluate').disabled = running || !el('draft').value.trim()
+  el('evaluate').hidden = current?.state === 'Discarded'
+  el('evaluate').textContent = running ? 'Evaluating…' : 'Evaluate live'
+  el('evalStatus').textContent = current?.evaluationStatus || '4 calls · 2 rubrics, then 2 judges'
+  const stats = current?.evaluationUsage || []
+  el('evalUsage').hidden = !stats.length
+  el('evalTotal').textContent = 'Evaluation · ' + stats.reduce((total, u) => total + u.calls.length, 0) +
+    ' calls · ' + stats.reduce((total, u) => total + u.total_tokens, 0).toLocaleString() + ' tokens'
+  el('evalCalls').textContent = JSON.stringify(stats, null, 2)
+}
+
+async function evaluationStep(path, payload, item) {
+  const response = await fetch('/api/' + path, {
+    method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+  })
+  const data = await response.json()
+  if (data.usage) item.evaluationUsage.push(data.usage)
+  if (!response.ok) throw new Error(data.error || 'Evaluation failed')
+  return data
+}
+
+el('evaluate').onclick = async () => {
+  const item = current
+  const request = revision
+  const email = Object.fromEntries(new FormData(el('editor')))
+  const draft = el('draft').value
+  item.evaluating = true
+  delete item.liveReview
+  displayView('analysis')
+  item.evaluationUsage = []
+  item.evaluationStatus = 'Creating separate rubrics from the email…'
+  updateEvaluation()
+  try {
+    const {rubrics} = await evaluationStep('rubrics', email, item)
+    if (revision !== request || current !== item || item.text !== draft || item.state === 'Discarded') {
+      item.evaluationStatus = 'Evaluation stopped before judging. Run again to score the current draft.'
+      return
+    }
+    item.evaluationStatus = 'Checking summary and reply independently…'
+    updateEvaluation()
+    const data = await evaluationStep('evaluate', {
+      email, rubrics, summary: item.result.summary, draft_reply: draft
+    }, item)
+    if (item.text !== draft || item.state === 'Discarded') {
+      item.evaluationStatus = 'Draft changed. Run again to score this version.'
+      return
+    }
+    item.liveJudge = data.usage.calls[0].model
+    item.liveReview = data.review
+    item.evaluationStatus = 'Live evaluation complete'
+  } catch (error) {
+    item.evaluationStatus = error.message + '. Please retry.'
+  } finally {
+    item.evaluating = false
+    if (current === item && !el('output').hidden) {
+      updateEvaluation()
+      displayView(view)
+    }
+  }
+}
+
 el('analyze').onclick = async () => {
   if (!el('editor').reportValidity()) return
   const email = Object.fromEntries(new FormData(el('editor')))
@@ -250,7 +327,7 @@ async function start() {
     if (!response.ok) throw new Error('Missing evaluation')
     const data = await response.json()
     judgments = data.cases
-    el('judgeModel').textContent = data.model
+    savedJudge = data.model
   } catch {
     el('judgeBar').hidden = true
     add(el('review'), 'p', 'Saved judge results unavailable. Reload to retry.')

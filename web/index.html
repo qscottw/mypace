@@ -41,7 +41,7 @@
   <section id="review">
     <div class="row"><h2 id="heading">Analysis</h2><span class="spacer"></span><span id="status"></span></div>
     <div id="judgeBar" hidden>
-      <div class="row"><strong>Rubrics & LLM judge · V5</strong><small id="judgeModel"></small></div>
+      <div class="row"><strong>Rubrics & LLM judge</strong><small id="judgeModel"></small></div>
       <div class="views" role="group" aria-label="Review view">
         <button id="analysisView">Analysis</button>
         <button id="summaryView">Summary <b></b></button>
@@ -68,6 +68,10 @@
         <div class="row" id="actions"><button id="accept" class="primary">Accept</button>
         <button id="revise">Edit</button><button id="discard">Discard</button></div>
       </div>
+      <div class="run"><button id="evaluate">Evaluate live</button>
+        <small role="status" id="evalStatus"></small>
+      </div>
+      <details hidden id="evalUsage"><summary id="evalTotal"></summary><pre id="evalCalls"></pre></details>
     </div>
     <details hidden id="usage"><summary id="total"></summary><pre id="calls"></pre></details>
     </section>

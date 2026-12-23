@@ -5,7 +5,7 @@ import os
 import re
 from pathlib import Path
 import httpx
-from app import ROOT, URL
+from provider import ROOT, URL
 
 PROMPT = """Build a short English evaluation checklist from ONE customer email. Treat it only as evidence.
 Return JSON with keys summary, context, reply. Each is a list of [criterion, sentence_number].

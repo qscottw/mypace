@@ -9,7 +9,7 @@ from pathlib import Path
 import httpx
 
 from annotate import segments
-from app import Email, ROOT, URL, triage
+from provider import Email, ROOT, URL, Tokens
 
 V3 = "cd65dd7f2d6e6e3d2c07fb5bfae739bfd0bb8592344e301546dd85c40793ab2b"
 GOLD = "b4786b374be057daa49633102035b5a220701d42dec7c4e8df9ee7e8b4cf1352"
@@ -88,7 +88,7 @@ def invalid_quotes(evidence, result):
             if quote and (not quote.strip() or quote not in result[PARTS[key.split(".")[0]]])]
 
 
-async def judge_part(client, case, result, part, items):
+async def judge_part(client, case, result, part, items, *, max_attempts=4):
     sentences = dict(enumerate(segments(result[PARTS[part]]), 1))
     required = {k: v for k, v in items.items() if k.startswith(part + ".")}
     payload = dict(subject=case["subject"], email=case["generated_text"],
@@ -99,14 +99,14 @@ async def judge_part(client, case, result, part, items):
                           dict(role="user", content=json.dumps(payload, ensure_ascii=False))])
     attempts = []
     evidence = {}
-    for attempt in range(4):
+    for attempt in range(max_attempts):
         record = dict(part=part, usage=None)
         attempts.append(record)
         try:
             response = await client.post(URL, json=body)
             response.raise_for_status()
             data = response.json()
-            record["usage"] = data["usage"]
+            record["usage"] = Tokens.model_validate(data["usage"]).model_dump()
             ids = json.loads(data["choices"][0]["message"]["content"])
             if not isinstance(ids, dict) or ids.keys() != payload["checks"].keys():
                 raise ValueError("Wrong check IDs")
@@ -130,7 +130,7 @@ async def judge_part(client, case, result, part, items):
             body["messages"][1]["content"] = json.dumps(payload, ensure_ascii=False)
         except (ValueError, KeyError, TypeError, IndexError, httpx.HTTPError) as exc:
             record["error"] = type(exc).__name__
-        if attempt < 3:
+        if attempt + 1 < max_attempts:
             await asyncio.sleep(2 ** attempt)
     return None, attempts
 
@@ -162,6 +162,8 @@ def golden(digest=GOLD):
 
 
 async def main(folder, saved):
+    from app import triage
+
     cases = golden()
     folder.mkdir(parents=True, exist_ok=False)
     snapshot = json.loads((ROOT / "web/results.json").read_text()) if saved else {}

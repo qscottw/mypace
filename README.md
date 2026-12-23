@@ -112,6 +112,18 @@ answers. Keep reference notes out of the web inbox.
 
 In the inbox, select Summary or Draft reply under Rubrics & LLM judge. Expand a
 criterion for its original email evidence or global rule and the judge's citation.
-These views show the frozen V5 output even after a fresh analysis or draft edit.
+The Saved V5 label identifies historical scores. Live evaluation uses the current summary and draft. Editing the draft invalidates its live evaluation.
 Use `uv run python export_review.py` to regenerate web/judgments.json from the
 recorded V5 evaluation. No model calls are made during export or display.
+
+
+### Evaluate a new or edited reply
+
+Select **Evaluate live** below a draft. For a new email, run **Analyze email** first. Evaluation is optional and adds 4 model calls to the usual 6 triage calls. The inbox displays the score, source text, judge citations and separate evaluation usage. Live rubrics are provisional and kept outside the frozen benchmark.
+
+1. `POST /api/rubrics` accepts the same 4 email fields as triage. Extra fields, including proposed answers, receive HTTP 422. Two independent calls see only the numbered subject and body. Each builds criteria for its own task. The service validates the cited sentence IDs, with 0 indicating the subject.
+2. `POST /api/evaluate` accepts `email`, the returned `rubrics`, `summary` and `draft_reply`. Each judge sees the subject, body, its own checks and its own candidate sentences. The service excludes generator instructions, conversation history, model identity and the other candidate. Python resolves citations, applies global checks and calculates scores.
+
+Both endpoints return per-call usage. Each uses 2 parallel requests with fresh messages. Incomplete results return HTTP 502 with available usage. The live path makes no automatic retries. The default rubric model and judge are DeepSeek V4 Pro. Set `RUBRIC_MODEL` to select a different generator. The caller supplies the rubric to the second endpoint, so treat this as a reviewer tool. For a production audit, persist approved rubric versions and bind each to its source email on the server.
+
+Run `uv run python -m unittest test_live_evaluation` to check request isolation with a simulated provider.

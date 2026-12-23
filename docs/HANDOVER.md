@@ -15,7 +15,7 @@ uv run uvicorn app:app --host 127.0.0.1 --port 8765
 ~~~
 
 - Open the inbox and select one of the 50 saved emails. Compare the reference labels with the predictions. Expand a Summary or Draft reply criterion to inspect the original evidence and judge citation. This uses local files.
-- **The judge panel always describes the saved V5 candidate.** Editing a draft or running a fresh analysis leaves the historical scores on screen. Review actions reset on reload. Sending mail is outside the demo.
+- Use **Evaluate live** for 2 email-only rubric calls followed by 2 isolated judge calls. Saved V5 scores describe the original candidate. Review actions reset on reload. Sending mail is outside the demo.
 - Live analysis uses the 4sapi.org gateway. Set `FOURSAPI_API_KEY` in the process environment, project `.env` or `~/.config/mypace/env`, in that order of precedence. Restart after changing settings. See [.env.example](../.env.example) for model overrides. StormAI was used separately to generate test emails.
 
 ## Live service
@@ -28,7 +28,7 @@ curl -sS http://127.0.0.1:8765/api/triage \
   -d '{"subject":"Post","sender":"alex@example.com","receiver":"support@mypace.example","text":"Can I change my mailing address next month?"}'
 ~~~
 
-[app.py](../app.py) defines the sole business endpoint, `POST /api/triage`. The candidate receives only subject, sender, receiver and text. Five independent binary classifiers and one writer run concurrently, defaulting to DeepSeek V4 Flash.
+[app.py](../app.py) defines the triage endpoint, `POST /api/triage`. The candidate receives only subject, sender, receiver and text. Five independent binary classifiers and one writer run concurrently, defaulting to DeepSeek V4 Flash.
 
 | Response | How to interpret it |
 |---|---|
@@ -70,7 +70,7 @@ Brier score was 0.07885 across 245 available positive probabilities. Fourteen of
 ### Where the scores come from
 
 1. [data/cases.json](../data/cases.json) holds V5 labels, priority and separate reference notes. Write each criterion from the original email and cite an exact subject or body span. Select applicable [global rules](../data/system-constraints.json). Freeze references before viewing candidate outputs. The historical V4 annotation generator is outside this V5 workflow.
-2. [evaluate.py](../evaluate.py) checks frozen hashes and calls DeepSeek V4 Pro separately for summary and reply. Each judge sees the subject, email body, its own candidate sentences and applicable checks. The service response excludes both judges. The temporary HTTP wrapper used in the robustness experiment is absent from the running app.
+2. [evaluate.py](../evaluate.py) checks frozen hashes and calls DeepSeek V4 Pro separately for summary and reply. Each judge sees the subject, email body, its own candidate sentences and applicable checks. Triage is separate from the optional /api/rubrics and /api/evaluate endpoints. See the README for their request contracts.
 3. Each covered `must_address` or `must_include` earns one point. Each `must_not_include` violation deducts one. Divide the nonnegative total by the possible positive points, then average case percentages. Inspect the sentence evidence alongside the score.
 4. [metrics.py](../metrics.py) applies [thresholds.json](../evaluation/thresholds.json). [export_review.py](../export_review.py) builds [web/judgments.json](../web/judgments.json) from the V5 records. The inbox reads [web/cases.json](../web/cases.json) and [web/results.json](../web/results.json).
 
@@ -103,4 +103,4 @@ The following operations incur provider charges. Use a fresh output directory fo
 
 - **Judge validity.** Compare the [B-005 output](../evaluation/robustness-02/http/B-005.json) with [judge citations](../evaluation/robustness-02/http/B-005-judge.json). Three additional evaluations of the fixed texts reproduced the same full scores and evidence. Add controlled pairs that change the requested action while keeping the business object fixed. Include valid paraphrases and test unseen pairs before changing the judge prompt. MP-047 was a separate historical quotation validation problem.
 - **Classifier repeatability.** The same B-005 HTTP request produced PREMIUM_BILLING P(Yes) values of 4.72%, 91.44% and 70.40%. The cause is unresolved. Keep repeated predictions separate from repeated judging of a fixed response.
-- **Next two weeks.** Follow [Deliverable C](Deliverable-C.md). First retrieve authorized customer history, attachments and applicable policy terms. Then validate citations, clarify only material gaps, and compare multilingual enquiries in written Cantonese, Traditional and Simplified Chinese and mixed Chinese-English. Production rubric generation remains a proposal. Use source evidence and keep candidate answers hidden during rubric creation.
+- **Next two weeks.** Follow [Deliverable C](Deliverable-C.md). First retrieve authorized customer history, attachments and applicable policy terms. Then validate citations, clarify only material gaps, and compare multilingual enquiries in written Cantonese, Traditional and Simplified Chinese and mixed Chinese-English. The live rubric prototype needs CS review before production use. Use source evidence and keep candidate answers hidden during rubric creation.
