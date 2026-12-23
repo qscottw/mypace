@@ -52,9 +52,12 @@ The best priority accuracy was 78% and the best urgent precision was 55%. I woul
 
 - Verify identity and access rights before linking earlier messages, attachments, application forms and policy records. Treat a matching sender address as a lookup clue.
 - Retrieve the policy schedule, endorsements, product guidance and terms applicable on the event date. In MP-002, check the benefit schedule and both assessments to explain the two $2,000 lens payments. The email alone cannot establish the reason for the limit.
+- Have CS, product and compliance specialists define and version shared rules for privacy, authority and unsupported commitments. For each sampled enquiry, a separate LLM would use only the email, verified records and approved rules to draft summary and reply criteria. Require a source citation for each criterion. Keep both candidate outputs hidden from the generator and freeze the rubric before scoring.
 
 ### Week 2 — Make answers verifiable for CS
 
 - Compare indexed retrieval (RAG) with an agent searching approved documents directly. Cite each retrieved fact with a message, attachment page or policy clause and version. Flag conflicts. Ask the customer only for missing details that could change the answer and cannot be resolved internally.
 - Compare factual accuracy, citation accuracy, repeated questions and CS review time against the email-only baseline. I expect the largest gain in drafting, moderate gains in summaries of incomplete follow-ups and smaller gains in classification.
 - Add Traditional and Simplified Chinese, written Cantonese and mixed Chinese-English enquiries. I expect language handling to be a relatively small challenge. Verify that equivalent requests preserve priority, intent and the meaning of colloquial insurance terms.
+- Trial separate summary and reply judges on all high-risk cases, including imminent lapses and third-party disclosures, plus a random 5% of routine mail. Report results separately to avoid overstating the frequency of high-risk errors.
+- Each week, have CS specialists independently annotate a sample from both groups before seeing the generated rubrics or scores. Measure missed requests and unsupported criteria, then check judge decisions against human ratings, including perfect scores. Use disagreements to revise the generator or judge and rerun the frozen benchmark.
