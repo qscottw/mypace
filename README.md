@@ -11,7 +11,7 @@ Review a customer email, check the proposed labels and priority, and review a dr
 | Compare models | [Evaluation Results](http://127.0.0.1:8765/#overview) | Inspect the overview, [scorecard](http://127.0.0.1:8765/#metrics), [case comparison](http://127.0.0.1:8765/#cases/MP-009/sol) and [judge audit](http://127.0.0.1:8765/#judge). |
 | Read the case study | [Deliverables](http://127.0.0.1:8765/#docs/C) | Read deliverables A, B and C and this guide. |
 
-Each demo set contains 3 urgent, 17 normal and 5 low-priority emails. The recorded V5 experiments used all 50 emails before the demo split. These scores measure regression on development data.
+Golden Set uses GS-001 through GS-025 and Synthetic Dataset uses SD-001 through SD-025. Case comparison accepts either the demo ID or the original MP ID. Each demo set contains 3 urgent, 17 normal and 5 low-priority emails. The recorded V5 experiments used all 50 emails before the demo split. These scores measure regression on development data.
 
 **Without starting the server**, open [Results.html](Results.html) locally after cloning. It includes 200 saved predictions, 400 summary and reply judgments, and the write-ups. The localhost links above use the running demo.
 

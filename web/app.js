@@ -96,12 +96,6 @@ function add(parent, tag, text) {
   return child
 }
 
-// Fixed split balances priority, intent and label count across the two demo lists.
-const syntheticIds = new Set([
-  'MP-002','MP-003','MP-005','MP-006','MP-007','MP-009','MP-014','MP-018','MP-020',
-  'MP-021','MP-022','MP-024','MP-025','MP-028','MP-032','MP-037','MP-038','MP-039',
-  'MP-042','MP-043','MP-044','MP-046','MP-047','MP-048','MP-049'
-])
 let canRun = false
 let liveMode = false
 let offlineSelection
@@ -114,14 +108,14 @@ function inbox() {
   const q = el('search').value.trim().toLowerCase()
   const label = el('filter').value
   const rows = liveMode ? syntheticCases :
-    goldenCases.filter(c => [c.id, c.subject, c.text, c.sender].join(' ').toLowerCase().includes(q)
+    goldenCases.filter(c => [c.display_id, c.id, c.subject, c.text, c.sender].join(' ').toLowerCase().includes(q)
       && (!label || (label === 'OTHER' ? !c.label.length : c.label.includes(label))))
   el('count').textContent = rows.length
   el('list').replaceChildren()
   for (const c of rows) {
     const button = add(el('list'), 'button', '')
     if (c === selected) button.className = 'active'
-    add(button, 'small', c.id)
+    add(button, 'small', c.display_id)
     add(button, 'strong', c.subject)
     add(button, 'span', c.text)
     button.onclick = () => select(c)
@@ -140,7 +134,7 @@ function select(c, restore = false) {
   selected = c
   inbox()
   document.querySelector('article').scrollTop = 0
-  el('number').textContent = c?.id || 'NEW EMAIL'
+  el('number').textContent = c?.display_id || 'NEW EMAIL'
   if (liveMode) {
     sample = c
     if (!restore) {
@@ -394,8 +388,8 @@ window.addEventListener('message', event => {
 })
 async function start() {
   const cases = await (await fetch('cases.json')).json()
-  goldenCases = cases.filter(c => !syntheticIds.has(c.id))
-  syntheticCases = cases.filter(c => syntheticIds.has(c.id))
+  goldenCases = cases.filter(c => c.display_id.startsWith('GS-'))
+  syntheticCases = cases.filter(c => c.display_id.startsWith('SD-'))
   el('sampleCount').textContent = syntheticCases.length
   const response = await fetch('results.json', {cache:'no-store'})
   saved = response.ok ? await response.json() : {}
@@ -413,9 +407,10 @@ async function start() {
   }
   const params = new URLSearchParams(location.search)
   if (['summary', 'reply'].includes(params.get('view'))) view = params.get('view')
-  const requested = params.get('case')
-  offlineSelection = goldenCases.find(c => c.id === requested) || goldenCases[0]
-  const requestedSample = syntheticCases.find(c => c.id === requested)
+  const requested = params.get('case')?.toUpperCase()
+  const matches = c => c.display_id === requested || c.id === requested
+  offlineSelection = goldenCases.find(matches) || goldenCases[0]
+  const requestedSample = syntheticCases.find(matches)
   sample = requestedSample || syntheticCases[0]
   if (requestedSample && !location.hash) history.replaceState(null, '', '#live')
   const models = await fetch('/api/models', {cache:'no-store'})
