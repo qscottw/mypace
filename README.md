@@ -6,13 +6,12 @@ Review a customer email, check the proposed labels and priority, and review a dr
 
 | I want to… | Open in the demo | What I can inspect |
 |---|---|---|
-| Review previous runs | [Offline Run Results](http://127.0.0.1:8765/#offline) | Search 50 saved emails. Compare reference and predicted labels, then expand the summary and reply scores to see the evidence. |
-| Try a new email | [Live Inference](http://127.0.0.1:8765/#live) | Supply provider details at startup. Choose models, edit a sample or compose a new enquiry, then run the full pipeline. |
-| See the recommendation | [Overview](http://127.0.0.1:8765/#overview) | Compare 4 configurations by quality, latency, cost and fitness. |
-| Check the numbers | [Scorecard](http://127.0.0.1:8765/#metrics) | Review 12 pass/fail thresholds, per-intent F1 and confidence calibration. |
-| Compare answers side by side | [Case comparison](http://127.0.0.1:8765/#cases/MP-009/sol) | Inspect 4 answers to the same email, with rubrics, citations and raw predictions. |
-| Investigate scoring errors | [Judge audit](http://127.0.0.1:8765/#judge) | Review controlled tests and a full-score error involving a request to preserve a call recording. |
-| Read the case study | [Write-ups](http://127.0.0.1:8765/#docs/C) | Read the 3 deliverables and this guide. |
+| Review saved predictions | [Golden Set](http://127.0.0.1:8765/#offline) | Search 25 emails and compare labels, drafts, scores and supporting quotes. |
+| Try live inference | [Synthetic Dataset](http://127.0.0.1:8765/#live) | Browse the other 25 emails. With a provider configured, edit an example or write a new enquiry and run the full pipeline. |
+| Compare models | [Evaluation Results](http://127.0.0.1:8765/#overview) | Inspect the overview, [scorecard](http://127.0.0.1:8765/#metrics), [case comparison](http://127.0.0.1:8765/#cases/MP-009/sol) and [judge audit](http://127.0.0.1:8765/#judge). |
+| Read the case study | [Deliverables](http://127.0.0.1:8765/#docs/C) | Read deliverables A, B and C and this guide. |
+
+Each demo set contains 3 urgent, 17 normal and 5 low-priority emails. The recorded V5 experiments used all 50 emails before the demo split. These scores measure regression on development data.
 
 **Without starting the server**, open [Results.html](Results.html) locally after cloning. It includes 200 saved predictions, 400 summary and reply judgments, and the write-ups. The localhost links above use the running demo.
 
@@ -27,20 +26,20 @@ uv run uvicorn app:app --host 127.0.0.1 --port 8765
 
 1. **API base URL** — Press Enter for offline review, or enter the OpenAI-compatible base URL supplied by your provider, such as `https://provider.example/v1`.
 2. **API key** — Enter the key at the hidden terminal prompt. Press Enter to skip live inference. The server keeps the key in memory for this session.
-3. **Open [MyPace](http://127.0.0.1:8765/)** when startup finishes. The inbox starts on Offline Run Results. Restart the server to change providers.
+3. **Open [MyPace](http://127.0.0.1:8765/)** when startup finishes. The inbox starts on Golden Set. Restart the server to change providers.
 
 Leaving either prompt empty skips provider calls. With both values present, the server requests `GET /models` and sends 1 short, potentially billable Yes/No probe per listed model to `POST /chat/completions`. If discovery fails or no model returns usable log probabilities and usage, the terminal explains the issue and the demo stays offline. Offline review, the evaluation report and the write-ups always work without a key.
 
 ## Run live inference
 
-Select **Live Inference**, then choose 2 models in the upper left. The same model can fill both roles.
+Select **Synthetic Dataset**, then choose 2 models in the upper left. The same model can fill both roles.
 
 | Selector | Available choices | Responsibilities |
 |---|---|---|
 | Classification | Models that passed the Yes/No probability probe | 5 independent intent decisions and per-intent confidence |
 | Writing & evaluation | All models listed by the provider | Priority and reason, summary, draft, 2 rubrics and 2 judges |
 
-Select 1 of 6 editable examples or **New email**. Choose **Run inference** once. A normal run makes 10 calls.
+Select 1 of 25 editable examples or **New email**. Choose **Run inference** once. A normal run makes 10 calls.
 
 1. The 5 classifiers, 1 writer and 2 rubric generators start in parallel. Each generator receives the original email alone.
 2. Once both rubrics and the candidate outputs are ready, 2 judges run in parallel. Each receives the email, its own criteria and its own candidate.
@@ -48,7 +47,7 @@ Select 1 of 6 editable examples or **New email**. Choose **Run inference** once.
 
 The full pipeline requires chat completions with structured JSON and usage. Some listed models may lack these capabilities. Failed steps show an error and available usage. Live results stay separate from the saved V5 benchmark.
 
-## Write-ups and evaluation evidence
+## Deliverables and evaluation evidence
 
 | Document | Main question | Supporting files |
 |---|---|---|

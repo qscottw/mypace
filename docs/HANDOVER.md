@@ -14,8 +14,8 @@ uv sync --locked
 uv run uvicorn app:app --host 127.0.0.1 --port 8765
 ~~~
 
-- Open the inbox and select one of the 50 saved emails. Compare the reference labels with the predictions. Expand a Summary or Draft reply criterion to inspect the original evidence and judge citation. This uses local files.
-- Press Enter at either startup prompt for offline mode. For Live Inference, enter an OpenAI-compatible API base URL followed by its key. Startup sends 1 short probability probe per listed model. Only compatible models can classify.
+- Open Golden Set and select one of the 25 saved emails. Compare the reference labels with the predictions. Expand a Summary or Draft reply criterion to inspect the original evidence and judge citation. This uses local files.
+- Press Enter at either startup prompt for offline mode. To run inference in Synthetic Dataset, enter an OpenAI-compatible API base URL followed by its key. Startup sends 1 short probability probe per listed model. Only compatible models can classify.
 - Select an example or enter a new email and click **Run inference**. The 6 triage calls and 2 independent rubric calls start together. The 2 judges then score the outputs. See the [README](../README.md) for benchmark CLI credentials and the distinction between saved and live data.
 
 ## Live service

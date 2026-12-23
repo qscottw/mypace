@@ -11,13 +11,10 @@
 <header>
   <div class="brand"><span class="mark"><i></i><i></i><i></i></span>MyPace</div>
   <div class="pages" role="navigation" aria-label="Workspace">
-    <a href="#offline" aria-current="page">Offline Run Results</a>
-    <a href="#live" id="liveLink" hidden>Live Inference</a>
-    <a href="#overview">Overview</a>
-    <a href="#metrics">Scorecard</a>
-    <a href="#cases">Case comparison</a>
-    <a href="#judge">Judge audit</a>
-    <a href="#docs">Write-ups</a>
+    <a href="#offline" aria-current="page">Golden Set</a>
+    <a href="#live">Synthetic Dataset</a>
+    <a href="#overview">Evaluation Results</a>
+    <a href="#docs">Deliverables</a>
   </div>
 </header>
 <iframe id="report" title="Evaluation report" hidden></iframe>
@@ -27,12 +24,14 @@
     <input id="search" type="search" placeholder="Search cases..." aria-label="Search cases">
     <select id="filter" aria-label="Filter by reference label"><option value="">All reference labels</option></select></div>
     <div class="top" id="liveTools" hidden>
+      <section id="modelTools" hidden>
       <h2>Models</h2>
       <label>Classification<select id="classifier"></select></label>
       <label>Writing &amp; evaluation<select id="model"></select></label>
       <p>Classification needs token probabilities for confidence scores. Any listed model can be tried for priority, summary, draft, rubrics and judging.</p>
       <button id="new">+ New email</button>
-      <h3>Sample emails</h3>
+      </section>
+      <h2>Sample emails <small id="sampleCount"></small></h2>
     </div>
     <nav id="list"></nav>
   </aside>

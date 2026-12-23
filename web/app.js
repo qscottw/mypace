@@ -87,7 +87,7 @@ function resizeDraft() {
 for (const name of ['analysis','summary','reply']) {
   el(name + 'View').onclick = () => displayView(name)
 }
-let cases, saved, selected, current
+let goldenCases, syntheticCases, saved, selected, current
 
 function add(parent, tag, text) {
   const child = document.createElement(tag)
@@ -96,7 +96,13 @@ function add(parent, tag, text) {
   return child
 }
 
-const sampleIds = ['MP-009','MP-002','MP-049','MP-021','MP-047','MP-048']
+// Fixed split balances priority, intent and label count across the two demo lists.
+const syntheticIds = new Set([
+  'MP-002','MP-003','MP-005','MP-006','MP-007','MP-009','MP-014','MP-018','MP-020',
+  'MP-021','MP-022','MP-024','MP-025','MP-028','MP-032','MP-037','MP-038','MP-039',
+  'MP-042','MP-043','MP-044','MP-046','MP-047','MP-048','MP-049'
+])
+let canRun = false
 let liveMode = false
 let offlineSelection
 let sample
@@ -107,8 +113,8 @@ let editorData
 function inbox() {
   const q = el('search').value.trim().toLowerCase()
   const label = el('filter').value
-  const rows = liveMode ? sampleIds.map(id => cases.find(c => c.id === id)) :
-    cases.filter(c => [c.id, c.subject, c.text, c.sender].join(' ').toLowerCase().includes(q)
+  const rows = liveMode ? syntheticCases :
+    goldenCases.filter(c => [c.id, c.subject, c.text, c.sender].join(' ').toLowerCase().includes(q)
       && (!label || (label === 'OTHER' ? !c.label.length : c.label.includes(label))))
   el('count').textContent = rows.length
   el('list').replaceChildren()
@@ -143,7 +149,8 @@ function select(c, restore = false) {
     }
     const source = editorData || c || {receiver:'support@mypace.example'}
     for (const field of fields) el('editor').elements[field].value = source[field] || ''
-    reset('Run inference to see the analysis, rubrics and judge scores.')
+    reset(canRun ? 'Run inference to see the analysis, rubrics and judge scores.'
+      : 'Read-only preview. Supply a provider URL and API key at startup to run inference.')
     if (liveItem) show(liveItem)
     updateRun()
     displayView('analysis')
@@ -265,7 +272,7 @@ function updateEvaluation() {
 let progress = ''
 function updateRun() {
   if (!liveMode) return
-  for (const field of el('editor').elements) field.readOnly = running
+  for (const field of el('editor').elements) field.readOnly = !canRun || running
   for (const control of document.querySelectorAll('#liveTools select, #new, #list button, #analyze, #actions button')) {
     control.disabled = running
   }
@@ -287,7 +294,7 @@ async function post(path, payload, models) {
 }
 
 async function run(full) {
-  if (running || !liveMode || !el('editor').reportValidity()) return
+  if (running || !canRun || !liveMode || !el('editor').reportValidity()) return
   const email = Object.fromEntries(new FormData(el('editor')))
   const model = el('model').value
   const classifier = el('classifier').value
@@ -348,8 +355,8 @@ const reportPages = ['overview','metrics','cases','judge','docs']
 function navigate() {
   const page = location.hash.slice(1).split('/')[0]
   const report = reportPages.includes(page)
-  const live = page === 'live' && !el('liveLink').hidden
-  const tab = report ? page : live ? 'live' : 'offline'
+  const live = page === 'live'
+  const tab = report ? (page === 'docs' ? 'docs' : 'overview') : (live ? 'live' : 'offline')
   for (const link of document.querySelectorAll('.pages a')) {
     if (link.hash === '#' + tab) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
@@ -369,7 +376,8 @@ function navigate() {
   if (!live) {
     for (const button of document.querySelectorAll('#actions button')) button.disabled = false
   }
-  el('liveTools').hidden = el('liveRun').hidden = el('editor').hidden = !live
+  el('liveTools').hidden = el('editor').hidden = !live
+  el('liveRun').hidden = !live || !canRun
   el('offlineTools').hidden = el('message').hidden = live
   if (changed) view = 'analysis'
   if (changed || (!selected && !live)) select(live ? sample : offlineSelection, true)
@@ -385,7 +393,10 @@ window.addEventListener('message', event => {
   }
 })
 async function start() {
-  cases = await (await fetch('cases.json')).json()
+  const cases = await (await fetch('cases.json')).json()
+  goldenCases = cases.filter(c => !syntheticIds.has(c.id))
+  syntheticCases = cases.filter(c => syntheticIds.has(c.id))
+  el('sampleCount').textContent = syntheticCases.length
   const response = await fetch('results.json', {cache:'no-store'})
   saved = response.ok ? await response.json() : {}
   for (const [key, title] of Object.entries(names)) el('filter').add(new Option(title, key))
@@ -402,8 +413,11 @@ async function start() {
   }
   const params = new URLSearchParams(location.search)
   if (['summary', 'reply'].includes(params.get('view'))) view = params.get('view')
-  offlineSelection = cases.find(c => c.id === params.get('case')) || cases[0]
-  sample = cases.find(c => c.id === sampleIds[0])
+  const requested = params.get('case')
+  offlineSelection = goldenCases.find(c => c.id === requested) || goldenCases[0]
+  const requestedSample = syntheticCases.find(c => c.id === requested)
+  sample = requestedSample || syntheticCases[0]
+  if (requestedSample && !location.hash) history.replaceState(null, '', '#live')
   const models = await fetch('/api/models', {cache:'no-store'})
     .then(r => r.json()).catch(() => ({classifiers:[]}))
 
@@ -413,7 +427,8 @@ async function start() {
     const preferred = 'deepseek-v4-flash'
     if (models.classifiers.includes(preferred)) el('classifier').value = preferred
     el('model').value = el('classifier').value
-    el('liveLink').hidden = false
+    canRun = true
+    el('modelTools').hidden = false
   }
   window.addEventListener('hashchange', navigate)
   navigate()

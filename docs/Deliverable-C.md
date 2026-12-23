@@ -26,7 +26,7 @@ I froze 50 synthetic English emails adapted from Galileo, ICB and FOS. Prompt an
 
 - **Classification.** Exact match requires the entire label set. Micro F1 pools positive decisions, while macro F1 gives each intent equal weight. Priority accuracy covers all 3 tiers. Urgent recall is the fraction of urgent cases caught. Precision is the fraction of alerts that warrant immediate attention.
 - **Confidence.** I use the probability of the emitted Yes or No token because it measures the decision directly. Expected calibration error (ECE) weights the absolute confidence–accuracy gap by bucket size. The Brier score averages squared errors of P(Yes) against the binary label where available. Flash averaged 92.4% confidence in the 90–95% bucket and got 7 of 8 decisions right. This is weak evidence for automating any individual case.
-- **Writing.** I use 2 offline Pro calls to independently assess the summary and reply against source-backed criteria and shared rules. Each covered request or required fact earns 1 point. Each violation costs 1 point. Divide by the possible positive points, floor at 0 and average across emails. Groundedness is the share of drafts without a judge-flagged unsupported claim. For new mail, **Evaluate live** makes 4 isolated calls. The first 2 derive separate rubrics from the email alone. Each judge then sees the email, its checks and its own candidate, with no generator history. These provisional scores stay separate from V5. [Live evaluation](../live_evaluation.py)
+- **Writing.** I use 2 offline Pro calls to independently assess the summary and reply against source-backed criteria and shared rules. Each covered request or required fact earns 1 point. Each violation costs 1 point. Divide by the possible positive points, floor at 0 and average across emails. Groundedness is the share of drafts without a judge-flagged unsupported claim. For new mail, **Run inference** includes 4 isolated evaluation calls. The first 2 derive separate rubrics from the email alone. Each judge then sees the email, its checks and its own candidate, with no generator history. These provisional scores stay separate from V5. [Live evaluation](../live_evaluation.py)
 - **Operations.** Median latency reflects a typical wait and p95 exposes slow cases. I estimate cost from token usage across the parallel calls and writer retries. Offline judging is separate from the CS request.
 
 ### Where the judge failed
@@ -56,16 +56,17 @@ The best priority accuracy was 78% and the best urgent precision was 55%. I woul
 
 ## What I would do with 2 more weeks
 
-### Week 1 — Retrieve customer and policy context
+### Week 1 — Verify records, agree on safeguards and build evidence-based rubrics
 
-- Verify identity and access rights before linking earlier messages, attachments, application forms and policy records. Treat a matching sender address as a lookup clue.
-- Retrieve the policy schedule, endorsements, product guidance and terms applicable on the event date. In MP-002, check the benefit schedule and both assessments to explain the 2 lens payments of $2,000 each. The email alone cannot establish the reason for the limit.
-- Have CS, product and compliance specialists define and version shared rules for privacy, authority and unsupported commitments. For each sampled enquiry, a separate LLM would use only the email, verified records and approved rules to draft summary and reply criteria. Require a source citation for each criterion. Keep both candidate outputs hidden from the generator and freeze the rubric before scoring.
+- Verify identity and access before linking email history, attachments, applications and policy records. A matching email address is only a lookup clue.
+- Retrieve the schedule, endorsements, product guidance and terms in force on the event date. For MP-002, check the schedule and both assessments to explain the 2 lens payments of $2,000 each.
+- Have CS, product and compliance teams version rules for privacy, authority and commitments. Generate separate summary and reply rubrics from the email, verified records and rules. Cite each criterion and freeze both rubrics before scoring. Keep candidates hidden from the generator.
+- Have CS independently annotate high-risk and routine enquiries before seeing generated rubrics. Check for missed requests and unsupported criteria.
 
-### Week 2 — Make answers verifiable for CS
+### Week 2 — Compare retrieval methods, test multilingual enquiries and audit judge accuracy
 
-- Compare indexed retrieval (RAG) with an agent searching approved documents directly. Cite each retrieved fact with a message, attachment page or policy clause and version. Flag conflicts. Ask the customer only for missing details that could change the answer and cannot be resolved internally.
-- Compare factual accuracy, citation accuracy, repeated questions and CS review time against the email-only baseline. I expect the largest gain in drafting, moderate gains in summaries of incomplete follow-ups and smaller gains in classification.
-- Add Traditional and Simplified Chinese, written Cantonese and mixed Chinese-English enquiries. I expect language handling to be a relatively small challenge. Verify that equivalent requests preserve priority, intent and the meaning of colloquial insurance terms.
-- Trial separate summary and reply judges on all high-risk cases, including imminent lapses and third-party disclosures, plus a random 5% of routine mail. Report results separately to avoid overstating the frequency of high-risk errors.
-- Each week, have CS specialists independently annotate a sample from both groups before seeing the generated rubrics or scores. Measure missed requests and unsupported criteria, then check judge decisions against human ratings, including perfect scores. Use disagreements to revise the generator or judge and rerun the frozen benchmark.
+- Compare indexed retrieval (RAG) with an agent searching approved documents. Cite the message, attachment page or versioned policy clause for each fact. Flag conflicts and ask customers only about material gaps that internal checks cannot resolve.
+- Measure factual and citation accuracy, repeated questions and CS review time against the email-only baseline. I expect large gains in drafting, moderate gains in summarizing incomplete follow-ups and small gains in classification.
+- Test Traditional and Simplified Chinese, written Cantonese and mixed Chinese-English. I expect few language issues but would verify priority, intent and colloquial insurance terms across equivalent requests.
+- Run separate summary and reply judges on all high-risk cases, including imminent lapses and third-party disclosures, and a random 5% of routine mail. Report each group separately.
+- Repeat blind CS review on fresh samples from both groups. Compare human ratings with judge decisions, including perfect scores. Revise rubrics or judges where they disagree and rerun the frozen benchmark.
