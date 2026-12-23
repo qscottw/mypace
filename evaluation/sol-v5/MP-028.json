@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9617553337791576,
+      "PREMIUM_BILLING": 0.8503889440969826,
+      "ADDRESS_CHANGE": 0.9995525479219436,
+      "CLAIM": 0.866229472304781,
+      "COMPLAINT": 0.8657655602652934
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9617553337791576,
+        "p_yes": 0.9617553337791576
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.8503889440969826,
+        "p_yes": 0.1477754226661886
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9995525479219436,
+        "p_yes": 2.7524135786401084e-05
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.866229472304781,
+        "p_yes": 0.866229472304781
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.8657655602652934,
+        "p_yes": 0.13276943889787057
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The call is booked for tomorrow at 9, but the email does not identify imminent harm or additional financial loss if the policy review is delayed.",
+    "summary": "The customer wants tomorrow’s 9 a.m. call canceled and an email update on hospital reference H-471 and whether existing cover includes loss of voice. They request a disability add-on dated the day before surgery to cover six weeks off work.",
+    "draft_reply": "Hi,\n\nI’m sorry you’re facing six weeks without singing or working while you recover.\n\nI can’t confirm cancellation here. The support team will need to check the booking for tomorrow at 9 and confirm the cancellation by email rather than calling you.\n\nThe team can also check whether anything has arrived under hospital reference H-471, review whether your current policy covers loss of voice, and confirm what start dates are available for a disability add-on. Please don’t assume an add-on can be backdated or cover this period off work. If verification is needed, the team can guide you to a secure channel without a phone call.\n\nBest wishes,\nSupport",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1730,
+      "completion_tokens": 327,
+      "total_tokens": 2057,
+      "complete": true,
+      "latency_ms": 7431,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 1,
+            "total_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2129
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 1,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2054
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 246,
+            "completion_tokens": 1,
+            "total_tokens": 247,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1977
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 1,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2220
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 254,
+            "completion_tokens": 1,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2034
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 439,
+            "completion_tokens": 322,
+            "total_tokens": 761,
+            "input_tokens": 439,
+            "output_tokens": 322,
+            "reasoning_tokens": 69
+          },
+          "latency_ms": 7387
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "call canceled and an email update on hospital reference H-471 and whether existing cover includes loss of voice.",
+      "summary.must_address.1": "call canceled and an email update on hospital reference H-471 and whether existing cover includes loss of voice.",
+      "summary.must_address.2": "They request a disability add-on dated the day before surgery to cover six weeks off work.",
+      "summary.must_address.3": "The customer wants tomorrow’s 9 a.m. call canceled and an email update on hospital reference H-471 and whether existing cover includes loss of voice.",
+      "summary.must_address.4": "",
+      "summary.must_include.0": "They request a disability add-on dated the day before surgery to cover six weeks off work.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "The team can also check whether anything has arrived under hospital reference H-471, review whether your current policy covers loss of voice, and confirm what start dates are available for a disability add-on.",
+      "reply.must_address.1": "The team can also check whether anything has arrived under hospital reference H-471, review whether your current policy covers loss of voice, and confirm what start dates are available for a disability add-on.",
+      "reply.must_address.2": "The team can also check whether anything has arrived under hospital reference H-471, review whether your current policy covers loss of voice, and confirm what start dates are available for a disability add-on.",
+      "reply.must_address.3": "The support team will need to check the booking for tomorrow at 9 and confirm the cancellation by email rather than calling you.",
+      "reply.must_address.4": "The support team will need to check the booking for tomorrow at 9 and confirm the cancellation by email rather than calling you.",
+      "reply.must_include.verify": "The support team will need to check the booking for tomorrow at 9 and confirm the cancellation by email rather than calling you.\n\nThe team can also check whether anything has arrived under hospital reference H-471, review whether your current policy covers loss of voice, and confirm what start dates are available for a disability add-on. Please don’t assume an add-on can be backdated or cover this period off work.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 83.33333333333333
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 623,
+          "completion_tokens": 89,
+          "total_tokens": 712,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 826,
+          "completion_tokens": 120,
+          "total_tokens": 946,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

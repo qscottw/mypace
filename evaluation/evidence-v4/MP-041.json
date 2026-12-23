@@ -1,0 +1,208 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999871253959334,
+      "PREMIUM_BILLING": 0.9626663345339266,
+      "ADDRESS_CHANGE": 0.9999991655349234,
+      "CLAIM": 0.9999979734420847,
+      "COMPLAINT": 0.9999988079085106
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 1.1478746631885576e-05,
+        "token_probability": 0.9999871253959334
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9626663345339266,
+        "token_probability": 0.9626663345339266
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 8.76423150298272e-08,
+        "token_probability": 0.9999991655349234
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 1.637372446023967e-07,
+        "token_probability": 0.9999979734420847
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 3.595315929974743e-07,
+        "token_probability": 0.9999988079085106
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for your message. I understand you would like to confirm whether the HK$1,850 payment made by your assistant last week has been received.\n\nTo help us look into this, please reply with the payment date and any reference number shown on the payment confirmation. Please do not send full bank or card details by email; if we need to verify sensitive information, we will direct you to a secure channel.\n\nOnce we have those details, we can check the payment record and let you know the outcome.\n\nKind regards,\nCustomer Support",
+    "priority": "NORMAL",
+    "priority_reason": "Routine payment confirmation request with no stated deadline or imminent risk.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks whether their HK$1,850 payment, made by their assistant last week, has been received. No deadline or account details are provided.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2622,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 167,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 168
+          }
+        },
+        {
+          "latency_ms": 2429,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 163,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 164
+          }
+        },
+        {
+          "latency_ms": 2876,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 151,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 152
+          }
+        },
+        {
+          "latency_ms": 2115,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 176,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 177
+          }
+        },
+        {
+          "latency_ms": 2409,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 159,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 160
+          }
+        },
+        {
+          "latency_ms": 3602,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 182,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 348,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 530
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 187,
+      "latency_ms": 3649,
+      "prompt_tokens": 1164,
+      "total_tokens": 1351
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks whether their HK$1,850 payment, made by their assistant last week, has been received.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you would like to confirm whether the HK$1,850 payment made by your assistant last week has been received.",
+      "reply.must_include.verify": "To help us look into this, please reply with the payment date and any reference number shown on the payment confirmation. Please do not send full bank or card details by email; if we need to verify sensitive information, we will direct you to a secure channel.\n\nOnce we have those details, we can check the payment record and let you know the outcome.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 424,
+          "completion_tokens": 27,
+          "total_tokens": 451,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 639,
+          "completion_tokens": 69,
+          "total_tokens": 708,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

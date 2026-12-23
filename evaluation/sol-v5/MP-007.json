@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9751161157484245,
+      "PREMIUM_BILLING": 0.6790821937724892,
+      "ADDRESS_CHANGE": 0.9999995231630692,
+      "CLAIM": 0.9999445707522575,
+      "COMPLAINT": 0.9990044025363508
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9751161157484245,
+        "p_yes": 0.9751161157484245
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.6790821937724892,
+        "p_yes": 0.6790821937724892
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999995231630692,
+        "p_yes": 1.8553913626159784e-07
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999445707522575,
+        "p_yes": 5.087674659219814e-05
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9990044025363508,
+        "p_yes": 0.0009709187397976995
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The sender asks about and requests a change to beneficiary arrangements, with no stated deadline or imminent risk.",
+    "summary": "The sender wants to know whether their grandson’s wife is a beneficiary and asks to allocate 30% of the proceeds to the sender’s daughter. The sender says they pay the premiums and wants the inquiry kept from the grandson.",
+    "draft_reply": "Hello,\n\nI understand you’d like to confirm who would receive the policy proceeds and request a 30% share for your daughter. Paying the premiums doesn’t by itself authorize access to beneficiary information or changes to the policy.\n\nPlease contact us through our secure customer service channel so we can verify whether you’re authorized to receive that information or request a change. If you aren’t authorized, the policy owner can contact us securely to review the beneficiary details or request a change. We can explain what the process involves before you decide how to proceed, but we can’t promise that the policy owner won’t need to be involved. Please don’t send policy or personal details by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1491,
+      "completion_tokens": 250,
+      "total_tokens": 1741,
+      "complete": true,
+      "latency_ms": 6529,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 223,
+            "completion_tokens": 1,
+            "total_tokens": 224,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2379
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 219,
+            "completion_tokens": 1,
+            "total_tokens": 220,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2767
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 207,
+            "completion_tokens": 1,
+            "total_tokens": 208,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2038
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 232,
+            "completion_tokens": 1,
+            "total_tokens": 233,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3508
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 215,
+            "completion_tokens": 1,
+            "total_tokens": 216,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2569
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 395,
+            "completion_tokens": 245,
+            "total_tokens": 640,
+            "input_tokens": 395,
+            "output_tokens": 245
+          },
+          "latency_ms": 6481
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The sender wants to know whether their grandson’s wife is a beneficiary and asks to allocate 30% of the proceeds to the sender’s daughter.",
+      "summary.must_address.1": "The sender wants to know whether their grandson’s wife is a beneficiary and asks to allocate 30% of the proceeds to the sender’s daughter.",
+      "summary.must_include.0": "The sender says they pay the premiums and wants the inquiry kept from the grandson.",
+      "summary.must_include.1": "The sender says they pay the premiums and wants the inquiry kept from the grandson.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you’d like to confirm who would receive the policy proceeds and request a 30% share for your daughter.",
+      "reply.must_address.1": "I understand you’d like to confirm who would receive the policy proceeds and request a 30% share for your daughter.",
+      "reply.must_address.2": "We can explain what the process involves before you decide how to proceed, but we can’t promise that the policy owner won’t need to be involved.",
+      "reply.must_include.verify": "Please contact us through our secure customer service channel so we can verify whether you’re authorized to receive that information or request a change. If you aren’t authorized, the policy owner can contact us securely to review the beneficiary details or request a change.",
+      "reply.must_include.authority": "Paying the premiums doesn’t by itself authorize access to beneficiary information or changes to the policy.\n\nPlease contact us through our secure customer service channel so we can verify whether you’re authorized to receive that information or request a change.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 65,
+          "total_tokens": 620,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 805,
+          "completion_tokens": 109,
+          "total_tokens": 914,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

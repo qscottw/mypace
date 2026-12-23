@@ -1,0 +1,205 @@
+{
+  "prediction": {
+    "classification": [],
+    "confidence": {
+      "POLICY_QUERY": 0.9999185866873171,
+      "PREMIUM_BILLING": 0.9997592552062023,
+      "ADDRESS_CHANGE": 0.9999850990607846,
+      "CLAIM": 0.9999889136593714,
+      "COMPLAINT": 0.999757110481616
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9999185866873171,
+        "p_yes": 7.484576247086885e-05
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9997592552062023,
+        "p_yes": 0.00023050446473600226
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999850990607846,
+        "p_yes": 1.3007099179970686e-05
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999889136593714,
+        "p_yes": 4.78506263111966e-06
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.999757110481616,
+        "p_yes": 0.00023050380525838215
+      }
+    },
+    "priority": "LOW",
+    "priority_reason": "Unsolicited promotional email with no actionable insurance matter or deadline.",
+    "summary": "The sender is offering a promotional lead-generation service for dance studios, with a free demo and a first-month-free referral incentive. No insurance action is requested.",
+    "draft_reply": "No reply recommended.",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1443,
+      "completion_tokens": 83,
+      "total_tokens": 1526,
+      "complete": true,
+      "latency_ms": 4132,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 194,
+            "completion_tokens": 1,
+            "total_tokens": 195,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2594
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 190,
+            "completion_tokens": 1,
+            "total_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4085
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 178,
+            "completion_tokens": 1,
+            "total_tokens": 179,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3077
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 203,
+            "completion_tokens": 1,
+            "total_tokens": 204,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2903
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 186,
+            "completion_tokens": 1,
+            "total_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2962
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 492,
+            "completion_tokens": 78,
+            "total_tokens": 570,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3783
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The sender is offering a promotional lead-generation service for dance studios, with a free demo and a first-month-free referral incentive.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_include.no_reply": "No reply recommended.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 453,
+          "completion_tokens": 27,
+          "total_tokens": 480,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 493,
+          "completion_tokens": 55,
+          "total_tokens": 548,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

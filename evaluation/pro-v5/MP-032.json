@@ -1,0 +1,216 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.8517023358167403,
+      "PREMIUM_BILLING": 0.8519443689343598,
+      "ADDRESS_CHANGE": 0.9999891520726072,
+      "CLAIM": 0.9997349488006396,
+      "COMPLAINT": 0.997523732932977
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.8517023358167403,
+        "p_yes": 0.8517023358167403
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.8519443689343598,
+        "p_yes": 0.14804572597196478
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999891520726072,
+        "p_yes": 8.939682442190776e-06
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9997349488006396,
+        "p_yes": 0.00026118930123256916
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.997523732932977,
+        "p_yes": 0.997523732932977
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Customer requests investigation and records; no evidence of imminent harm or deadline.",
+    "summary": "Customer discovered a life insurance schedule tied to their mortgage and does not recall consenting. They request an investigation into how it was sold, the record of consent, and a yearly premium breakdown.",
+    "draft_reply": "Dear Customer,\n\nThank you for contacting us. We understand your concern about the life insurance schedule you found with your mortgage documents.\n\nWe will look into how this policy was set up and locate the record of consent you requested. We will also review whether separate premiums have been collected and provide a yearly breakdown if applicable.\n\nPlease allow us some time to investigate. We will respond with our findings as soon as possible.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1899,
+      "completion_tokens": 183,
+      "total_tokens": 2082,
+      "complete": true,
+      "latency_ms": 4990,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 270,
+            "completion_tokens": 1,
+            "total_tokens": 271,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2670
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 266,
+            "completion_tokens": 1,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3071
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 254,
+            "completion_tokens": 1,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2321
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 279,
+            "completion_tokens": 1,
+            "total_tokens": 280,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3769
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 1,
+            "total_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3977
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 568,
+            "completion_tokens": 178,
+            "total_tokens": 746,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4942
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They request an investigation into how it was sold, the record of consent, and a yearly premium breakdown.",
+      "summary.must_address.1": "They request an investigation into how it was sold, the record of consent, and a yearly premium breakdown.",
+      "summary.must_address.2": "They request an investigation into how it was sold, the record of consent, and a yearly premium breakdown.",
+      "summary.must_address.3": "They request an investigation into how it was sold, the record of consent, and a yearly premium breakdown.",
+      "summary.must_include.0": "Customer discovered a life insurance schedule tied to their mortgage and does not recall consenting.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We will look into how this policy was set up and locate the record of consent you requested.",
+      "reply.must_address.1": "We will look into how this policy was set up and locate the record of consent you requested.",
+      "reply.must_address.2": "We will also review whether separate premiums have been collected and provide a yearly breakdown if applicable.",
+      "reply.must_address.3": "We will also review whether separate premiums have been collected and provide a yearly breakdown if applicable.",
+      "reply.must_include.verify": "We will look into how this policy was set up and locate the record of consent you requested. We will also review whether separate premiums have been collected and provide a yearly breakdown if applicable.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 601,
+          "completion_tokens": 76,
+          "total_tokens": 677,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 768,
+          "completion_tokens": 105,
+          "total_tokens": 873,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "chatcmpl-a6d18e69",
+  "object": "chat.completion",
+  "created": 1797941599,
+  "model": "gpt-6.2-sol",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "[\n  {\n    \"seed\": \"MP-009\",\n    \"subject\": \"Can my shop pay the premiums by autopay?\",\n    \"text\": \"Hi, I run a key-cutting shop in Tai Po and want the premium for my own life plan to come out of the shop account. The account is in the trading name, not my name. Can I set this up without changing who owns the policy? Also the shop account needs two signatures on paper. Is the online form still OK or do I bring something to your branch?\"\n  },\n  {\n    \"seed\": \"MP-002\",\n    \"subject\": \"Different lens allowances for my two cataract claims\",\n    \"text\": \"Dear Claims Team,\\n\\nI had my left eye done in January at your network day centre in Mong Kok. The right eye was supposed to be done there too, but the surgeon moved it to a private hospital after the centre cancelled my slot. He used the same toric lens model both times because of my astigmatism. On the first statement you covered the lens up to $8,000; on the second you allowed $3,000 and called it a standard implant. The hospital bill just says 'implant package', which may be part of the problem.\\n\\nCould you tell me whether the difference is because of the hospital, the billing description or a limit I already used? I can get the implant sticker and an itemised bill, but the hospital charges for duplicate documents, so please tell me which you actually need. The second statement arrived while I was away looking after my sister and I only opened it this morning. Can I ask for a review now and send the documents next week?\"\n  },\n  {\n    \"seed\": \"MP-037\",\n    \"subject\": \"Education policy matured but two payments are missing\",\n    \"text\": \"Hello,\\n\\nI took out the savings policy when my daughter started kindergarten. It paid out last month, just in time for her course deposit, but the maturity statement shows two unpaid quarters in 2016. I was on a ferry roster then and used to pay at the counter near the pier. I found one stamped receipt in an old tax folder. The other payment is on my bank statement, but the reference is so short I can't tell which policy it went to.\\n\\nYour hotline said the deductions were explained in letters to my old flat in Aberdeen. I'd updated the address on my hospital plan and thought that covered both. Please send me those letters and a breakdown of the deductions. If the receipt proves one payment but the other is still being traced, can you correct the first one separately? I've used part of the payout already and would also like to know whether that affects the review.\"\n  },\n  {\n    \"seed\": \"MP-023\",\n    \"subject\": \"Naming my workshop manager on my life policy\",\n    \"text\": \"Hi, I'm handing over my framing workshop in Kwun Tong to the woman who's run it with me for years. She isn't family. Can I leave her 20% of my life cover personally, with the rest still going to my sister? I don't want the workshop itself listed. Does she have to sign anything now, or can I do the paperwork before I tell her?\"\n  },\n  {\n    \"seed\": \"MP-018\",\n    \"subject\": \"Mum's cover stopped after her bank account was closed\",\n    \"text\": \"Dear Customer Service,\\n\\nI found Mum's funeral policy when I was sorting her papers after she died in February. I've been told it stopped the previous summer. That's a shock because I was with her when she rang you from the bank to give you her new account details. I remember her asking me to find a pen to write down a reference, but I can't find the slip. The old account had been closed after somebody used her debit card, so she couldn't just leave money in it while the new arrangement went through.\\n\\nThe person I spoke to on Monday said reminders went by text. Mum had a big-button phone and used it for calls only. I'm not saying that means you didn't send the messages. I want to know what number they went to, what they said, and whether anyone told her during that call that she still needed to make a payment herself.\\n\\nPlease keep the call recording if you still have it. I'm named as executor but probate hasn't come through. Can you tell me what I can request now, and whether I should submit the death claim form in the meantime rather than wait for the complaint to be looked at?\"\n  }\n]"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1885,
+    "completion_tokens": 943,
+    "total_tokens": 2828,
+    "input_tokens": 1885,
+    "output_tokens": 943
+  },
+  "service_tier": "default"
+}

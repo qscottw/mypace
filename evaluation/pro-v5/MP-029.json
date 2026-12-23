@@ -1,0 +1,214 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9947772051518345,
+      "PREMIUM_BILLING": 0.989010493706848,
+      "ADDRESS_CHANGE": 0.9914203683053686,
+      "CLAIM": 0.9992881124087164,
+      "COMPLAINT": 0.9859339470830696
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9947772051518345,
+        "p_yes": 0.9947772051518345
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.989010493706848,
+        "p_yes": 0.010986915388990461
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9914203683053686,
+        "p_yes": 0.00857746857023574
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9992881124087164,
+        "p_yes": 0.9992881124087164
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9859339470830696,
+        "p_yes": 0.9859339470830696
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The sender requests a review of a claim decision and asks for guidance on obtaining a clinic report; no imminent harm or deadline is stated.",
+    "summary": "The customer disputes a claim decision by providing a colour growth record and clarifying that an eight-month clinic visit about hearing and size was separate from a later autism diagnosis. They ask for a review and the exact question to put to the clinic.",
+    "draft_reply": "Dear Customer,\n\nThank you for sending the colour pages and for explaining the timeline. We understand your concern that the clinic visit at eight months and the later autism diagnosis should not be treated as the same event.\n\nWe will review the decision with the dates on the pages you provided. If a clinic report is needed, we will let you know the specific question to ask so you can request the right report the first time.\n\nPlease do not send any sensitive personal or medical information by email. We will advise you on the secure way to provide any further documents if required.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2787,
+      "completion_tokens": 236,
+      "total_tokens": 3023,
+      "complete": true,
+      "latency_ms": 5829,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 418,
+            "completion_tokens": 1,
+            "total_tokens": 419,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3246
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 414,
+            "completion_tokens": 1,
+            "total_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2318
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 402,
+            "completion_tokens": 1,
+            "total_tokens": 403,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3230
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 427,
+            "completion_tokens": 1,
+            "total_tokens": 428,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2389
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 410,
+            "completion_tokens": 1,
+            "total_tokens": 411,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2810
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 716,
+            "completion_tokens": 231,
+            "total_tokens": 947,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5786
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer disputes a claim decision by providing a colour growth record and clarifying that an eight-month clinic visit about hearing and size was separate from a later autism diagnosis. They ask for a review and the exact question to put to the clinic.",
+      "summary.must_address.1": "They ask for a review and the exact question to put to the clinic.",
+      "summary.must_include.0": "The customer disputes a claim decision by providing a colour growth record and clarifying that an eight-month clinic visit about hearing and size was separate from a later autism diagnosis.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We will review the decision with the dates on the pages you provided.",
+      "reply.must_address.1": "If a clinic report is needed, we will let you know the specific question to ask so you can request the right report the first time.",
+      "reply.must_include.0": "Thank you for sending the colour pages and for explaining the timeline.",
+      "reply.must_include.verify": "We will review the decision with the dates on the pages you provided. If a clinic report is needed, we will let you know the specific question to ask so you can request the right report the first time.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 737,
+          "completion_tokens": 55,
+          "total_tokens": 792,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 948,
+          "completion_tokens": 94,
+          "total_tokens": 1042,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9997961936713321,
+      "PREMIUM_BILLING": 0.9997115967362191,
+      "ADDRESS_CHANGE": 0.9999681721318864,
+      "CLAIM": 0.9999533913417585,
+      "COMPLAINT": 0.9949101722944529
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9997961936713321,
+        "p_yes": 0.9997961936713321
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9997115967362191,
+        "p_yes": 0.0002611947812596795
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999681721318864,
+        "p_yes": 1.1478538641038859e-05
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999533913417585,
+        "p_yes": 3.120142690557697e-05
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9949101722944529,
+        "p_yes": 0.9949101722944529
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The illustration needs correction, but no signing deadline or imminent loss is reported.",
+    "summary": "Requests a corrected illustration showing wife 65%, son 20% and nephew 15%; Wednesday’s preview swaps the son’s and nephew’s shares. Asks whether the preview is on file or awaits signature and, if pending, wants the link withdrawn.",
+    "draft_reply": "Hello,\n\nI’m sorry the illustration shows the wrong shares. Please leave Wednesday’s preview unsigned. I can’t tell from the preview whether those percentages are already on file or whether a signature is still needed.\n\nPlease contact policy support through a secure channel listed on your policy documents. Ask them to confirm the nomination currently on file, withdraw Wednesday’s link if it is awaiting signature, and issue a corrected illustration you can review on your phone: wife 65%, son 20%, nephew 15%. Please check each name against its share before signing.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2357,
+      "completion_tokens": 226,
+      "total_tokens": 2583,
+      "complete": true,
+      "latency_ms": 5959,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 368,
+            "completion_tokens": 1,
+            "total_tokens": 369,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1866
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 364,
+            "completion_tokens": 1,
+            "total_tokens": 365,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1870
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 352,
+            "completion_tokens": 1,
+            "total_tokens": 353,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2014
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 377,
+            "completion_tokens": 1,
+            "total_tokens": 378,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1636
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 360,
+            "completion_tokens": 1,
+            "total_tokens": 361,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1875
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 536,
+            "completion_tokens": 221,
+            "total_tokens": 757,
+            "input_tokens": 536,
+            "output_tokens": 221
+          },
+          "latency_ms": 5916
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Requests a corrected illustration showing wife 65%, son 20% and nephew 15%; Wednesday’s preview swaps the son’s and nephew’s shares.",
+      "summary.must_address.1": "Asks whether the preview is on file or awaits signature and, if pending, wants the link withdrawn.",
+      "summary.must_address.2": "Asks whether the preview is on file or awaits signature and, if pending, wants the link withdrawn.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Ask them to confirm the nomination currently on file, withdraw Wednesday’s link if it is awaiting signature, and issue a corrected illustration you can review on your phone: wife 65%, son 20%, nephew 15%.",
+      "reply.must_address.1": "I can’t tell from the preview whether those percentages are already on file or whether a signature is still needed.",
+      "reply.must_address.2": "Ask them to confirm the nomination currently on file, withdraw Wednesday’s link if it is awaiting signature, and issue a corrected illustration you can review on your phone: wife 65%, son 20%, nephew 15%.",
+      "reply.must_include.verify": "Please contact policy support through a secure channel listed on your policy documents. Ask them to confirm the nomination currently on file, withdraw Wednesday’s link if it is awaiting signature, and issue a corrected illustration you can review on your phone: wife 65%, son 20%, nephew 15%.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 698,
+          "completion_tokens": 51,
+          "total_tokens": 749,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 903,
+          "completion_tokens": 93,
+          "total_tokens": 996,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

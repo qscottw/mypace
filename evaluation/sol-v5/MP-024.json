@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9143199882153775,
+      "PREMIUM_BILLING": 0.9999554177138197,
+      "ADDRESS_CHANGE": 0.9999127388022028,
+      "CLAIM": 0.9998277722379049,
+      "COMPLAINT": 0.9912725086086245
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9143199882153775,
+        "p_yes": 0.9143199882153775
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999554177138197,
+        "p_yes": 2.954288939026104e-05
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999127388022028,
+        "p_yes": 2.7534059720229495e-05
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9998277722379049,
+        "p_yes": 0.9998277722379049
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9912725086086245,
+        "p_yes": 0.9912725086086245
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The disputed records affect a breast cancer claim, but the email gives no deadline or evidence that a delay would cause imminent harm.",
+    "summary": "The customer asks us to locate the disclosure sent the week cover began and explain how to separate their records from their father’s. The March breast cancer claim prompted a request for follow-up records from a 10-day liver admission and biopsy the customer says were their father’s and are listed under the customer’s name.",
+    "draft_reply": "Hello,\n\nI’m sorry you were asked for follow-up records for a procedure you say you didn’t have. Please contact us through a secure customer support channel so we can verify your identity. Let us know when you sent your earlier email and that the follow-up request relates to your March breast cancer claim. That will help us look for your disclosure, review how the liver admission and biopsy were linked to your record, and explain the next steps for correcting the records and addressing the claim request.\n\nPlease keep the original sent email. Don’t send it or your father’s medical records by regular email. If any documents are needed, we’ll explain what to provide and how to share it securely.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1975,
+      "completion_tokens": 276,
+      "total_tokens": 2251,
+      "complete": true,
+      "latency_ms": 7444,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 304,
+            "completion_tokens": 1,
+            "total_tokens": 305,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2166
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 300,
+            "completion_tokens": 1,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1947
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 288,
+            "completion_tokens": 1,
+            "total_tokens": 289,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1955
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 313,
+            "completion_tokens": 1,
+            "total_tokens": 314,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1904
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 296,
+            "completion_tokens": 1,
+            "total_tokens": 297,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2116
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 474,
+            "completion_tokens": 271,
+            "total_tokens": 745,
+            "input_tokens": 474,
+            "output_tokens": 271
+          },
+          "latency_ms": 7401
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks us to locate the disclosure sent the week cover began and explain how to separate their records from their father’s.",
+      "summary.must_address.1": "The customer asks us to locate the disclosure sent the week cover began and explain how to separate their records from their father’s.",
+      "summary.must_include.0": "The March breast cancer claim prompted a request for follow-up records from a 10-day liver admission and biopsy the customer says were their father’s and are listed under the customer’s name.",
+      "summary.must_include.1": "The March breast cancer claim prompted a request for follow-up records from a 10-day liver admission and biopsy the customer says were their father’s and are listed under the customer’s name.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Let us know when you sent your earlier email and that the follow-up request relates to your March breast cancer claim. That will help us look for your disclosure, review how the liver admission and biopsy were linked to your record, and explain the next steps for correcting the records and addressing the claim request.",
+      "reply.must_address.1": "That will help us look for your disclosure, review how the liver admission and biopsy were linked to your record, and explain the next steps for correcting the records and addressing the claim request.",
+      "reply.must_include.0": "Don’t send it or your father’s medical records by regular email. If any documents are needed, we’ll explain what to provide and how to share it securely.",
+      "reply.must_include.verify": "Please contact us through a secure customer support channel so we can verify your identity. Let us know when you sent your earlier email and that the follow-up request relates to your March breast cancer claim. That will help us look for your disclosure, review how the liver admission and biopsy were linked to your record, and explain the next steps for correcting the records and addressing the claim request.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 649,
+          "completion_tokens": 65,
+          "total_tokens": 714,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 856,
+          "completion_tokens": 103,
+          "total_tokens": 959,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

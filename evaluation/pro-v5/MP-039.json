@@ -1,0 +1,209 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9967813710366504,
+      "PREMIUM_BILLING": 0.9890054802386634,
+      "ADDRESS_CHANGE": 0.9997938104494132,
+      "CLAIM": 0.9993662085013781,
+      "COMPLAINT": 0.7772904614038857
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9967813710366504,
+        "p_yes": 0.9967813710366504
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9890054802386634,
+        "p_yes": 0.01098685776047697
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9997938104494132,
+        "p_yes": 0.00020342646013480465
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9993662085013781,
+        "p_yes": 0.0006263293585084116
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.7772904614038857,
+        "p_yes": 0.22269743910898274
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine coverage question with no stated deadline or imminent risk.",
+    "summary": "Customer asks whether their accident cover applies while performing aerial silk shows in Lyon, Europe, and offers to send the contract.",
+    "draft_reply": "Thank you for reaching out. We understand you want to confirm whether your accident cover applies while performing aerial silk shows in Lyon.\n\nWe cannot confirm coverage from this email. Please send the contract and any performance details through our secure document channel, and we will review them.\n\nKind regards,\nMyPace Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1515,
+      "completion_tokens": 137,
+      "total_tokens": 1652,
+      "complete": true,
+      "latency_ms": 4273,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 206,
+            "completion_tokens": 1,
+            "total_tokens": 207,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3216
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 202,
+            "completion_tokens": 1,
+            "total_tokens": 203,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2692
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 190,
+            "completion_tokens": 1,
+            "total_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2422
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 215,
+            "completion_tokens": 1,
+            "total_tokens": 216,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2815
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 198,
+            "completion_tokens": 1,
+            "total_tokens": 199,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3097
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 504,
+            "completion_tokens": 132,
+            "total_tokens": 636,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4222
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks whether their accident cover applies while performing aerial silk shows in Lyon, Europe, and offers to send the contract.",
+      "summary.must_include.0": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We understand you want to confirm whether your accident cover applies while performing aerial silk shows in Lyon.",
+      "reply.must_include.verify": "We cannot confirm coverage from this email. Please send the contract and any performance details through our secure document channel, and we will review them.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 50.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 472,
+          "completion_tokens": 38,
+          "total_tokens": 510,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 619,
+          "completion_tokens": 69,
+          "total_tokens": 688,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

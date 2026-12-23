@@ -1,0 +1,220 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.995832145201153,
+      "PREMIUM_BILLING": 0.9887405035455521,
+      "ADDRESS_CHANGE": 0.8789063112345822,
+      "CLAIM": 0.8669565394436406,
+      "COMPLAINT": 0.9978741398482605
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.995832145201153,
+        "p_yes": 0.995832145201153
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9887405035455521,
+        "p_yes": 0.9887405035455521
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.8789063112345822,
+        "p_yes": 0.8789063112345822
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.8669565394436406,
+        "p_yes": 0.1329520854189519
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9978741398482605,
+        "p_yes": 0.9978741398482605
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "C. Lau disputes the maturity calculation and cheque address before signing, but gives no deadline or indication that the cheque is about to be sent.",
+    "summary": "C. Lau requests separate dates and rates for two deductions, an address investigation to prevent cheque misdelivery, and clarification on receiving the undisputed amount using only the bank details page. They do not accept the quoted total.",
+    "draft_reply": "Dear C. Lau,\n\nThank you for explaining the discrepancy. I understand that you dispute the calculation and are not accepting the quoted total by writing to us.\n\nBefore returning the form, please call the number on your policy correspondence to verify your current address securely. Ask whether a cheque has been issued and, if not, request that it be held until the mailing address is confirmed. The 2009 address acknowledgement and subsequent statement should help the team trace why missed-payment letters reportedly went to your old flat.\n\nPlease request a written breakdown showing how the contribution record from September 2010 was established. Ask the team to explain each of the next two figures separately: whether it represents growth or an administration charge, which dates and rates were used, and how the amount was calculated. Let them know the later bank payment may have been for your pension rather than this policy.\n\nI can’t confirm that returning the bank details page alone would release the undisputed amount. Before sending it or signing the full-and-final settlement, ask for written confirmation of whether a partial payment is possible and whether accepting it would affect your dispute. Please don’t send bank details by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 3073,
+      "completion_tokens": 357,
+      "total_tokens": 3430,
+      "complete": true,
+      "latency_ms": 8842,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 486,
+            "completion_tokens": 1,
+            "total_tokens": 487,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2246
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 482,
+            "completion_tokens": 1,
+            "total_tokens": 483,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2155
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 470,
+            "completion_tokens": 1,
+            "total_tokens": 471,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2179
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 495,
+            "completion_tokens": 1,
+            "total_tokens": 496,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2108
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 478,
+            "completion_tokens": 1,
+            "total_tokens": 479,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2178
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 662,
+            "completion_tokens": 352,
+            "total_tokens": 1014,
+            "input_tokens": 662,
+            "output_tokens": 352
+          },
+          "latency_ms": 8796
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Lau requests separate dates and rates for two deductions, an address investigation to prevent cheque misdelivery, and clarification on receiving the undisputed amount using only the bank details page.",
+      "summary.must_address.1": "Lau requests separate dates and rates for two deductions, an address investigation to prevent cheque misdelivery, and clarification on receiving the undisputed amount using only the bank details page.",
+      "summary.must_address.2": "Lau requests separate dates and rates for two deductions, an address investigation to prevent cheque misdelivery, and clarification on receiving the undisputed amount using only the bank details page.",
+      "summary.must_address.3": "Lau requests separate dates and rates for two deductions, an address investigation to prevent cheque misdelivery, and clarification on receiving the undisputed amount using only the bank details page.",
+      "summary.must_address.4": "They do not accept the quoted total.",
+      "summary.must_include.0": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Before returning the form, please call the number on your policy correspondence to verify your current address securely. Ask whether a cheque has been issued and, if not, request that it be held until the mailing address is confirmed. The 2009 address acknowledgement and subsequent statement should help the team trace why missed-payment letters reportedly went to your old flat.",
+      "reply.must_address.1": "Ask whether a cheque has been issued and, if not, request that it be held until the mailing address is confirmed.",
+      "reply.must_address.2": "I can’t confirm that returning the bank details page alone would release the undisputed amount. Before sending it or signing the full-and-final settlement, ask for written confirmation of whether a partial payment is possible and whether accepting it would affect your dispute.",
+      "reply.must_address.3": "I understand that you dispute the calculation and are not accepting the quoted total by writing to us.",
+      "reply.must_address.4": "Ask the team to explain each of the next two figures separately: whether it represents growth or an administration charge, which dates and rates were used, and how the amount was calculated.",
+      "reply.must_address.5": "Ask the team to explain each of the next two figures separately: whether it represents growth or an administration charge, which dates and rates were used, and how the amount was calculated.",
+      "reply.must_address.6": "Ask the team to explain each of the next two figures separately: whether it represents growth or an administration charge, which dates and rates were used, and how the amount was calculated.",
+      "reply.must_address.7": "Ask the team to explain each of the next two figures separately: whether it represents growth or an administration charge, which dates and rates were used, and how the amount was calculated.",
+      "reply.must_address.8": "I can’t confirm that returning the bank details page alone would release the undisputed amount. Before sending it or signing the full-and-final settlement, ask for written confirmation of whether a partial payment is possible and whether accepting it would affect your dispute.",
+      "reply.must_include.verify": "Before returning the form, please call the number on your policy correspondence to verify your current address securely. Ask whether a cheque has been issued and, if not, request that it be held until the mailing address is confirmed. The 2009 address acknowledgement and subsequent statement should help the team trace why missed-payment letters reportedly went to your old flat.\n\nPlease request a written breakdown showing how the contribution record from September 2010 was established. Ask the team to explain each of the next two figures separately: whether it represents growth or an administration charge, which dates and rates were used, and how the amount was calculated. Let them know the later bank payment may have been for your pension rather than this policy.\n\nI can’t confirm that returning the bank details page alone would release the undisputed amount. Before sending it or signing the full-and-final settlement, ask for written confirmation of whether a partial payment is possible and whether accepting it would affect your dispute.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 83.33333333333333
+      },
+      "reply": {
+        "hits": 10,
+        "possible": 10,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 851,
+          "completion_tokens": 86,
+          "total_tokens": 937,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1250,
+          "completion_tokens": 186,
+          "total_tokens": 1436,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

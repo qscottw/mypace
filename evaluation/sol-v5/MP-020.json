@@ -1,0 +1,205 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9859096401955697,
+      "PREMIUM_BILLING": 0.9999954700467981,
+      "ADDRESS_CHANGE": 0.9999972581860064,
+      "CLAIM": 0.9999965429424756,
+      "COMPLAINT": 0.9626048222124313
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9859096401955697,
+        "p_yes": 0.01406324428017097
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999954700467981,
+        "p_yes": 2.902303801487327e-06
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999972581860064,
+        "p_yes": 5.043462196197153e-07
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9999965429424756,
+        "p_yes": 0.9999965429424756
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9626048222124313,
+        "p_yes": 0.03732423609923572
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer wants the diagnosis corrected before assessment, but gives no assessment date or evidence that it is imminent.",
+    "summary": "The customer asks to correct the diagnosis on the claim acknowledgment from MS to NMOSD before assessment. They say they selected MS only because the claim form required them to choose an option.",
+    "draft_reply": "Hello,\n\nI’m sorry the form made you choose an option that didn’t reflect your diagnosis. Please use your usual secure channel to contact the claims team and ask them to update the claim record and acknowledgment to show NMOSD instead of MS before assessment. If you’ve been given an assessment date, include it in your secure message so the team knows when the correction is needed.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1219,
+      "completion_tokens": 183,
+      "total_tokens": 1402,
+      "complete": true,
+      "latency_ms": 4562,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 177,
+            "completion_tokens": 1,
+            "total_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2023
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 173,
+            "completion_tokens": 1,
+            "total_tokens": 174,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3398
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 161,
+            "completion_tokens": 1,
+            "total_tokens": 162,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2265
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 186,
+            "completion_tokens": 1,
+            "total_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1849
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 169,
+            "completion_tokens": 1,
+            "total_tokens": 170,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2004
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 353,
+            "completion_tokens": 178,
+            "total_tokens": 531,
+            "input_tokens": 353,
+            "output_tokens": 178
+          },
+          "latency_ms": 4516
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks to correct the diagnosis on the claim acknowledgment from MS to NMOSD before assessment.",
+      "summary.must_include.0": "They say they selected MS only because the claim form required them to choose an option.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please use your usual secure channel to contact the claims team and ask them to update the claim record and acknowledgment to show NMOSD instead of MS before assessment.",
+      "reply.must_include.verify": "Please use your usual secure channel to contact the claims team and ask them to update the claim record and acknowledgment to show NMOSD instead of MS before assessment.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 461,
+          "completion_tokens": 40,
+          "total_tokens": 501,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 616,
+          "completion_tokens": 66,
+          "total_tokens": 682,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

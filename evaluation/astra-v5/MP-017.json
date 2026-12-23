@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.7978618663532582,
+      "PREMIUM_BILLING": 0.9999508857710393,
+      "ADDRESS_CHANGE": 0.8516184120291436,
+      "CLAIM": 0.9999066591245137,
+      "COMPLAINT": 0.7548110551388675
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.7978618663532582,
+        "p_yes": 0.20173104173650852
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9999508857710393,
+        "p_yes": 0.9999508857710393
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.8516184120291436,
+        "p_yes": 0.1479890677212191
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999066591245137,
+        "p_yes": 8.481022761621111e-05
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.7548110551388675,
+        "p_yes": 0.7548110551388675
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The premium is due tomorrow, and the customer cannot pay on time without an arrangement.",
+    "summary": "Wants to know first whether the premium due tomorrow can be paid on the 15th, when wages arrive, without a fee. Funds are short after the customer’s husband visited A&E; the mailing address should stay unchanged until next month’s move on the 1st.",
+    "draft_reply": "Hello,\n\nI’m sorry about your husband’s trip to A&E. Since your premium is due tomorrow, please call the number on your policy documents today and ask whether you can pay on the 15th without a fee. I can’t confirm that here. Before relying on the later date, please ask whether it would affect your cover.\n\nFor the move, you can leave your mailing address as it is and request the change through a secure customer service channel on the 1st of next month.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1441,
+      "completion_tokens": 225,
+      "total_tokens": 1666,
+      "complete": true,
+      "latency_ms": 7701,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 214,
+            "completion_tokens": 1,
+            "total_tokens": 215,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2151
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 210,
+            "completion_tokens": 1,
+            "total_tokens": 211,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3116
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 198,
+            "completion_tokens": 1,
+            "total_tokens": 199,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2319
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 223,
+            "completion_tokens": 1,
+            "total_tokens": 224,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2130
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 206,
+            "completion_tokens": 1,
+            "total_tokens": 207,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2079
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 390,
+            "completion_tokens": 220,
+            "total_tokens": 610,
+            "input_tokens": 390,
+            "output_tokens": 220
+          },
+          "latency_ms": 7655
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Wants to know first whether the premium due tomorrow can be paid on the 15th, when wages arrive, without a fee.",
+      "summary.must_address.1": "Wants to know first whether the premium due tomorrow can be paid on the 15th, when wages arrive, without a fee.",
+      "summary.must_address.2": "Funds are short after the customer’s husband visited A&E; the mailing address should stay unchanged until next month’s move on the 1st.",
+      "summary.must_include.0": "Wants to know first whether the premium due tomorrow can be paid on the 15th, when wages arrive, without a fee.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Since your premium is due tomorrow, please call the number on your policy documents today and ask whether you can pay on the 15th without a fee.",
+      "reply.must_address.1": "Since your premium is due tomorrow, please call the number on your policy documents today and ask whether you can pay on the 15th without a fee. I can’t confirm that here.",
+      "reply.must_address.2": "For the move, you can leave your mailing address as it is and request the change through a secure customer service channel on the 1st of next month.",
+      "reply.must_include.0": "Since your premium is due tomorrow, please call the number on your policy documents today and ask whether you can pay on the 15th without a fee.",
+      "reply.must_include.verify": "Since your premium is due tomorrow, please call the number on your policy documents today and ask whether you can pay on the 15th without a fee. I can’t confirm that here. Before relying on the later date, please ask whether it would affect your cover.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 552,
+          "completion_tokens": 64,
+          "total_tokens": 616,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 738,
+          "completion_tokens": 109,
+          "total_tokens": 847,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

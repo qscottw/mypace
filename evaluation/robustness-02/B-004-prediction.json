@@ -1,0 +1,149 @@
+{
+  "classification": [
+    "POLICY_QUERY"
+  ],
+  "confidence": {
+    "POLICY_QUERY": 0.9997546076395232,
+    "PREMIUM_BILLING": 0.999992609078613,
+    "ADDRESS_CHANGE": 0.9999955892560095,
+    "CLAIM": 0.9999971389768234,
+    "COMPLAINT": 0.9999837875352583
+  },
+  "decisions": {
+    "POLICY_QUERY": {
+      "decision": "Yes",
+      "token_probability": 0.9997546076395232,
+      "p_yes": 0.9997546076395232
+    },
+    "PREMIUM_BILLING": {
+      "decision": "No",
+      "token_probability": 0.999992609078613,
+      "p_yes": 4.317192404142471e-06
+    },
+    "ADDRESS_CHANGE": {
+      "decision": "No",
+      "token_probability": 0.9999955892560095,
+      "p_yes": 3.927848561899291e-07
+    },
+    "CLAIM": {
+      "decision": "No",
+      "token_probability": 0.9999971389768234,
+      "p_yes": 3.0590115357930596e-07
+    },
+    "COMPLAINT": {
+      "decision": "No",
+      "token_probability": 0.9999837875352583,
+      "p_yes": 6.962185208632192e-06
+    }
+  },
+  "priority": "NORMAL",
+  "priority_reason": "Routine beneficiary-change enquiry with no stated deadline or imminent risk.",
+  "summary": "A policyholder handing over a Kwun Tong framing workshop asks whether 20% of life cover can go personally to the non-family workshop manager, with the remainder to the sister and the workshop excluded, and whether the manager must sign now or can be told later.",
+  "draft_reply": "Hello,\n\nThank you for your message. You can ask to name the workshop manager as a beneficiary for 20% of your life cover, with the remaining 80% to your sister, and to keep the workshop itself out of the policy. Whether this is possible depends on the policy terms and the beneficiary rules that apply, so please send us your policy number through our secure portal or another secure channel rather than by email.\n\nOn timing: you can usually start the paperwork before telling her, but some beneficiary arrangements require the person's details or consent. We will confirm what your policy needs once we have reviewed it.\n\nKind regards,\nCustomer Support Team",
+  "review_status": "PENDING_REVIEW",
+  "usage": {
+    "prompt_tokens": 1566,
+    "completion_tokens": 228,
+    "total_tokens": 1794,
+    "complete": true,
+    "latency_ms": 8465,
+    "calls": [
+      {
+        "task": "POLICY_QUERY",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 234,
+          "completion_tokens": 1,
+          "total_tokens": 235,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 4904
+      },
+      {
+        "task": "PREMIUM_BILLING",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 230,
+          "completion_tokens": 1,
+          "total_tokens": 231,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 5385
+      },
+      {
+        "task": "ADDRESS_CHANGE",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 218,
+          "completion_tokens": 1,
+          "total_tokens": 219,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 5611
+      },
+      {
+        "task": "CLAIM",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 243,
+          "completion_tokens": 1,
+          "total_tokens": 244,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 5529
+      },
+      {
+        "task": "COMPLAINT",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 226,
+          "completion_tokens": 1,
+          "total_tokens": 227,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 6679
+      },
+      {
+        "task": "writing",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 415,
+          "completion_tokens": 223,
+          "total_tokens": 638,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 8359
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "ADDRESS_CHANGE",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9673204735860685,
+      "PREMIUM_BILLING": 0.9922731796132427,
+      "ADDRESS_CHANGE": 0.9997797497486487,
+      "CLAIM": 0.9994271993892545,
+      "COMPLAINT": 0.9995997548069743
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9673204735860685,
+        "p_yes": 0.9673204735860685
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9922731796132427,
+        "p_yes": 0.0075761001026968386
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.9997797497486487,
+        "p_yes": 0.9997797497486487
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9994271993892545,
+        "p_yes": 0.0005527677196800599
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9995997548069743,
+        "p_yes": 0.9995997548069743
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "A second envelope is due to go out this afternoon, and the buyers move in tomorrow, creating an imminent risk of privacy exposure.",
+    "summary": "Remove Flat 9C from the customer’s records today, pause mail until corrected details are provided, confirm what was posted there since February, and check whether mortgage life cover is linked to the flat. The sale fell through; the agent photographed one envelope, another is due out this afternoon, and buyers move in tomorrow.",
+    "draft_reply": "Hello,\n\nI’m sorry an envelope addressed to you reached Flat 9C. With another due to go out this afternoon, please contact us now through your usual secure support channel so we can verify your identity and urgently check whether that envelope can be stopped and further mail held until you provide the correct address.\n\nOnce verified, we can review the removal of Flat 9C from your records, check what was sent there since February, and confirm whether your mortgage life cover is linked to that address. Please provide your corrected address through the secure channel, not by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1849,
+      "completion_tokens": 255,
+      "total_tokens": 2104,
+      "complete": true,
+      "latency_ms": 6341,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 282,
+            "completion_tokens": 1,
+            "total_tokens": 283,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2909
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 278,
+            "completion_tokens": 1,
+            "total_tokens": 279,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1784
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 266,
+            "completion_tokens": 1,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3639
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 291,
+            "completion_tokens": 1,
+            "total_tokens": 292,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2270
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 274,
+            "completion_tokens": 1,
+            "total_tokens": 275,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2147
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 458,
+            "completion_tokens": 250,
+            "total_tokens": 708,
+            "input_tokens": 458,
+            "output_tokens": 250
+          },
+          "latency_ms": 6292
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Remove Flat 9C from the customer’s records today, pause mail until corrected details are provided, confirm what was posted there since February, and check whether mortgage life cover is linked to the flat.",
+      "summary.must_address.1": "Remove Flat 9C from the customer’s records today, pause mail until corrected details are provided, confirm what was posted there since February, and check whether mortgage life cover is linked to the flat.",
+      "summary.must_address.2": "Remove Flat 9C from the customer’s records today, pause mail until corrected details are provided, confirm what was posted there since February, and check whether mortgage life cover is linked to the flat.",
+      "summary.must_address.3": "Remove Flat 9C from the customer’s records today, pause mail until corrected details are provided, confirm what was posted there since February, and check whether mortgage life cover is linked to the flat.",
+      "summary.must_include.0": "The sale fell through; the agent photographed one envelope, another is due out this afternoon, and buyers move in tomorrow.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Once verified, we can review the removal of Flat 9C from your records, check what was sent there since February, and confirm whether your mortgage life cover is linked to that address.",
+      "reply.must_address.1": "Once verified, we can review the removal of Flat 9C from your records, check what was sent there since February, and confirm whether your mortgage life cover is linked to that address.",
+      "reply.must_address.2": "With another due to go out this afternoon, please contact us now through your usual secure support channel so we can verify your identity and urgently check whether that envelope can be stopped and further mail held until you provide the correct address.",
+      "reply.must_address.3": "Once verified, we can review the removal of Flat 9C from your records, check what was sent there since February, and confirm whether your mortgage life cover is linked to that address.",
+      "reply.must_include.0": "I’m sorry an envelope addressed to you reached Flat 9C.",
+      "reply.must_include.verify": "With another due to go out this afternoon, please contact us now through your usual secure support channel so we can verify your identity and urgently check whether that envelope can be stopped and further mail held until you provide the correct address.\n\nOnce verified, we can review the removal of Flat 9C from your records, check what was sent there since February, and confirm whether your mortgage life cover is linked to that address.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 644,
+          "completion_tokens": 76,
+          "total_tokens": 720,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 831,
+          "completion_tokens": 118,
+          "total_tokens": 949,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

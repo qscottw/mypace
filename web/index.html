@@ -38,7 +38,17 @@
     <span id="mode"></span></div>
   </article>
   <section id="review">
-    <div class="row"><h2>Analysis</h2><span class="spacer"></span><span id="status"></span></div>
+    <div class="row"><h2 id="heading">Analysis</h2><span class="spacer"></span><span id="status"></span></div>
+    <div id="judgeBar" hidden>
+      <div class="row"><strong>Rubrics & LLM judge · V5</strong><small id="judgeModel"></small></div>
+      <div class="views" role="group" aria-label="Review view">
+        <button id="analysisView">Analysis</button>
+        <button id="summaryView">Summary <b></b></button>
+        <button id="replyView">Draft reply <b></b></button>
+      </div>
+    </div>
+    <section id="rubrics" hidden></section>
+    <section id="analysis">
     <p role="status" id="notice"></p>
     <div id="output" hidden>
       <div class="card">
@@ -59,6 +69,7 @@
       </div>
     </div>
     <details hidden id="usage"><summary id="total"></summary><pre id="calls"></pre></details>
+    </section>
   </section>
 </main>
 </body></html>

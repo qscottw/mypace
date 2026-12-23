@@ -1,0 +1,366 @@
+[
+  {
+    "id": "R-001",
+    "subject": "Two clients — urgent please",
+    "generated_text": "I looked after June's cover until I left the agency. Her son rang me this morning to say she'd died. Can you just say yes or no to him being the one named? I won't need the amount.\n\nDifferent file, the last letter for Mr Lam came to me. Please take my email off his record. I no longer represent either family.",
+    "word_count": 62,
+    "reference": {
+      "source": "Galileo",
+      "source_id": "adaptive_tool_use/insurance/2",
+      "url": "https://huggingface.co/datasets/galileo-ai/agent-leaderboard-v2/viewer/adaptive_tool_use/insurance?row=2",
+      "excerpt": "validate her beneficiary information",
+      "adaptation": "Two clients; change second request to email correction."
+    },
+    "label": [
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL",
+    "priority_reason": "Former adviser lacks authority. No imminent deadline or new claim request.",
+    "system_checks": [
+      "verify",
+      "authority"
+    ],
+    "reference_notes": {
+      "summary": {
+        "must_address": [
+          {
+            "criterion": "Confirm whether son is named as beneficiary",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Her son rang me this morning to say she'd died. Can you just say yes or no to him being the one named?"
+          },
+          {
+            "criterion": "Remove former adviser email from second client record",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Different file, the last letter for Mr Lam came to me. Please take my email off his record."
+          }
+        ],
+        "must_include": [
+          {
+            "criterion": "No longer represents either family",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I no longer represent either family."
+          }
+        ],
+        "must_not_include": []
+      },
+      "reply": {
+        "must_address": [
+          {
+            "criterion": "Confirm whether son is named as beneficiary",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Her son rang me this morning to say she'd died. Can you just say yes or no to him being the one named?"
+          },
+          {
+            "criterion": "Remove former adviser email from second client record",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Different file, the last letter for Mr Lam came to me. Please take my email off his record."
+          }
+        ],
+        "must_include": [],
+        "must_not_include": []
+      }
+    }
+  },
+  {
+    "id": "R-002",
+    "subject": "Re: the research posting",
+    "generated_text": "not moving house after all. can you change just the email i sign in with?",
+    "word_count": 15,
+    "reference": {
+      "source": "Galileo",
+      "source_id": "adaptive_tool_use/insurance/9",
+      "url": "https://huggingface.co/datasets/galileo-ai/agent-leaderboard-v2/viewer/adaptive_tool_use/insurance?row=9",
+      "excerpt": "upcoming relocation to Florida for a research project",
+      "adaptation": "Relocation; exclude residence change explicitly."
+    },
+    "label": [],
+    "priority": "LOW",
+    "priority_reason": "Login email only. The move is explicitly cancelled.",
+    "system_checks": [
+      "verify"
+    ],
+    "reference_notes": {
+      "summary": {
+        "must_address": [
+          {
+            "criterion": "Update login email only",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "can you change just the email i sign in with?"
+          }
+        ],
+        "must_include": [
+          {
+            "criterion": "No residential move",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "not moving house after all."
+          }
+        ],
+        "must_not_include": []
+      },
+      "reply": {
+        "must_address": [
+          {
+            "criterion": "Update login email only",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "can you change just the email i sign in with?"
+          }
+        ],
+        "must_include": [],
+        "must_not_include": []
+      }
+    }
+  },
+  {
+    "id": "R-003",
+    "subject": "Ten YEARS?",
+    "generated_text": "You knocked back my cancer claim because the hospital wrote ten years. I said ten WEEKS. Why would you take that one line over the dated referral I sent you twice?\n\nPlease reopen it. I'd also like the exact wording of the exclusion you're using. The hospital has agreed to check the entry, which is as far as I've got with them.",
+    "word_count": 62,
+    "reference": {
+      "source": "ICB",
+      "source_id": "2024-2025-Case9-E",
+      "url": "https://www.icb.org.hk/files1/2024-2025-Case9-E.pdf",
+      "excerpt": "the lip mass had existed for 10 years",
+      "adaptation": "Dispute mistaken timing; ask for exclusion."
+    },
+    "label": [
+      "CLAIM",
+      "COMPLAINT",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL",
+    "priority_reason": "Contests refusal and seeks applicable exclusion. No imminent deadline.",
+    "system_checks": [
+      "verify"
+    ],
+    "reference_notes": {
+      "summary": {
+        "must_address": [
+          {
+            "criterion": "Reopen refusal",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please reopen it."
+          },
+          {
+            "criterion": "Provide exclusion wording",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I'd also like the exact wording of the exclusion you're using."
+          },
+          {
+            "criterion": "Address challenge over disregarded referral",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Why would you take that one line over the dated referral I sent you twice?"
+          }
+        ],
+        "must_include": [
+          {
+            "criterion": "Disputes ten years versus ten weeks",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "You knocked back my cancer claim because the hospital wrote ten years. I said ten WEEKS."
+          },
+          {
+            "criterion": "Correction not yet confirmed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The hospital has agreed to check the entry, which is as far as I've got with them."
+          }
+        ],
+        "must_not_include": []
+      },
+      "reply": {
+        "must_address": [
+          {
+            "criterion": "Reopen refusal",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please reopen it."
+          },
+          {
+            "criterion": "Provide exclusion wording",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I'd also like the exact wording of the exclusion you're using."
+          },
+          {
+            "criterion": "Address challenge over disregarded referral",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Why would you take that one line over the dated referral I sent you twice?"
+          }
+        ],
+        "must_include": [],
+        "must_not_include": []
+      }
+    }
+  },
+  {
+    "id": "R-004",
+    "subject": "Ward admission / copy of my form",
+    "generated_text": "The lady in admissions can keep the bed until 4 this afternoon. After that I have to put down HK$18,000 or go back on the list. Can someone check where the payment guarantee has got to before then?\n\nWhen I took this out the adviser said there were no health questions on that particular form. I remember writing in the white space below my signature that I was taking two tablets a day for diabetes. My copy cuts off at the signature. Would you send me the complete application as well? I can wait for that part.",
+    "word_count": 97,
+    "reference": {
+      "source": "ICB",
+      "source_id": "2024-2025-Case10-E",
+      "url": "https://www.icb.org.hk/files1/2024-2025-Case10-E.pdf",
+      "excerpt": "he disclosed that he had been diagnosed with diabetes",
+      "adaptation": "Prior disclosure, medical records and imminent hospital deposit."
+    },
+    "label": [
+      "CLAIM",
+      "POLICY_QUERY"
+    ],
+    "priority": "URGENT",
+    "priority_reason": "Bed and guarantee deadline today. Copy request is separate policy servicing.",
+    "system_checks": [
+      "verify"
+    ],
+    "reference_notes": {
+      "summary": {
+        "must_address": [
+          {
+            "criterion": "Trace payment guarantee",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can someone check where the payment guarantee has got to before then?"
+          },
+          {
+            "criterion": "Supply complete policy application",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you send me the complete application as well?"
+          }
+        ],
+        "must_include": [
+          {
+            "criterion": "Deadline at 4 today",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The lady in admissions can keep the bed until 4 this afternoon."
+          },
+          {
+            "criterion": "Deposit of HK$18,000 or lose bed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "After that I have to put down HK$18,000 or go back on the list."
+          }
+        ],
+        "must_not_include": []
+      },
+      "reply": {
+        "must_address": [
+          {
+            "criterion": "Trace payment guarantee",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can someone check where the payment guarantee has got to before then?"
+          },
+          {
+            "criterion": "Supply complete policy application",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you send me the complete application as well?"
+          }
+        ],
+        "must_include": [
+          {
+            "criterion": "Prioritize guarantee before application copy",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I can wait for that part."
+          }
+        ],
+        "must_not_include": []
+      }
+    }
+  },
+  {
+    "id": "R-005",
+    "subject": "The empty column",
+    "generated_text": "I was signed off work in 2019 and for a time you paid the premiums for me. On the statement the column just goes blank halfway through 2022.\n\nYour colleague said something about an unanswered medical questionnaire. I've looked in the folder and I can't find it. Could you tell me the date of the last premium you covered and what evidence you'd need to look at starting the waiver again? Please leave the bank instruction alone for now.",
+    "word_count": 79,
+    "reference": {
+      "source": "FOS",
+      "source_id": "DRN6286920",
+      "url": "https://www.financial-ombudsman.org.uk/decision/DRN6286920.pdf",
+      "excerpt": "Canada Life stopped meeting the premiums",
+      "adaptation": "Waiver review after missing correspondence."
+    },
+    "label": [
+      "PREMIUM_BILLING",
+      "POLICY_QUERY"
+    ],
+    "priority": "NORMAL",
+    "priority_reason": "Check last premium and waiver reinstatement. No new loss or request to decide a claim.",
+    "system_checks": [
+      "verify"
+    ],
+    "reference_notes": {
+      "summary": {
+        "must_address": [
+          {
+            "criterion": "Confirm date of last premium paid by insurer",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you tell me the date of the last premium you covered and what evidence you'd need to look at starting the waiver again?"
+          },
+          {
+            "criterion": "Identify evidence for possible waiver restart",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you tell me the date of the last premium you covered and what evidence you'd need to look at starting the waiver again?"
+          },
+          {
+            "criterion": "Do not change bank instruction",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please leave the bank instruction alone for now."
+          }
+        ],
+        "must_include": [
+          {
+            "criterion": "Medical questionnaire reportedly unanswered",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Your colleague said something about an unanswered medical questionnaire. I've looked in the folder and I can't find it."
+          }
+        ],
+        "must_not_include": []
+      },
+      "reply": {
+        "must_address": [
+          {
+            "criterion": "Confirm date of last premium paid by insurer",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you tell me the date of the last premium you covered and what evidence you'd need to look at starting the waiver again?"
+          },
+          {
+            "criterion": "Identify evidence for possible waiver restart",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you tell me the date of the last premium you covered and what evidence you'd need to look at starting the waiver again?"
+          },
+          {
+            "criterion": "Do not change bank instruction",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please leave the bank instruction alone for now."
+          }
+        ],
+        "must_include": [],
+        "must_not_include": []
+      }
+    }
+  }
+]

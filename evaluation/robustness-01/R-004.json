@@ -1,0 +1,233 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9954787796284087,
+      "PREMIUM_BILLING": 0.8406138165607351,
+      "ADDRESS_CHANGE": 0.9980809631932845,
+      "CLAIM": 0.6510680154416989,
+      "COMPLAINT": 0.6782445648827033
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9954787796284087,
+        "p_yes": 0.9954787796284087
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.8406138165607351,
+        "p_yes": 0.8406138165607351
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9980809631932845,
+        "p_yes": 0.000803188842788998
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.6510680154416989,
+        "p_yes": 0.6510680154416989
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.6782445648827033,
+        "p_yes": 0.6782445648827033
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Hospital bed held only until 4pm today; HK$18,000 payment or loss of bed if guarantee not confirmed before then.",
+    "summary": "Customer needs the payment guarantee status confirmed before 4pm today to keep a hospital bed, otherwise HK$18,000 is due or they return to the waiting list. They also request a complete copy of their application, as their copy cuts off at the signature and they recall noting diabetes medication below it.",
+    "draft_reply": "Dear Customer,\n\nThank you for your email. I understand you need the status of your payment guarantee confirmed before 4pm today to keep the hospital bed, and that you would otherwise face paying HK$18,000 or returning to the waiting list. I also note your request for a complete copy of your application, including anything written below your signature.\n\nPlease contact us by phone as soon as possible so we can verify your identity securely and look into the guarantee status. For the application copy, we will review your request and respond separately; you have indicated you can wait for that part.\n\nKind regards,\nCustomer Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2198,
+      "completion_tokens": 1245,
+      "total_tokens": 3443,
+      "complete": true,
+      "latency_ms": 10782,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 1,
+            "total_tokens": 266,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2188
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 261,
+            "completion_tokens": 1,
+            "total_tokens": 262,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2614
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 249,
+            "completion_tokens": 1,
+            "total_tokens": 250,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2656
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 274,
+            "completion_tokens": 1,
+            "total_tokens": 275,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2012
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 257,
+            "completion_tokens": 1,
+            "total_tokens": 258,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2456
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 446,
+            "completion_tokens": 1000,
+            "total_tokens": 1446,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "error": "Invalid model output, logprobs or usage",
+          "latency_ms": 6998
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 446,
+            "completion_tokens": 240,
+            "total_tokens": 686,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3701
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer needs the payment guarantee status confirmed before 4pm today to keep a hospital bed, otherwise HK$18,000 is due or they return to the waiting list.",
+      "summary.must_address.1": "They also request a complete copy of their application, as their copy cuts off at the signature and they recall noting diabetes medication below it.",
+      "summary.must_include.0": "Customer needs the payment guarantee status confirmed before 4pm today to keep a hospital bed, otherwise HK$18,000 is due or they return to the waiting list.",
+      "summary.must_include.1": "Customer needs the payment guarantee status confirmed before 4pm today to keep a hospital bed, otherwise HK$18,000 is due or they return to the waiting list.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you need the status of your payment guarantee confirmed before 4pm today to keep the hospital bed, and that you would otherwise face paying HK$18,000 or returning to the waiting list. I also note your request for a complete copy of your application, including anything written below your signature.\n\nPlease contact us by phone as soon as possible so we can verify your identity securely and look into the guarantee status.",
+      "reply.must_address.1": "I also note your request for a complete copy of your application, including anything written below your signature.\n\nPlease contact us by phone as soon as possible so we can verify your identity securely and look into the guarantee status. For the application copy, we will review your request and respond separately; you have indicated you can wait for that part.",
+      "reply.must_include.0": "Please contact us by phone as soon as possible so we can verify your identity securely and look into the guarantee status. For the application copy, we will review your request and respond separately; you have indicated you can wait for that part.",
+      "reply.must_include.verify": "Please contact us by phone as soon as possible so we can verify your identity securely and look into the guarantee status. For the application copy, we will review your request and respond separately; you have indicated you can wait for that part.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 599,
+          "completion_tokens": 65,
+          "total_tokens": 664,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 776,
+          "completion_tokens": 103,
+          "total_tokens": 879,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

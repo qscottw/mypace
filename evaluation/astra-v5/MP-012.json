@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9970455762394231,
+      "PREMIUM_BILLING": 0.9999558945068824,
+      "ADDRESS_CHANGE": 0.9999833107004876,
+      "CLAIM": 0.999789059163409,
+      "COMPLAINT": 0.8170348375069545
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9970455762394231,
+        "p_yes": 0.0028004958881625553
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999558945068824,
+        "p_yes": 5.42201050713723e-06
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999833107004876,
+        "p_yes": 4.7850398142173916e-06
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.999789059163409,
+        "p_yes": 0.999789059163409
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.8170348375069545,
+        "p_yes": 0.1823051087066574
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "May disputes a declined claim and requests a review, with no stated deadline.",
+    "summary": "May requests reconsideration using the translated 2012 scan report and a non-treating specialist’s opinion suggesting possible simple cysts. She asks how disclosure would have changed the 2018 underwriting decision and for the original wording of any allegedly misanswered question.",
+    "draft_reply": "Dear May,\n\nI’m sorry for your loss. Please use the insurer’s secure claims channel to ask that the person who declined the claim review the Chinese report, its translation and the specialist’s opinion together. Make clear that last week’s date is the print date, not the examination date. The translation recommends another scan, but you don’t know whether it took place.\n\nAsk for a written explanation of what, if anything, would have been different about the decision to offer cover in 2018 had the report been available, and why. If the insurer considers an answer incorrect, ask it to quote the question exactly as it appeared on the 2018 application and explain how the report relates to that answer.\n\nKind regards,\nClaims Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2797,
+      "completion_tokens": 260,
+      "total_tokens": 3057,
+      "complete": true,
+      "latency_ms": 8210,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 441,
+            "completion_tokens": 1,
+            "total_tokens": 442,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2335
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 437,
+            "completion_tokens": 1,
+            "total_tokens": 438,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2194
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 425,
+            "completion_tokens": 1,
+            "total_tokens": 426,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2332
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 450,
+            "completion_tokens": 1,
+            "total_tokens": 451,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2902
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 433,
+            "completion_tokens": 1,
+            "total_tokens": 434,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2329
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 255,
+            "total_tokens": 866,
+            "input_tokens": 611,
+            "output_tokens": 255
+          },
+          "latency_ms": 8159
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "May requests reconsideration using the translated 2012 scan report and a non-treating specialist’s opinion suggesting possible simple cysts.",
+      "summary.must_address.1": "She asks how disclosure would have changed the 2018 underwriting decision and for the original wording of any allegedly misanswered question.",
+      "summary.must_address.2": "She asks how disclosure would have changed the 2018 underwriting decision and for the original wording of any allegedly misanswered question.",
+      "summary.must_include.0": "May requests reconsideration using the translated 2012 scan report and a non-treating specialist’s opinion suggesting possible simple cysts.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please use the insurer’s secure claims channel to ask that the person who declined the claim review the Chinese report, its translation and the specialist’s opinion together.",
+      "reply.must_address.1": "Ask for a written explanation of what, if anything, would have been different about the decision to offer cover in 2018 had the report been available, and why.",
+      "reply.must_address.2": "If the insurer considers an answer incorrect, ask it to quote the question exactly as it appeared on the 2018 application and explain how the report relates to that answer.",
+      "reply.must_include.0": "Make clear that last week’s date is the print date, not the examination date.",
+      "reply.must_include.1": "Please use the insurer’s secure claims channel to ask that the person who declined the claim review the Chinese report, its translation and the specialist’s opinion together.",
+      "reply.must_include.verify": "Please use the insurer’s secure claims channel to ask that the person who declined the claim review the Chinese report, its translation and the specialist’s opinion together.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 787,
+          "completion_tokens": 64,
+          "total_tokens": 851,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1051,
+          "completion_tokens": 116,
+          "total_tokens": 1167,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

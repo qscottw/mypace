@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9998696020381034,
+      "PREMIUM_BILLING": 0.9932670588569706,
+      "ADDRESS_CHANGE": 0.9999674558660175,
+      "CLAIM": 0.9973713159851026,
+      "COMPLAINT": 0.9999104738149268
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9998696020381034,
+        "p_yes": 0.9998696020381034
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9932670588569706,
+        "p_yes": 0.9932670588569706
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999674558660175,
+        "p_yes": 6.962072335374439e-06
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9973713159851026,
+        "p_yes": 0.0024722375090825014
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9999104738149268,
+        "p_yes": 0.9999104738149268
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "All three of the customer’s premium payments appear to be missing, putting cover today in doubt.",
+    "summary": "The customer wants a bank-change complaint logged and each plan’s last premium, current cover and options for restoring original terms confirmed. Their partner matched both remaining payments to her plans; the customer wants those payments left unchanged.",
+    "draft_reply": "Thank you for explaining what you found, and for your kind words about the call. I’m sorry you’re left unsure whether you have cover today.\n\nPlease contact us today using the number on your policy documents so your identity can be verified securely. Ask for a complaint reference and a separate written answer for your term cover, the plan with disability benefit and your income plan. For each, ask for the date and amount of the last premium received, whether cover is in force today and, if not, when it stopped and whether and how it can be restored on the original terms.\n\nPlease ask the complaints team to check how the bank change was handled and whether any notices were sent. Make clear that the review concerns only your three plans and that neither of your partner’s payments is to be changed.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2867,
+      "completion_tokens": 273,
+      "total_tokens": 3140,
+      "complete": true,
+      "latency_ms": 8174,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 453,
+            "completion_tokens": 1,
+            "total_tokens": 454,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1674
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 449,
+            "completion_tokens": 1,
+            "total_tokens": 450,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2084
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 437,
+            "completion_tokens": 1,
+            "total_tokens": 438,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1996
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 462,
+            "completion_tokens": 1,
+            "total_tokens": 463,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2139
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 445,
+            "completion_tokens": 1,
+            "total_tokens": 446,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2140
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 621,
+            "completion_tokens": 268,
+            "total_tokens": 889,
+            "input_tokens": 621,
+            "output_tokens": 268
+          },
+          "latency_ms": 8126
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer wants a bank-change complaint logged and each plan’s last premium, current cover and options for restoring original terms confirmed.",
+      "summary.must_address.1": "The customer wants a bank-change complaint logged and each plan’s last premium, current cover and options for restoring original terms confirmed.",
+      "summary.must_address.2": "The customer wants a bank-change complaint logged and each plan’s last premium, current cover and options for restoring original terms confirmed.",
+      "summary.must_address.3": "The customer wants a bank-change complaint logged and each plan’s last premium, current cover and options for restoring original terms confirmed.",
+      "summary.must_address.4": "Their partner matched both remaining payments to her plans; the customer wants those payments left unchanged.",
+      "summary.must_include.0": "Their partner matched both remaining payments to her plans; the customer wants those payments left unchanged.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please ask the complaints team to check how the bank change was handled and whether any notices were sent.",
+      "reply.must_address.1": "For each, ask for the date and amount of the last premium received, whether cover is in force today and, if not, when it stopped and whether and how it can be restored on the original terms.",
+      "reply.must_address.2": "For each, ask for the date and amount of the last premium received, whether cover is in force today and, if not, when it stopped and whether and how it can be restored on the original terms.",
+      "reply.must_address.3": "For each, ask for the date and amount of the last premium received, whether cover is in force today and, if not, when it stopped and whether and how it can be restored on the original terms.",
+      "reply.must_address.4": "Make clear that the review concerns only your three plans and that neither of your partner’s payments is to be changed.",
+      "reply.must_include.verify": "Please contact us today using the number on your policy documents so your identity can be verified securely. Ask for a complaint reference and a separate written answer for your term cover, the plan with disability benefit and your income plan.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 810,
+          "completion_tokens": 88,
+          "total_tokens": 898,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1053,
+          "completion_tokens": 117,
+          "total_tokens": 1170,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

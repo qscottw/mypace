@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9989200584570442,
+      "PREMIUM_BILLING": 0.988262232801331,
+      "ADDRESS_CHANGE": 0.9990385770252067,
+      "CLAIM": 0.9997294545087794,
+      "COMPLAINT": 0.9963719628606544
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9989200584570442,
+        "p_yes": 0.9989200584570442
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.988262232801331,
+        "p_yes": 0.988262232801331
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9990385770252067,
+        "p_yes": 0.0004876260286895957
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9997294545087794,
+        "p_yes": 0.0001233763838687121
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9963719628606544,
+        "p_yes": 0.9963719628606544
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The choice is due by noon tomorrow, before the adviser is available Monday, and the effect of not responding is unclear.",
+    "summary": "The customer asks what happens without a response by noon tomorrow, how the monthly debit was calculated (HK$920 to HK$1,670 for unchanged HK$800,000 cover), and for extra days. The letter dated the 3rd arrived on the 19th; this email is not consent.",
+    "draft_reply": "Dear Customer,\n\nI’m sorry the letter reached you only today, leaving so little time to speak with your adviser. Your message asks for information and more time; it does not express agreement to the higher debit.\n\nPlease call the policy service number on your policy documents today. Ask the team to confirm what will happen to your HK$800,000 cover and monthly debit if you make no choice by noon tomorrow, and to explain in writing how the debit was calculated from HK$920 to HK$1,670 for the same cover.\n\nLet them know your adviser is unavailable until Monday and ask for a few extra days to decide. Please treat noon tomorrow as the deadline unless the team confirms a new one in writing.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1758,
+      "completion_tokens": 270,
+      "total_tokens": 2028,
+      "complete": true,
+      "latency_ms": 7713,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 267,
+            "completion_tokens": 1,
+            "total_tokens": 268,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1943
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 263,
+            "completion_tokens": 1,
+            "total_tokens": 264,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1947
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 251,
+            "completion_tokens": 1,
+            "total_tokens": 252,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2011
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 276,
+            "completion_tokens": 1,
+            "total_tokens": 277,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2229
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 259,
+            "completion_tokens": 1,
+            "total_tokens": 260,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2022
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 442,
+            "completion_tokens": 265,
+            "total_tokens": 707,
+            "input_tokens": 442,
+            "output_tokens": 265
+          },
+          "latency_ms": 7664
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks what happens without a response by noon tomorrow, how the monthly debit was calculated (HK$920 to HK$1,670 for unchanged HK$800,000 cover), and for extra days.",
+      "summary.must_address.1": "The customer asks what happens without a response by noon tomorrow, how the monthly debit was calculated (HK$920 to HK$1,670 for unchanged HK$800,000 cover), and for extra days.",
+      "summary.must_address.2": "The customer asks what happens without a response by noon tomorrow, how the monthly debit was calculated (HK$920 to HK$1,670 for unchanged HK$800,000 cover), and for extra days.",
+      "summary.must_address.3": "The letter dated the 3rd arrived on the 19th; this email is not consent.",
+      "summary.must_include.0": "The customer asks what happens without a response by noon tomorrow, how the monthly debit was calculated (HK$920 to HK$1,670 for unchanged HK$800,000 cover), and for extra days.",
+      "summary.must_include.1": "The letter dated the 3rd arrived on the 19th; this email is not consent.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Ask the team to confirm what will happen to your HK$800,000 cover and monthly debit if you make no choice by noon tomorrow, and to explain in writing how the debit was calculated from HK$920 to HK$1,670 for the same cover.\n\nLet them know your adviser is unavailable until Monday and ask for a few extra days to decide. Please treat noon tomorrow as the deadline unless the team confirms a new one in writing.",
+      "reply.must_address.1": "Ask the team to confirm what will happen to your HK$800,000 cover and monthly debit if you make no choice by noon tomorrow, and to explain in writing how the debit was calculated from HK$920 to HK$1,670 for the same cover.",
+      "reply.must_address.2": "Let them know your adviser is unavailable until Monday and ask for a few extra days to decide.",
+      "reply.must_address.3": "Your message asks for information and more time; it does not express agreement to the higher debit.",
+      "reply.must_include.0": "I’m sorry the letter reached you only today, leaving so little time to speak with your adviser.",
+      "reply.must_include.verify": "Ask the team to confirm what will happen to your HK$800,000 cover and monthly debit if you make no choice by noon tomorrow, and to explain in writing how the debit was calculated from HK$920 to HK$1,670 for the same cover.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 642,
+          "completion_tokens": 89,
+          "total_tokens": 731,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 846,
+          "completion_tokens": 118,
+          "total_tokens": 964,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

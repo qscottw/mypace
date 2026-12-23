@@ -1,0 +1,214 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.999081978325236,
+      "PREMIUM_BILLING": 0.9706794580370455,
+      "ADDRESS_CHANGE": 0.9990820973087875,
+      "CLAIM": 0.9998744883679331,
+      "COMPLAINT": 0.9525653861817154
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.999081978325236,
+        "p_yes": 0.999081978325236
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9706794580370455,
+        "p_yes": 0.029311981248654077
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9990820973087875,
+        "p_yes": 0.000911044888205433
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9998744883679331,
+        "p_yes": 0.9998744883679331
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9525653861817154,
+        "p_yes": 0.047425433589851886
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine claim reconciliation and policy wording request with no stated deadline or imminent harm.",
+    "summary": "Customer asks why two cataract lens claims were each paid $2,000 against a $5,000 clinic charge, and whether the reduction is a general lens maximum or tied to the lens type chosen. Requests the policy wording before a spouse's appointment next month.",
+    "draft_reply": "Dear K. Yip,\n\nThank you for reaching out about your cataract lens claims.\n\nWe understand you received $2,000 per lens against a $5,000 clinic charge for both your May and July procedures, and you would like to know whether this reflects a general lens maximum or the specific lens type selected.\n\nWe will review the applicable policy wording and provide the relevant section so you can review it before your wife's appointment next month. Please allow us a short time to locate the correct provision.\n\nIf you would like us to review the claim calculations in the meantime, please confirm the claim numbers and we will be glad to assist.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2121,
+      "completion_tokens": 247,
+      "total_tokens": 2368,
+      "complete": true,
+      "latency_ms": 7110,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 307,
+            "completion_tokens": 1,
+            "total_tokens": 308,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3617
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 303,
+            "completion_tokens": 1,
+            "total_tokens": 304,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3307
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 291,
+            "completion_tokens": 1,
+            "total_tokens": 292,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2676
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 316,
+            "completion_tokens": 1,
+            "total_tokens": 317,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3307
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 299,
+            "completion_tokens": 1,
+            "total_tokens": 300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3396
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 605,
+            "completion_tokens": 242,
+            "total_tokens": 847,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 7065
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks why two cataract lens claims were each paid $2,000 against a $5,000 clinic charge, and whether the reduction is a general lens maximum or tied to the lens type chosen.",
+      "summary.must_address.1": "Requests the policy wording before a spouse's appointment next month.",
+      "summary.must_include.0": "Customer asks why two cataract lens claims were each paid $2,000 against a $5,000 clinic charge, and whether the reduction is a general lens maximum or tied to the lens type chosen.",
+      "summary.must_include.1": "Customer asks why two cataract lens claims were each paid $2,000 against a $5,000 clinic charge, and whether the reduction is a general lens maximum or tied to the lens type chosen.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We understand you received $2,000 per lens against a $5,000 clinic charge for both your May and July procedures, and you would like to know whether this reflects a general lens maximum or the specific lens type selected.",
+      "reply.must_address.1": "We will review the applicable policy wording and provide the relevant section so you can review it before your wife's appointment next month.",
+      "reply.must_include.0": "We will review the applicable policy wording and provide the relevant section so you can review it before your wife's appointment next month.",
+      "reply.must_include.verify": "We will review the applicable policy wording and provide the relevant section so you can review it before your wife's appointment next month. Please allow us a short time to locate the correct provision.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 657,
+          "completion_tokens": 65,
+          "total_tokens": 722,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 853,
+          "completion_tokens": 94,
+          "total_tokens": 947,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

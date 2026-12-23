@@ -1,0 +1,213 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "ADDRESS_CHANGE"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9706805826332178,
+      "PREMIUM_BILLING": 0.8175683760395034,
+      "ADDRESS_CHANGE": 0.9984964123812949,
+      "CLAIM": 0.9997901165013245,
+      "COMPLAINT": 0.7310406477750254
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9706805826332178,
+        "p_yes": 0.9706805826332178
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.8175683760395034,
+        "p_yes": 0.1824241545229907
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.9984964123812949,
+        "p_yes": 0.9984964123812949
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9997901165013245,
+        "p_yes": 0.00020342568412592353
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.7310406477750254,
+        "p_yes": 0.268934832991968
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Address update across three policies and a future beneficiary question; no evidence of imminent harm or deadline beyond caretaker leaving Friday.",
+    "summary": "Mrs Poon asks to update her address to flat 12B on all three policies, clarify that 12A belongs to her granddaughter, and asks how soon newborn twins can be added to the life policy.",
+    "draft_reply": "Dear Mrs Poon,\n\nThank you for your email.\n\nI can help with the address update for all three policies. Please confirm the policy numbers or the name and date of birth on each policy so we can locate the correct records. We will update the address to flat 12B and ensure the emergency contact details for your granddaughter are recorded separately.\n\nRegarding adding the twins to the life policy, we will need to check the policy terms once they are born. Please contact us after the birth and we can advise on the next steps and any requirements.\n\nIf you need to send any documents securely, please use our secure portal or contact us by phone.\n\nBest wishes,\nDaisy\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2091,
+      "completion_tokens": 250,
+      "total_tokens": 2341,
+      "complete": true,
+      "latency_ms": 5978,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 302,
+            "completion_tokens": 1,
+            "total_tokens": 303,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2387
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 298,
+            "completion_tokens": 1,
+            "total_tokens": 299,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2503
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 286,
+            "completion_tokens": 1,
+            "total_tokens": 287,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2712
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 311,
+            "completion_tokens": 1,
+            "total_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2732
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 294,
+            "completion_tokens": 1,
+            "total_tokens": 295,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2652
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 600,
+            "completion_tokens": 245,
+            "total_tokens": 845,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5932
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Mrs Poon asks to update her address to flat 12B on all three policies, clarify that 12A belongs to her granddaughter, and asks how soon newborn twins can be added to the life policy.",
+      "summary.must_address.1": "Mrs Poon asks to update her address to flat 12B on all three policies, clarify that 12A belongs to her granddaughter, and asks how soon newborn twins can be added to the life policy.",
+      "summary.must_include.0": "Mrs Poon asks to update her address to flat 12B on all three policies, clarify that 12A belongs to her granddaughter, and asks how soon newborn twins can be added to the life policy.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I can help with the address update for all three policies. Please confirm the policy numbers or the name and date of birth on each policy so we can locate the correct records. We will update the address to flat 12B and ensure the emergency contact details for your granddaughter are recorded separately.",
+      "reply.must_address.1": "Regarding adding the twins to the life policy, we will need to check the policy terms once they are born. Please contact us after the birth and we can advise on the next steps and any requirements.",
+      "reply.must_include.0": "We will update the address to flat 12B and ensure the emergency contact details for your granddaughter are recorded separately.",
+      "reply.must_include.verify": "Please confirm the policy numbers or the name and date of birth on each policy so we can locate the correct records. We will update the address to flat 12B and ensure the emergency contact details for your granddaughter are recorded separately.\n\nRegarding adding the twins to the life policy, we will need to check the policy terms once they are born. Please contact us after the birth and we can advise on the next steps and any requirements.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 607,
+          "completion_tokens": 52,
+          "total_tokens": 659,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 859,
+          "completion_tokens": 103,
+          "total_tokens": 962,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

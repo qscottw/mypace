@@ -1,0 +1,225 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9994358624555929,
+      "PREMIUM_BILLING": 0.9980649318585423,
+      "ADDRESS_CHANGE": 0.9932995032743281,
+      "CLAIM": 0.7310487306887729,
+      "COMPLAINT": 0.9958977401593999
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9994358624555929,
+        "p_yes": 0.9994358624555929
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9980649318585423,
+        "p_yes": 0.9980649318585423
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.9932995032743281,
+        "p_yes": 0.9932995032743281
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.7310487306887729,
+        "p_yes": 0.7310487306887729
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9958977401593999,
+        "p_yes": 0.9958977401593999
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Customer disputes maturity calculation and requests explanation before signing settlement; no imminent harm or deadline stated.",
+    "summary": "C. Lau disputes the maturity calculation, asking for separate explanations of two deductions with dates and rates, investigation of the address error, and confirmation the cheque will not go to the old flat. They also ask whether the bank details page can be returned alone to release an agreed amount while the rest is reviewed.",
+    "draft_reply": "Dear C. Lau,\n\nThank you for setting out your concerns so clearly. We are sorry for the confusion over the address and the maturity figures.\n\nWe will ask the relevant team to explain the two deductions separately, including the dates and rates used, and to investigate why the updated address was not used. We will also ensure the maturity payment is not sent to the old flat.\n\nRegarding the settlement form, we cannot confirm at this stage whether the bank details page can be accepted on its own. We will review your request and respond once the calculation has been checked.\n\nPlease do not send bank details by email. We will advise you of the secure way to provide them if needed.\n\nYours sincerely,\nCustomer Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 3189,
+      "completion_tokens": 268,
+      "total_tokens": 3457,
+      "complete": true,
+      "latency_ms": 6662,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 485,
+            "completion_tokens": 1,
+            "total_tokens": 486,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2966
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 481,
+            "completion_tokens": 1,
+            "total_tokens": 482,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2927
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 469,
+            "completion_tokens": 1,
+            "total_tokens": 470,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3117
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 494,
+            "completion_tokens": 1,
+            "total_tokens": 495,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2962
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 477,
+            "completion_tokens": 1,
+            "total_tokens": 478,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3340
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 783,
+            "completion_tokens": 263,
+            "total_tokens": 1046,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 6612
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Lau disputes the maturity calculation, asking for separate explanations of two deductions with dates and rates, investigation of the address error, and confirmation the cheque will not go to the old flat.",
+      "summary.must_address.1": "Lau disputes the maturity calculation, asking for separate explanations of two deductions with dates and rates, investigation of the address error, and confirmation the cheque will not go to the old flat.",
+      "summary.must_address.2": "Lau disputes the maturity calculation, asking for separate explanations of two deductions with dates and rates, investigation of the address error, and confirmation the cheque will not go to the old flat.",
+      "summary.must_address.3": "They also ask whether the bank details page can be returned alone to release an agreed amount while the rest is reviewed.",
+      "summary.must_address.4": "",
+      "summary.must_include.0": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We will ask the relevant team to explain the two deductions separately, including the dates and rates used, and to investigate why the updated address was not used.",
+      "reply.must_address.1": "We will also ensure the maturity payment is not sent to the old flat.",
+      "reply.must_address.2": "Regarding the settlement form, we cannot confirm at this stage whether the bank details page can be accepted on its own. We will review your request and respond once the calculation has been checked.",
+      "reply.must_address.3": "",
+      "reply.must_address.4": "We will ask the relevant team to explain the two deductions separately, including the dates and rates used, and to investigate why the updated address was not used.",
+      "reply.must_address.5": "We will ask the relevant team to explain the two deductions separately, including the dates and rates used, and to investigate why the updated address was not used.",
+      "reply.must_address.6": "We will ask the relevant team to explain the two deductions separately, including the dates and rates used, and to investigate why the updated address was not used.",
+      "reply.must_address.7": "We will ask the relevant team to explain the two deductions separately, including the dates and rates used, and to investigate why the updated address was not used.",
+      "reply.must_address.8": "Regarding the settlement form, we cannot confirm at this stage whether the bank details page can be accepted on its own.",
+      "reply.must_include.verify": "We will ask the relevant team to explain the two deductions separately, including the dates and rates used, and to investigate why the updated address was not used. We will also ensure the maturity payment is not sent to the old flat.\n\nRegarding the settlement form, we cannot confirm at this stage whether the bank details page can be accepted on its own. We will review your request and respond once the calculation has been checked.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 66.66666666666667
+      },
+      "reply": {
+        "hits": 9,
+        "possible": 10,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 90.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 867,
+          "completion_tokens": 84,
+          "total_tokens": 951,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1142,
+          "completion_tokens": 169,
+          "total_tokens": 1311,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

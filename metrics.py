@@ -31,6 +31,12 @@ def calibration(pairs):
 
 
 def cost(model, usage):
+    # StormAI writer rates observed on the short V5 inputs. See Deliverable B.
+    if model in {"gpt-6.2-sol", "gpt-6.2-astra"}:
+        units_per_input = 0.6 if model == "gpt-6.2-sol" else 2.4
+        units = units_per_input * (usage["prompt_tokens"] + 5 * usage["completion_tokens"])
+        return round(units) / 500_000
+
     # Peak CNY per million tokens at the assumed 0.8 group multiplier.
     input_rate, output_rate, cache_rate = {
         "deepseek-v4-flash": (3, 9, .1), "deepseek-v4-pro": (9, 27, .3)
@@ -40,11 +46,15 @@ def cost(model, usage):
                  usage["completion_tokens"]*output_rate + cached*cache_rate) / 1_000_000
 
 
-def report(folder, cases):
-    from evaluate import GOLD, checks, grade, invalid_quotes
+def report(folder, cases=None):
+    from evaluate import GOLD, V4, SYSTEM_HASH, golden, checks, grade, invalid_quotes
     run = json.loads((folder / "run.json").read_text())
-    if run["gold"] != GOLD:
+    if run["gold"] in (GOLD, V4) and run.get("system_hash") != SYSTEM_HASH:
         raise ValueError("This run uses a different golden set")
+    frozen_cases = golden(run["gold"])
+    if cases is not None and cases != frozen_cases:
+        raise ValueError("Run and benchmark disagree")
+    cases = frozen_cases
     rows = {}
     failures = []
     for c in cases:
@@ -120,5 +130,4 @@ def report(folder, cases):
 
 
 if __name__ == "__main__":
-    from evaluate import golden
-    sys.exit(0 if report(Path(sys.argv[1]), golden())["passed"] else 1)
+    sys.exit(0 if report(Path(sys.argv[1]))["passed"] else 1)

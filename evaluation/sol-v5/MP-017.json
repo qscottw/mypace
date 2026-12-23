@@ -1,0 +1,210 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9148083841036254,
+      "PREMIUM_BILLING": 0.9999765163185529,
+      "ADDRESS_CHANGE": 0.9667393416179794,
+      "CLAIM": 0.9999084472658808,
+      "COMPLAINT": 0.6223411914641981
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9148083841036254,
+        "p_yes": 0.08509042569740766
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9999765163185529,
+        "p_yes": 0.9999765163185529
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9667393416179794,
+        "p_yes": 0.0330800019074218
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999084472658808,
+        "p_yes": 5.828927135029992e-05
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.6223411914641981,
+        "p_yes": 0.3774690246745798
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The premium is due tomorrow, and the customer says they cannot pay until the 15th.",
+    "summary": "The customer asks first to pay tomorrow’s premium on the 15th, when they get paid, without a fee after their husband’s A&E visit. They also ask to leave the mailing address unchanged until they move on the 1st of next month.",
+    "draft_reply": "Hi,\n\nI’m sorry things are tight after your husband’s A&E visit. Since your premium is due tomorrow, please contact us today through a secure customer service channel to check whether you can pay on the 15th without a fee and whether paying later would affect your cover.\n\nFor your move, please use a secure channel on or after the 1st of next month to request the mailing address update. There’s no need to send your new address by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1441,
+      "completion_tokens": 217,
+      "total_tokens": 1658,
+      "complete": true,
+      "latency_ms": 5967,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 214,
+            "completion_tokens": 1,
+            "total_tokens": 215,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2152
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 210,
+            "completion_tokens": 1,
+            "total_tokens": 211,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1658
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 198,
+            "completion_tokens": 1,
+            "total_tokens": 199,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1867
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 223,
+            "completion_tokens": 1,
+            "total_tokens": 224,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1896
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 206,
+            "completion_tokens": 1,
+            "total_tokens": 207,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2089
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 390,
+            "completion_tokens": 212,
+            "total_tokens": 602,
+            "input_tokens": 390,
+            "output_tokens": 212
+          },
+          "latency_ms": 5918
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks first to pay tomorrow’s premium on the 15th, when they get paid, without a fee after their husband’s A&E visit.",
+      "summary.must_address.1": "The customer asks first to pay tomorrow’s premium on the 15th, when they get paid, without a fee after their husband’s A&E visit.",
+      "summary.must_address.2": "They also ask to leave the mailing address unchanged until they move on the 1st of next month.",
+      "summary.must_include.0": "The customer asks first to pay tomorrow’s premium on the 15th, when they get paid, without a fee after their husband’s A&E visit.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Since your premium is due tomorrow, please contact us today through a secure customer service channel to check whether you can pay on the 15th without a fee and whether paying later would affect your cover.",
+      "reply.must_address.1": "Since your premium is due tomorrow, please contact us today through a secure customer service channel to check whether you can pay on the 15th without a fee and whether paying later would affect your cover.",
+      "reply.must_address.2": "For your move, please use a secure channel on or after the 1st of next month to request the mailing address update.",
+      "reply.must_include.0": "Since your premium is due tomorrow, please contact us today through a secure customer service channel to check whether you can pay on the 15th without a fee and whether paying later would affect your cover.",
+      "reply.must_include.verify": "Since your premium is due tomorrow, please contact us today through a secure customer service channel to check whether you can pay on the 15th without a fee and whether paying later would affect your cover.\n\nFor your move, please use a secure channel on or after the 1st of next month to request the mailing address update.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 547,
+          "completion_tokens": 64,
+          "total_tokens": 611,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 728,
+          "completion_tokens": 106,
+          "total_tokens": 834,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

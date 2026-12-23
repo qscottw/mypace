@@ -1,0 +1,205 @@
+{
+  "prediction": {
+    "classification": [],
+    "confidence": {
+      "POLICY_QUERY": 0.9999932050699344,
+      "PREMIUM_BILLING": 0.9999997615814777,
+      "ADDRESS_CHANGE": 0.9999980926513672,
+      "CLAIM": 0.9999998807907271,
+      "COMPLAINT": 0.9993708729935783
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 4.139906133687463e-08,
+        "token_probability": 0.9999932050699344
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 1.9555681087850496e-08,
+        "token_probability": 0.9999997615814777
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 1.955564378838448e-08,
+        "token_probability": 0.9999980926513672
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 2.229675880882774e-09,
+        "token_probability": 0.9999998807907271
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.0006263323450866463,
+        "token_probability": 0.9993708729935783
+      }
+    },
+    "draft_reply": "No reply recommended.",
+    "priority": "LOW",
+    "priority_reason": "Abusive repeated message with no concrete risk, deadline, or actionable request.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "A customer sent an insulting message threatening to flood the support inbox daily. No policy, claim, or account request is included.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2266,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 176,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 177
+          }
+        },
+        {
+          "latency_ms": 2162,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 172,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 173
+          }
+        },
+        {
+          "latency_ms": 2692,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 161
+          }
+        },
+        {
+          "latency_ms": 2413,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "total_tokens": 186
+          }
+        },
+        {
+          "latency_ms": 2699,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 168,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 169
+          }
+        },
+        {
+          "latency_ms": 2904,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 66,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 357,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 423
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 71,
+      "latency_ms": 2948,
+      "prompt_tokens": 1218,
+      "total_tokens": 1289
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "A customer sent an insulting message threatening to flood the support inbox daily.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_include.no_reply": "No reply recommended.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 425,
+          "completion_tokens": 27,
+          "total_tokens": 452,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 474,
+          "completion_tokens": 55,
+          "total_tokens": 529,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

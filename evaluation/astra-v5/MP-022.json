@@ -1,0 +1,210 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.8171908720540777,
+      "PREMIUM_BILLING": 0.999968529733885,
+      "ADDRESS_CHANGE": 0.9999448091426846,
+      "CLAIM": 0.9147350825350979,
+      "COMPLAINT": 0.6512058907612543
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.8171908720540777,
+        "p_yes": 0.8171908720540777
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.999968529733885,
+        "p_yes": 0.999968529733885
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999448091426846,
+        "p_yes": 1.892445961437826e-05
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9147350825350979,
+        "p_yes": 0.08508362977744646
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.6512058907612543,
+        "p_yes": 0.34856538496079237
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Today is the last day to pay, and the reminder still shows the annual premium as outstanding.",
+    "summary": "Requests a transfer trace before close of business and asks how to recover a duplicate card payment. The Lisbon bank shows completion Monday, but the premium is due today; receipt reference 81 may transpose policy ending 18.",
+    "draft_reply": "Hello,\n\nI understand why you want to avoid paying twice without missing today’s deadline. Please call the number on your policy documents now and ask the billing team to trace Monday’s transfer. Mention that the receipt reference ends in 81 but the policy ends in 18. If they need the receipt, ask how to share it securely rather than by email.\n\nBefore paying by card, ask what you need to do today to keep your cover in place while the transfer is traced. If a card payment is needed, ask how to request a refund if both payments are credited, and keep both receipts.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1623,
+      "completion_tokens": 233,
+      "total_tokens": 1856,
+      "complete": true,
+      "latency_ms": 6529,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 244,
+            "completion_tokens": 1,
+            "total_tokens": 245,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1970
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 240,
+            "completion_tokens": 1,
+            "total_tokens": 241,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2005
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 228,
+            "completion_tokens": 1,
+            "total_tokens": 229,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2033
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 253,
+            "completion_tokens": 1,
+            "total_tokens": 254,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2104
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 236,
+            "completion_tokens": 1,
+            "total_tokens": 237,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1931
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 422,
+            "completion_tokens": 228,
+            "total_tokens": 650,
+            "input_tokens": 422,
+            "output_tokens": 228
+          },
+          "latency_ms": 6481
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Requests a transfer trace before close of business and asks how to recover a duplicate card payment.",
+      "summary.must_address.1": "Requests a transfer trace before close of business and asks how to recover a duplicate card payment.",
+      "summary.must_include.0": "The Lisbon bank shows completion Monday, but the premium is due today; receipt reference 81 may transpose policy ending 18.",
+      "summary.must_include.1": "The Lisbon bank shows completion Monday, but the premium is due today; receipt reference 81 may transpose policy ending 18.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please call the number on your policy documents now and ask the billing team to trace Monday’s transfer.",
+      "reply.must_address.1": "If a card payment is needed, ask how to request a refund if both payments are credited, and keep both receipts.",
+      "reply.must_include.0": "Mention that the receipt reference ends in 81 but the policy ends in 18.",
+      "reply.must_include.verify": "Please call the number on your policy documents now and ask the billing team to trace Monday’s transfer. Mention that the receipt reference ends in 81 but the policy ends in 18. If they need the receipt, ask how to share it securely rather than by email.\n\nBefore paying by card, ask what you need to do today to keep your cover in place while the transfer is traced.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 568,
+          "completion_tokens": 65,
+          "total_tokens": 633,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 773,
+          "completion_tokens": 94,
+          "total_tokens": 867,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

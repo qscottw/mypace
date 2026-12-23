@@ -1,0 +1,220 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9947731945212119,
+      "PREMIUM_BILLING": 0.9995604302237829,
+      "ADDRESS_CHANGE": 0.9999806884689187,
+      "CLAIM": 0.9999837877990074,
+      "COMPLAINT": 0.997522428130337
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9947731945212119,
+        "p_yes": 0.0052200910204664
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9995604302237829,
+        "p_yes": 0.0004305532088848488
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999806884689187,
+        "p_yes": 1.3007049561919648e-05
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9999837877990074,
+        "p_yes": 0.9999837877990074
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.997522428130337,
+        "p_yes": 0.997522428130337
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The hospital has agreed to hold the balance for only one more month while the dispute is resolved, creating a concrete deadline for potential financial loss.",
+    "summary": "The customer asks to replace an earlier invoice list, remove a paid pharmacy bill, and have two disputed treatment courses reviewed together. They request written confirmation of what the doctor should provide and the specific exclusion being relied on.",
+    "draft_reply": "Dear Customer,\n\nThank you for your message and for clarifying the earlier invoice list. I am sorry for your loss and for the distress caused by the wording in our letter.\n\nWe have noted that the pharmacy bill should be removed from the list. We will review the two courses of treatment together, as requested, and will provide a written response identifying the exclusion we are relying on and what we need from the doctor.\n\nPlease send the marked copy of the statement and the doctor's report to us by post or through our secure online portal. To protect personal information, please do not send medical details by email.\n\nWe understand the hospital has agreed to hold the balance for one month, and we will treat this as a priority.\n\nKind regards,\nCustomer Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 4119,
+      "completion_tokens": 268,
+      "total_tokens": 4387,
+      "complete": true,
+      "latency_ms": 7209,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 640,
+            "completion_tokens": 1,
+            "total_tokens": 641,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3025
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 636,
+            "completion_tokens": 1,
+            "total_tokens": 637,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3285
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 624,
+            "completion_tokens": 1,
+            "total_tokens": 625,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2733
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 649,
+            "completion_tokens": 1,
+            "total_tokens": 650,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3007
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 632,
+            "completion_tokens": 1,
+            "total_tokens": 633,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3280
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 938,
+            "completion_tokens": 263,
+            "total_tokens": 1201,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 7158
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks to replace an earlier invoice list, remove a paid pharmacy bill, and have two disputed treatment courses reviewed together.",
+      "summary.must_address.1": "The customer asks to replace an earlier invoice list, remove a paid pharmacy bill, and have two disputed treatment courses reviewed together.",
+      "summary.must_address.2": "They request written confirmation of what the doctor should provide and the specific exclusion being relied on.",
+      "summary.must_address.3": "They request written confirmation of what the doctor should provide and the specific exclusion being relied on.",
+      "summary.must_include.0": "",
+      "summary.must_include.1": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We have noted that the pharmacy bill should be removed from the list.",
+      "reply.must_address.1": "We will review the two courses of treatment together, as requested, and will provide a written response identifying the exclusion we are relying on and what we need from the doctor.",
+      "reply.must_address.2": "We will review the two courses of treatment together, as requested, and will provide a written response identifying the exclusion we are relying on and what we need from the doctor.",
+      "reply.must_address.3": "",
+      "reply.must_address.4": "",
+      "reply.must_include.0": "",
+      "reply.must_include.1": "We will review the two courses of treatment together, as requested, and will provide a written response identifying the exclusion we are relying on and what we need from the doctor.",
+      "reply.must_include.verify": "",
+      "reply.must_not_include.unsupported": "Please send the marked copy of the statement and the doctor's report to us by post or through our secure online portal.",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 66.66666666666667
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 8,
+        "penalties": 1,
+        "grounded": false,
+        "percent": 37.5
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 1001,
+          "completion_tokens": 85,
+          "total_tokens": 1086,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1270,
+          "completion_tokens": 134,
+          "total_tokens": 1404,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

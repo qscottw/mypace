@@ -1,0 +1,209 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "ADDRESS_CHANGE"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9961833355629025,
+      "PREMIUM_BILLING": 0.9957832099814168,
+      "ADDRESS_CHANGE": 0.973946928480336,
+      "CLAIM": 0.9982768296944183,
+      "COMPLAINT": 0.999800364305984
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9961833355629025,
+        "p_yes": 0.9961833355629025
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9957832099814168,
+        "p_yes": 0.004069536338616086
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.973946928480336,
+        "p_yes": 0.973946928480336
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9982768296944183,
+        "p_yes": 0.0017006832501050698
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.999800364305984,
+        "p_yes": 0.00017952441942350932
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Two envelopes went to the old building, and the caretaker leaves on Friday, creating a time-sensitive privacy risk.",
+    "summary": "Mrs Poon wants 12B used for all three policies; 12A is the granddaughter’s emergency-contact address. Despite notifying the branch, only one envelope arrived and two went to the old building; the caretaker leaves Friday. Mrs Poon asks how soon after birth the twins can be added to the life policy only.",
+    "draft_reply": "Dear Mrs Poon,\n\nI’m sorry two envelopes went to your old building after you gave the branch your new address. With the caretaker leaving on Friday, please call the number on your policy documents or visit the branch before then. Ask staff to check all three mailing addresses with you, confirm that 12B is yours and 12A is for your emergency contact only, and discuss how to handle the two misdirected envelopes.\n\nCongratulations on the expected twins. For the life policy only, please clarify whether you’d like to name them as beneficiaries or include them for cover. Staff can then check the policy and explain how soon after birth you can make that request and what steps to take.\n\nBest wishes,\nDaisy",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1972,
+      "completion_tokens": 278,
+      "total_tokens": 2250,
+      "complete": true,
+      "latency_ms": 7718,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 303,
+            "completion_tokens": 1,
+            "total_tokens": 304,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1844
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 299,
+            "completion_tokens": 1,
+            "total_tokens": 300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2070
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 287,
+            "completion_tokens": 1,
+            "total_tokens": 288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2039
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 312,
+            "completion_tokens": 1,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1947
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 295,
+            "completion_tokens": 1,
+            "total_tokens": 296,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1498
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 476,
+            "completion_tokens": 273,
+            "total_tokens": 749,
+            "input_tokens": 476,
+            "output_tokens": 273
+          },
+          "latency_ms": 7673
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Mrs Poon wants 12B used for all three policies; 12A is the granddaughter’s emergency-contact address.",
+      "summary.must_address.1": "Mrs Poon asks how soon after birth the twins can be added to the life policy only.",
+      "summary.must_include.0": "Mrs Poon wants 12B used for all three policies; 12A is the granddaughter’s emergency-contact address.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "With the caretaker leaving on Friday, please call the number on your policy documents or visit the branch before then. Ask staff to check all three mailing addresses with you, confirm that 12B is yours and 12A is for your emergency contact only, and discuss how to handle the two misdirected envelopes.",
+      "reply.must_address.1": "For the life policy only, please clarify whether you’d like to name them as beneficiaries or include them for cover. Staff can then check the policy and explain how soon after birth you can make that request and what steps to take.",
+      "reply.must_include.0": "Ask staff to check all three mailing addresses with you, confirm that 12B is yours and 12A is for your emergency contact only, and discuss how to handle the two misdirected envelopes.",
+      "reply.must_include.verify": "With the caretaker leaving on Friday, please call the number on your policy documents or visit the branch before then. Ask staff to check all three mailing addresses with you, confirm that 12B is yours and 12A is for your emergency contact only, and discuss how to handle the two misdirected envelopes.\n\nCongratulations on the expected twins. For the life policy only, please clarify whether you’d like to name them as beneficiaries or include them for cover. Staff can then check the policy and explain how soon after birth you can make that request and what steps to take.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 641,
+          "completion_tokens": 52,
+          "total_tokens": 693,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 861,
+          "completion_tokens": 103,
+          "total_tokens": 964,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

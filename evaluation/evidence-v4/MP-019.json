@@ -1,0 +1,207 @@
+{
+  "prediction": {
+    "classification": [],
+    "confidence": {
+      "POLICY_QUERY": 0.9999988079070192,
+      "PREMIUM_BILLING": 1.0,
+      "ADDRESS_CHANGE": 0.9999997615814784,
+      "CLAIM": 0.9999998807907176,
+      "COMPLAINT": 0.9999990463256836
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 2.8453348089834e-08,
+        "token_probability": 0.9999988079070192
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 3.6990944513183215e-08,
+        "token_probability": 1.0
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 1.7510284419671805e-08,
+        "token_probability": 0.9999997615814784
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": null,
+        "token_probability": 0.9999998807907176
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 7.734421907141565e-08,
+        "token_probability": 0.9999990463256836
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for reaching out. I can help with updating the email address on your login.\n\nTo protect your account, please contact us through the secure channel available in your account settings or on our website so we can verify your identity and confirm the new email address. Please do not send sensitive information by email.\n\nOnce verification is complete, we can guide you through the change.\n\nKind regards,\nCustomer Support",
+    "priority": "NORMAL",
+    "priority_reason": "Routine login email change request; no deadline or imminent risk stated.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks to switch their login email because their old work inbox is closed. No new email address or verification details are provided.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 3068,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 158,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 159
+          }
+        },
+        {
+          "latency_ms": 4061,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 154,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 155
+          }
+        },
+        {
+          "latency_ms": 3446,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 142,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 143
+          }
+        },
+        {
+          "latency_ms": 1994,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 167,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 168
+          }
+        },
+        {
+          "latency_ms": 1989,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 150,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 151
+          }
+        },
+        {
+          "latency_ms": 3454,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 150,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 339,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 489
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 155,
+      "latency_ms": 4107,
+      "prompt_tokens": 1110,
+      "total_tokens": 1265
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks to switch their login email because their old work inbox is closed.",
+      "summary.must_include.0": "Customer asks to switch their login email because their old work inbox is closed.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I can help with updating the email address on your login.",
+      "reply.must_include.verify": "To protect your account, please contact us through the secure channel available in your account settings or on our website so we can verify your identity and confirm the new email address. Please do not send sensitive information by email.\n\nOnce verification is complete, we can guide you through the change.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 417,
+          "completion_tokens": 40,
+          "total_tokens": 457,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 595,
+          "completion_tokens": 69,
+          "total_tokens": 664,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9452216601176218,
+      "PREMIUM_BILLING": 0.985283970798169,
+      "ADDRESS_CHANGE": 0.9952929615827185,
+      "CLAIM": 0.988942867910584,
+      "COMPLAINT": 0.5307627918097518
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9452216601176218,
+        "p_yes": 0.9452216601176218
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.985283970798169,
+        "p_yes": 0.014054314887463094
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9952929615827185,
+        "p_yes": 0.004609120119310703
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.988942867910584,
+        "p_yes": 0.988942867910584
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.5307627918097518,
+        "p_yes": 0.4683964639420454
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The customer is already unable to work for six weeks and cannot speak for tomorrow’s 9:00 call.",
+    "summary": "Requests email only, cancellation of tomorrow’s 9:00 call, a receipt check for hospital reference H-471 and confirmation of existing loss-of-voice cover. Asks to backdate a doctor-suggested disability add-on to the day before surgery to cover six weeks without singing or work.",
+    "draft_reply": "Hello,\n\nI’m sorry you’re facing six weeks without singing or working. I can’t cancel tomorrow’s 9:00 call from here. Please use the cancellation option in your booking confirmation, if available, or a secure written support channel listed in your policy documents to request cancellation and email-only contact.\n\nThrough that secure channel, please quote H-471 and ask the claims team to confirm whether the hospital’s information arrived, whether the cover in force on the operation date includes loss of voice, and how to claim if it does. Please don’t email medical records.\n\nI can’t add disability cover or backdate it to the day before surgery. Please don’t rely on a new add-on to cover this absence. You can also ask the policy team about disability cover for the future.\n\nWishing you a smooth recovery,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1730,
+      "completion_tokens": 331,
+      "total_tokens": 2061,
+      "complete": true,
+      "latency_ms": 8801,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 1,
+            "total_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1888
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 1,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1747
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 246,
+            "completion_tokens": 1,
+            "total_tokens": 247,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1746
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 1,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1686
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 254,
+            "completion_tokens": 1,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1915
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 439,
+            "completion_tokens": 326,
+            "total_tokens": 765,
+            "input_tokens": 439,
+            "output_tokens": 326,
+            "reasoning_tokens": 31
+          },
+          "latency_ms": 8758
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Requests email only, cancellation of tomorrow’s 9:00 call, a receipt check for hospital reference H-471 and confirmation of existing loss-of-voice cover.",
+      "summary.must_address.1": "Requests email only, cancellation of tomorrow’s 9:00 call, a receipt check for hospital reference H-471 and confirmation of existing loss-of-voice cover.",
+      "summary.must_address.2": "Asks to backdate a doctor-suggested disability add-on to the day before surgery to cover six weeks without singing or work.",
+      "summary.must_address.3": "Requests email only, cancellation of tomorrow’s 9:00 call, a receipt check for hospital reference H-471 and confirmation of existing loss-of-voice cover.",
+      "summary.must_address.4": "Requests email only, cancellation of tomorrow’s 9:00 call, a receipt check for hospital reference H-471 and confirmation of existing loss-of-voice cover.",
+      "summary.must_include.0": "Asks to backdate a doctor-suggested disability add-on to the day before surgery to cover six weeks without singing or work.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Through that secure channel, please quote H-471 and ask the claims team to confirm whether the hospital’s information arrived, whether the cover in force on the operation date includes loss of voice, and how to claim if it does.",
+      "reply.must_address.1": "Through that secure channel, please quote H-471 and ask the claims team to confirm whether the hospital’s information arrived, whether the cover in force on the operation date includes loss of voice, and how to claim if it does.",
+      "reply.must_address.2": "I can’t add disability cover or backdate it to the day before surgery. Please don’t rely on a new add-on to cover this absence. You can also ask the policy team about disability cover for the future.",
+      "reply.must_address.3": "I can’t cancel tomorrow’s 9:00 call from here. Please use the cancellation option in your booking confirmation, if available, or a secure written support channel listed in your policy documents to request cancellation and email-only contact.",
+      "reply.must_address.4": "Please use the cancellation option in your booking confirmation, if available, or a secure written support channel listed in your policy documents to request cancellation and email-only contact.",
+      "reply.must_include.verify": "Please use the cancellation option in your booking confirmation, if available, or a secure written support channel listed in your policy documents to request cancellation and email-only contact.\n\nThrough that secure channel, please quote H-471 and ask the claims team to confirm whether the hospital’s information arrived, whether the cover in force on the operation date includes loss of voice, and how to claim if it does.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 88,
+          "total_tokens": 718,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 875,
+          "completion_tokens": 123,
+          "total_tokens": 998,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

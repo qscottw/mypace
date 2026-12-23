@@ -1,0 +1,212 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9908343558268017,
+      "PREMIUM_BILLING": 0.999956607817835,
+      "ADDRESS_CHANGE": 0.9999738938467716,
+      "CLAIM": 0.9983837602834097,
+      "COMPLAINT": 0.9999893904862813
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9908343558268017,
+        "p_yes": 0.9908343558268017
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.999956607817835,
+        "p_yes": 0.999956607817835
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999738938467716,
+        "p_yes": 5.249317294330563e-06
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9983837602834097,
+        "p_yes": 0.001501009448359708
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9999893904862813,
+        "p_yes": 0.9999893904862813
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The second reminder says cover will end at midnight tonight unless payment is made, and the number provided is no longer in service.",
+    "summary": "The customer wants to pay October and November today, confirm who manages the policy after the broker closed in June, and file a complaint about the disconnected number. No debits were taken despite the standing arrangement; a reminder says cover ends at midnight tonight unless they pay.",
+    "draft_reply": "Hello,\n\nI’m sorry the October and November debits didn’t go through and that the reminder sent you to a closed office.\n\nBecause the reminder gives a midnight deadline tonight, please contact us now through the secure support channel on our official website. Tell the team about the deadline so they can check your policy status, confirm who manages it, and explain how to pay both months today. Please don’t send policy or bank details by email.\n\nIn the same contact, ask the team to log a formal complaint about the disconnected number in the reminder and provide a complaint reference.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1835,
+      "completion_tokens": 246,
+      "total_tokens": 2081,
+      "complete": true,
+      "latency_ms": 6790,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 280,
+            "completion_tokens": 1,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2057
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 276,
+            "completion_tokens": 1,
+            "total_tokens": 277,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2344
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 264,
+            "completion_tokens": 1,
+            "total_tokens": 265,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2150
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 289,
+            "completion_tokens": 1,
+            "total_tokens": 290,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2065
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 272,
+            "completion_tokens": 1,
+            "total_tokens": 273,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2004
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 454,
+            "completion_tokens": 241,
+            "total_tokens": 695,
+            "input_tokens": 454,
+            "output_tokens": 241
+          },
+          "latency_ms": 6745
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer wants to pay October and November today, confirm who manages the policy after the broker closed in June, and file a complaint about the disconnected number.",
+      "summary.must_address.1": "The customer wants to pay October and November today, confirm who manages the policy after the broker closed in June, and file a complaint about the disconnected number.",
+      "summary.must_address.2": "The customer wants to pay October and November today, confirm who manages the policy after the broker closed in June, and file a complaint about the disconnected number.",
+      "summary.must_include.0": "No debits were taken despite the standing arrangement; a reminder says cover ends at midnight tonight unless they pay.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Tell the team about the deadline so they can check your policy status, confirm who manages it, and explain how to pay both months today.",
+      "reply.must_address.1": "Tell the team about the deadline so they can check your policy status, confirm who manages it, and explain how to pay both months today.",
+      "reply.must_address.2": "In the same contact, ask the team to log a formal complaint about the disconnected number in the reminder and provide a complaint reference.",
+      "reply.must_include.0": "Because the reminder gives a midnight deadline tonight, please contact us now through the secure support channel on our official website.",
+      "reply.must_include.verify": "Tell the team about the deadline so they can check your policy status, confirm who manages it, and explain how to pay both months today.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 609,
+          "completion_tokens": 64,
+          "total_tokens": 673,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 811,
+          "completion_tokens": 103,
+          "total_tokens": 914,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

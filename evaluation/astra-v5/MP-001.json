@@ -1,0 +1,208 @@
+{
+  "prediction": {
+    "classification": [
+      "ADDRESS_CHANGE"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.6494398637136249,
+      "PREMIUM_BILLING": 0.9994704127315748,
+      "ADDRESS_CHANGE": 0.9739506818967214,
+      "CLAIM": 0.9999927282334015,
+      "COMPLAINT": 0.9889037011847909
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.6494398637136249,
+        "p_yes": 0.34762010918853326
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9994704127315748,
+        "p_yes": 0.0003799274506095163
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.9739506818967214,
+        "p_yes": 0.9739506818967214
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999927282334015,
+        "p_yes": 7.338159204265076e-07
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9889037011847909,
+        "p_yes": 0.010985726207272235
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Mail needs redirecting by Monday to avoid policy letters going to a flat someone else will occupy.",
+    "summary": "Kit wants letters sent to the manager’s office from Monday through the end of August, with no automatic return to the former flat. Kit asks for a mailing-only option because the form requires declaring residence at the office.",
+    "draft_reply": "Hi Kit,\n\nYou were right to stop at the declaration. Please leave the form unsigned rather than confirm you live at the office.\n\nBefore Monday, please call the number on your policy documents to ask whether there’s a separate temporary mailing form or another secure way to update only your postal address. Explain that you’ll be staying in hotels and don’t yet have a permanent address.\n\nAsk the team to confirm whether letters can go to the office from Monday through the end of August and to agree with you how mail will be handled afterward, without automatically switching back to the flat. Until the team confirms the change, don’t assume your post has been redirected.\n\nBest,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2560,
+      "completion_tokens": 245,
+      "total_tokens": 2805,
+      "complete": true,
+      "latency_ms": 7051,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 402,
+            "completion_tokens": 1,
+            "total_tokens": 403,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3113
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 398,
+            "completion_tokens": 1,
+            "total_tokens": 399,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2452
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 386,
+            "completion_tokens": 1,
+            "total_tokens": 387,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2039
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 411,
+            "completion_tokens": 1,
+            "total_tokens": 412,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2784
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 394,
+            "completion_tokens": 1,
+            "total_tokens": 395,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2573
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 569,
+            "completion_tokens": 240,
+            "total_tokens": 809,
+            "input_tokens": 569,
+            "output_tokens": 240
+          },
+          "latency_ms": 7007
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Kit wants letters sent to the manager’s office from Monday through the end of August, with no automatic return to the former flat.",
+      "summary.must_address.1": "Kit wants letters sent to the manager’s office from Monday through the end of August, with no automatic return to the former flat.",
+      "summary.must_include.0": "Kit asks for a mailing-only option because the form requires declaring residence at the office.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Ask the team to confirm whether letters can go to the office from Monday through the end of August and to agree with you how mail will be handled afterward, without automatically switching back to the flat.",
+      "reply.must_address.1": "Ask the team to confirm whether letters can go to the office from Monday through the end of August and to agree with you how mail will be handled afterward, without automatically switching back to the flat.",
+      "reply.must_address.2": "Before Monday, please call the number on your policy documents to ask whether there’s a separate temporary mailing form or another secure way to update only your postal address.",
+      "reply.must_include.verify": "Before Monday, please call the number on your policy documents to ask whether there’s a separate temporary mailing form or another secure way to update only your postal address. Explain that you’ll be staying in hotels and don’t yet have a permanent address.\n\nAsk the team to confirm whether letters can go to the office from Monday through the end of August and to agree with you how mail will be handled afterward, without automatically switching back to the flat.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 710,
+          "completion_tokens": 52,
+          "total_tokens": 762,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 942,
+          "completion_tokens": 93,
+          "total_tokens": 1035,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

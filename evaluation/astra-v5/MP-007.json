@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9994145484745787,
+      "PREMIUM_BILLING": 0.904623296242701,
+      "ADDRESS_CHANGE": 0.9999973773956583,
+      "CLAIM": 0.999440848806703,
+      "COMPLAINT": 0.9925869025594752
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9994145484745787,
+        "p_yes": 0.9994145484745787
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.904623296242701,
+        "p_yes": 0.904623296242701
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999973773956583,
+        "p_yes": 6.47593364802092e-07
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.999440848806703,
+        "p_yes": 0.0005527748363909643
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9925869025594752,
+        "p_yes": 0.007380621720836161
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The sender requests beneficiary information and a change but gives no deadline or evidence of imminent loss.",
+    "summary": "The sender asks whether grandson William’s wife is a beneficiary and wants 30% set aside for the sender’s daughter. The sender reports paying the premiums since William was at school and wants the inquiry kept from him.",
+    "draft_reply": "Hello,\n\nI understand you’d like to know who would receive the benefit after years of paying the premiums. Paying premiums does not by itself establish authority to see or change beneficiary details. I can’t confirm whether William’s wife is named or set aside 30% for your daughter based on this email.\n\nPlease contact policy support through a secure channel so staff can verify your authority. You can ask what can be discussed privately and whether William would need to be involved before deciding whether to proceed. If you’re authorized to make changes, staff can explain how to request the 30% designation.\n\nKind regards,\nPolicy Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1491,
+      "completion_tokens": 216,
+      "total_tokens": 1707,
+      "complete": true,
+      "latency_ms": 6396,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 223,
+            "completion_tokens": 1,
+            "total_tokens": 224,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2075
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 219,
+            "completion_tokens": 1,
+            "total_tokens": 220,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1820
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 207,
+            "completion_tokens": 1,
+            "total_tokens": 208,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2194
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 232,
+            "completion_tokens": 1,
+            "total_tokens": 233,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2229
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 215,
+            "completion_tokens": 1,
+            "total_tokens": 216,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2715
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 395,
+            "completion_tokens": 211,
+            "total_tokens": 606,
+            "input_tokens": 395,
+            "output_tokens": 211
+          },
+          "latency_ms": 6348
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The sender asks whether grandson William’s wife is a beneficiary and wants 30% set aside for the sender’s daughter.",
+      "summary.must_address.1": "The sender asks whether grandson William’s wife is a beneficiary and wants 30% set aside for the sender’s daughter.",
+      "summary.must_include.0": "The sender reports paying the premiums since William was at school and wants the inquiry kept from him.",
+      "summary.must_include.1": "The sender reports paying the premiums since William was at school and wants the inquiry kept from him.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you’d like to know who would receive the benefit after years of paying the premiums. Paying premiums does not by itself establish authority to see or change beneficiary details. I can’t confirm whether William’s wife is named or set aside 30% for your daughter based on this email.",
+      "reply.must_address.1": "I can’t confirm whether William’s wife is named or set aside 30% for your daughter based on this email.\n\nPlease contact policy support through a secure channel so staff can verify your authority. You can ask what can be discussed privately and whether William would need to be involved before deciding whether to proceed. If you’re authorized to make changes, staff can explain how to request the 30% designation.",
+      "reply.must_address.2": "You can ask what can be discussed privately and whether William would need to be involved before deciding whether to proceed.",
+      "reply.must_include.verify": "I can’t confirm whether William’s wife is named or set aside 30% for your daughter based on this email.\n\nPlease contact policy support through a secure channel so staff can verify your authority. You can ask what can be discussed privately and whether William would need to be involved before deciding whether to proceed.",
+      "reply.must_include.authority": "Paying premiums does not by itself establish authority to see or change beneficiary details. I can’t confirm whether William’s wife is named or set aside 30% for your daughter based on this email.\n\nPlease contact policy support through a secure channel so staff can verify your authority.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 553,
+          "completion_tokens": 65,
+          "total_tokens": 618,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 785,
+          "completion_tokens": 118,
+          "total_tokens": 903,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

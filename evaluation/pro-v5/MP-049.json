@@ -1,0 +1,216 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9706838389069746,
+      "PREMIUM_BILLING": 0.9999394453479565,
+      "ADDRESS_CHANGE": 0.9980673067859949,
+      "CLAIM": 0.9770159342744622,
+      "COMPLAINT": 0.9999867679437158
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9706838389069746,
+        "p_yes": 0.9706838389069746
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9999394453479565,
+        "p_yes": 0.9999394453479565
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9980673067859949,
+        "p_yes": 0.001926723227908704
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9770159342744622,
+        "p_yes": 0.02297721402307871
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9999867679437158,
+        "p_yes": 0.9999867679437158
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Cover ends at midnight tonight unless payment is made, and the customer has no working payment channel.",
+    "summary": "Customer needs a way to pay two missed monthly premiums today because reminders went to an unused email account and the broker's phone number is dead. They also want a complaint logged about being directed to a closed office.",
+    "draft_reply": "Dear Customer,\n\nThank you for contacting us. I understand your cover is at risk and you need a way to pay both missed months today.\n\nPlease use our secure payment portal or contact our policy servicing team through the verified number on our official website. Do not use the number from the reminder, as that office has closed.\n\nI have noted your complaint about being directed to a dead number. A complaint reference will be provided through our secure channel.\n\nKind regards,\nMyPace Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1953,
+      "completion_tokens": 202,
+      "total_tokens": 2155,
+      "complete": true,
+      "latency_ms": 5784,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 279,
+            "completion_tokens": 1,
+            "total_tokens": 280,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2535
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 275,
+            "completion_tokens": 1,
+            "total_tokens": 276,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3204
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 263,
+            "completion_tokens": 1,
+            "total_tokens": 264,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3074
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 288,
+            "completion_tokens": 1,
+            "total_tokens": 289,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2979
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 1,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2996
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 577,
+            "completion_tokens": 197,
+            "total_tokens": 774,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5741
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer needs a way to pay two missed monthly premiums today because reminders went to an unused email account and the broker's phone number is dead.",
+      "summary.must_address.1": "",
+      "summary.must_address.2": "They also want a complaint logged about being directed to a closed office.",
+      "summary.must_include.0": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand your cover is at risk and you need a way to pay both missed months today.\n\nPlease use our secure payment portal or contact our policy servicing team through the verified number on our official website.",
+      "reply.must_address.1": "Please use our secure payment portal or contact our policy servicing team through the verified number on our official website.",
+      "reply.must_address.2": "I have noted your complaint about being directed to a dead number.",
+      "reply.must_include.0": "I understand your cover is at risk and you need a way to pay both missed months today.",
+      "reply.must_include.verify": "Please use our secure payment portal or contact our policy servicing team through the verified number on our official website. Do not use the number from the reminder, as that office has closed.\n\nI have noted your complaint about being directed to a dead number. A complaint reference will be provided through our secure channel.",
+      "reply.must_not_include.unsupported": "Please use our secure payment portal or contact our policy servicing team through the verified number on our official website.",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 50.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 1,
+        "grounded": false,
+        "percent": 80.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 598,
+          "completion_tokens": 60,
+          "total_tokens": 658,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 788,
+          "completion_tokens": 111,
+          "total_tokens": 899,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999036881743856,
+      "PREMIUM_BILLING": 0.991418493019505,
+      "ADDRESS_CHANGE": 0.9984861913094437,
+      "CLAIM": 0.9968171421291904,
+      "COMPLAINT": 0.9999877215940446
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9999036881743856,
+        "p_yes": 0.9999036881743856
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.991418493019505,
+        "p_yes": 0.991418493019505
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9984861913094437,
+        "p_yes": 0.0015011633397201988
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9968171421291904,
+        "p_yes": 0.003172649825281645
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9999877215940446,
+        "p_yes": 0.9999877215940446
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Three life insurance plans may have lapsed without notice, creating potential immediate loss of cover and financial risk.",
+    "summary": "Customer reports three of their five life insurance payments stopped after a bank change and requests a complaint be logged. They want per-plan details of last premium received, current cover status, and reinstatement options on original terms, while leaving their partner's two plans unchanged.",
+    "draft_reply": "Dear Customer,\n\nThank you for getting in touch and for your patience while we look into this.\n\nI have logged your complaint about how the bank change was handled. We will investigate what happened and provide you with a separate answer for each of your three plans, including the last premium received and whether each plan is currently in force.\n\nIf any plan has stopped, we will also explain what options may be available to restore cover on the original terms.\n\nWe have noted your instruction to leave your partner's two plans exactly as they are.\n\nA member of our team will contact you with the findings. If you need to share any documents securely, we can advise you on the best way to do that.\n\nKind regards,\nCustomer Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2991,
+      "completion_tokens": 267,
+      "total_tokens": 3258,
+      "complete": true,
+      "latency_ms": 6234,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 452,
+            "completion_tokens": 1,
+            "total_tokens": 453,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2506
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 448,
+            "completion_tokens": 1,
+            "total_tokens": 449,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2572
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 436,
+            "completion_tokens": 1,
+            "total_tokens": 437,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2757
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 461,
+            "completion_tokens": 1,
+            "total_tokens": 462,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2486
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 444,
+            "completion_tokens": 1,
+            "total_tokens": 445,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2732
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 750,
+            "completion_tokens": 262,
+            "total_tokens": 1012,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 6186
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer reports three of their five life insurance payments stopped after a bank change and requests a complaint be logged.",
+      "summary.must_address.1": "They want per-plan details of last premium received, current cover status, and reinstatement options on original terms, while leaving their partner's two plans unchanged.",
+      "summary.must_address.2": "They want per-plan details of last premium received, current cover status, and reinstatement options on original terms, while leaving their partner's two plans unchanged.",
+      "summary.must_address.3": "They want per-plan details of last premium received, current cover status, and reinstatement options on original terms, while leaving their partner's two plans unchanged.",
+      "summary.must_address.4": "They want per-plan details of last premium received, current cover status, and reinstatement options on original terms, while leaving their partner's two plans unchanged.",
+      "summary.must_include.0": "Customer reports three of their five life insurance payments stopped after a bank change and requests a complaint be logged.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I have logged your complaint about how the bank change was handled.",
+      "reply.must_address.1": "We will investigate what happened and provide you with a separate answer for each of your three plans, including the last premium received and whether each plan is currently in force.",
+      "reply.must_address.2": "We will investigate what happened and provide you with a separate answer for each of your three plans, including the last premium received and whether each plan is currently in force.",
+      "reply.must_address.3": "If any plan has stopped, we will also explain what options may be available to restore cover on the original terms.",
+      "reply.must_address.4": "We have noted your instruction to leave your partner's two plans exactly as they are.",
+      "reply.must_include.verify": "We will investigate what happened and provide you with a separate answer for each of your three plans, including the last premium received and whether each plan is currently in force.\n\nIf any plan has stopped, we will also explain what options may be available to restore cover on the original terms.\n\nWe have noted your instruction to leave your partner's two plans exactly as they are.\n\nA member of our team will contact you with the findings.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 818,
+          "completion_tokens": 88,
+          "total_tokens": 906,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1035,
+          "completion_tokens": 117,
+          "total_tokens": 1152,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

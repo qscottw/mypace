@@ -1,0 +1,213 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9990243911934731,
+      "PREMIUM_BILLING": 0.9999964237211145,
+      "ADDRESS_CHANGE": 0.9999980926513672,
+      "CLAIM": 0.9999988079070192,
+      "COMPLAINT": 0.9045512084090747
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.0009109918905002263,
+        "token_probability": 0.9990243911934731
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 1.8553842848731202e-07,
+        "token_probability": 0.9999964237211145
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 7.338194195418315e-07,
+        "token_probability": 0.9999980926513672
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.9999988079070192,
+        "token_probability": 0.9999988079070192
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9045512084090747,
+        "token_probability": 0.9045512084090747
+      }
+    },
+    "draft_reply": "Thank you for getting in touch, and I'm sorry for the frustration this has caused.\n\nTo confirm, you did not have a needle biopsy of your thyroid; the scan centre suggested it, but you opted for repeat ultrasounds instead. I understand you are appealing the refusal of your breast cancer claim and want to know whether the decision was based on that suggestion or on an assumption that a biopsy took place.\n\nPlease reply to this email with your claim or policy reference so the appeal can be directed to the right team. You can also send copies of the later ultrasound scans if you would like them considered. Please do not send any other sensitive medical or personal information by email; if secure verification is needed, the team will let you know how to provide it through a secure channel.\n\nKind regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Routine appeal clarification; no stated deadline or imminent risk.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer appeals a refused breast cancer claim and asks whether the decision relied on a suggested thyroid biopsy that never occurred, offering later ultrasound scans. They want the claim decision reviewed against the correct medical history.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2073,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 245
+          }
+        },
+        {
+          "latency_ms": 2841,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 240,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 241
+          }
+        },
+        {
+          "latency_ms": 2615,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 228,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 229
+          }
+        },
+        {
+          "latency_ms": 2537,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 253,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 254
+          }
+        },
+        {
+          "latency_ms": 2537,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 236,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 237
+          }
+        },
+        {
+          "latency_ms": 5150,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 473,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 447,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 920
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 478,
+      "latency_ms": 5199,
+      "prompt_tokens": 1648,
+      "total_tokens": 2126
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer appeals a refused breast cancer claim and asks whether the decision relied on a suggested thyroid biopsy that never occurred, offering later ultrasound scans.",
+      "summary.must_address.1": "Customer appeals a refused breast cancer claim and asks whether the decision relied on a suggested thyroid biopsy that never occurred, offering later ultrasound scans.",
+      "summary.must_include.0": "Customer appeals a refused breast cancer claim and asks whether the decision relied on a suggested thyroid biopsy that never occurred, offering later ultrasound scans.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you are appealing the refusal of your breast cancer claim and want to know whether the decision was based on that suggestion or on an assumption that a biopsy took place.",
+      "reply.must_address.1": "I understand you are appealing the refusal of your breast cancer claim and want to know whether the decision was based on that suggestion or on an assumption that a biopsy took place.",
+      "reply.must_include.0": "To confirm, you did not have a needle biopsy of your thyroid; the scan centre suggested it, but you opted for repeat ultrasounds instead.",
+      "reply.must_include.verify": "Please reply to this email with your claim or policy reference so the appeal can be directed to the right team.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 547,
+          "completion_tokens": 52,
+          "total_tokens": 599,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 806,
+          "completion_tokens": 91,
+          "total_tokens": 897,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

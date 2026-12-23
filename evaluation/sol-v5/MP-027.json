@@ -1,0 +1,201 @@
+{
+  "prediction": {
+    "classification": [],
+    "confidence": {
+      "POLICY_QUERY": 0.9999997615814784,
+      "PREMIUM_BILLING": 0.9999995231630737,
+      "ADDRESS_CHANGE": 0.9999976158143227,
+      "CLAIM": 0.9999998807907271,
+      "COMPLAINT": 0.9999974966048697
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9999997615814784,
+        "p_yes": 5.1692522260199315e-09
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999995231630737,
+        "p_yes": 3.290030160667977e-08
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999976158143227,
+        "p_yes": 1.4449761119935134e-07
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999998807907271,
+        "p_yes": 1.0535960153586627e-09
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9999974966048697,
+        "p_yes": 4.691155074157667e-08
+      }
+    },
+    "priority": "LOW",
+    "priority_reason": "The sender threatens to send abusive emails daily but raises no time-sensitive issue.",
+    "summary": "The sender makes no service request and says they will send abusive emails every day until the recipient quits.",
+    "draft_reply": "No reply recommended.",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1213,
+      "completion_tokens": 77,
+      "total_tokens": 1290,
+      "complete": true,
+      "latency_ms": 3053,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 176,
+            "completion_tokens": 1,
+            "total_tokens": 177,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2586
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 172,
+            "completion_tokens": 1,
+            "total_tokens": 173,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2331
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 160,
+            "completion_tokens": 1,
+            "total_tokens": 161,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2631
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 185,
+            "completion_tokens": 1,
+            "total_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2661
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 168,
+            "completion_tokens": 1,
+            "total_tokens": 169,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2271
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 352,
+            "completion_tokens": 72,
+            "total_tokens": 424,
+            "input_tokens": 352,
+            "output_tokens": 72
+          },
+          "latency_ms": 3006
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The sender makes no service request and says they will send abusive emails every day until the recipient quits.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_include.no_reply": "No reply recommended.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 419,
+          "completion_tokens": 27,
+          "total_tokens": 446,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 474,
+          "completion_tokens": 55,
+          "total_tokens": 529,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

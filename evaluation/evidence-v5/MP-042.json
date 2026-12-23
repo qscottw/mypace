@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.7309473848230692,
+      "PREMIUM_BILLING": 0.998386144686583,
+      "ADDRESS_CHANGE": 0.9999128580156478,
+      "CLAIM": 0.9999843838268748,
+      "COMPLAINT": 0.7307909929414796
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.7309473848230692,
+        "token_probability": 0.7309473848230692
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0015010123113107577,
+        "token_probability": 0.998386144686583
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 6.143679154911239e-06,
+        "token_probability": 0.9999128580156478
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.9999843838268748,
+        "token_probability": 0.9999843838268748
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.7307909929414796,
+        "token_probability": 0.7307909929414796
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for writing, and I'm sorry the day-13 cut-off has added stress during your recovery. I understand you are disputing the change and want the rest of the stay reconsidered using the nursing notes and the pain team's chart.\n\nWe can review this. Please send the dates of the hospital stay and the claim or reference number through our secure portal rather than by email. Once we have those, we will confirm in writing which dates of records we need so you can request copies before paying for them.\n\nWe cannot promise a change to the decision at this stage, but we will review the records you provide.\n\nKind regards,\nClaims Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Routine dispute over a hospital stay cut-off; no stated deadline or imminent harm, though payment for records is pending dates.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer disputes a day-13 cut-off after twelve days covered in full, noting daily wound care, pain-med adjustments, two-person transfers, and chemo on day eight with the next three weeks later. They ask for reconsideration using nursing notes and the pain team's chart, and want the dates needed before paying for record copies.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2630,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 301
+          }
+        },
+        {
+          "latency_ms": 2797,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 296,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 297
+          }
+        },
+        {
+          "latency_ms": 2704,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 284,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 285
+          }
+        },
+        {
+          "latency_ms": 2200,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 309,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 310
+          }
+        },
+        {
+          "latency_ms": 2571,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 292,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 293
+          }
+        },
+        {
+          "latency_ms": 5305,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 404,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 481,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 885
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 409,
+      "latency_ms": 5357,
+      "prompt_tokens": 1962,
+      "total_tokens": 2371
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "",
+      "summary.must_address.1": "They ask for reconsideration using nursing notes and the pain team's chart, and want the dates needed before paying for record copies.",
+      "summary.must_address.2": "They ask for reconsideration using nursing notes and the pain team's chart, and want the dates needed before paying for record copies.",
+      "summary.must_include.0": "Customer disputes a day-13 cut-off after twelve days covered in full, noting daily wound care, pain-med adjustments, two-person transfers, and chemo on day eight with the next three weeks later.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "I understand you are disputing the change and want the rest of the stay reconsidered using the nursing notes and the pain team's chart.\n\nWe can review this.",
+      "reply.must_address.2": "Once we have those, we will confirm in writing which dates of records we need so you can request copies before paying for them.",
+      "reply.must_include.verify": "Once we have those, we will confirm in writing which dates of records we need so you can request copies before paying for them.",
+      "reply.must_not_include.unsupported": "Please send the dates of the hospital stay and the claim or reference number through our secure portal rather than by email.",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 75.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 4,
+        "penalties": 1,
+        "grounded": false,
+        "percent": 50.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 652,
+          "completion_tokens": 62,
+          "total_tokens": 714,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 842,
+          "completion_tokens": 93,
+          "total_tokens": 935,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

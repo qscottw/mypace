@@ -1,0 +1,209 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999787807460369,
+      "PREMIUM_BILLING": 0.9999780659732025,
+      "ADDRESS_CHANGE": 0.9999948740004996,
+      "CLAIM": 0.9999315738661142,
+      "COMPLAINT": 0.995706475643727
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 1.4738861865649494e-05,
+        "token_probability": 0.9999787807460369
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9999780659732025,
+        "token_probability": 0.9999780659732025
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 1.8553825154416246e-07,
+        "token_probability": 0.9999948740004996
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 6.605197244395358e-05,
+        "token_probability": 0.9999315738661142
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.004277846078268017,
+        "token_probability": 0.995706475643727
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for getting in touch, and I'm sorry the form is still not accepting your Spanish IBAN.\n\nSo we can look into the direct debit issue, please send us the details through our secure online message centre rather than by email. We can then review the payment options available to you for this month, including whether a transfer can be arranged.\n\nIf you have a payment deadline coming up, please let us know the date in your secure message so we can prioritise it.\n\nKind regards,\nCustomer Support",
+    "priority": "NORMAL",
+    "priority_reason": "Payment method issue with a request to pay this month by transfer; no stated deadline or evidence of imminent lapse.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer in Spain reports the form still rejects their Spanish IBAN and asks to pay this month by bank transfer while the direct debit issue is resolved.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2519,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 182,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 183
+          }
+        },
+        {
+          "latency_ms": 2325,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 179
+          }
+        },
+        {
+          "latency_ms": 2519,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 166,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 167
+          }
+        },
+        {
+          "latency_ms": 2081,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 192
+          }
+        },
+        {
+          "latency_ms": 2379,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 174,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 175
+          }
+        },
+        {
+          "latency_ms": 3631,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 183,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 568
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 188,
+      "latency_ms": 3674,
+      "prompt_tokens": 1276,
+      "total_tokens": 1464
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer in Spain reports the form still rejects their Spanish IBAN and asks to pay this month by bank transfer while the direct debit issue is resolved.",
+      "summary.must_include.0": "Customer in Spain reports the form still rejects their Spanish IBAN and asks to pay this month by bank transfer while the direct debit issue is resolved.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We can then review the payment options available to you for this month, including whether a transfer can be arranged.",
+      "reply.must_include.verify": "So we can look into the direct debit issue, please send us the details through our secure online message centre rather than by email. We can then review the payment options available to you for this month, including whether a transfer can be arranged.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 447,
+          "completion_tokens": 40,
+          "total_tokens": 487,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 640,
+          "completion_tokens": 69,
+          "total_tokens": 709,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

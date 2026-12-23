@@ -1,0 +1,209 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.970414677224199,
+      "PREMIUM_BILLING": 0.9999979734461775,
+      "ADDRESS_CHANGE": 0.9999995231630737,
+      "CLAIM": 0.9999842646208024,
+      "COMPLAINT": 0.9323766748974592
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.970414677224199,
+        "p_yes": 0.02930398747092606
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999979734461775,
+        "p_yes": 1.067701973552941e-06
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999995231630737,
+        "p_yes": 6.82560337633487e-08
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9999842646208024,
+        "p_yes": 0.9999842646208024
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9323766748974592,
+        "p_yes": 0.9323766748974592
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer disputes a claim denial and asks about supporting evidence; no deadline or current medical need is reported.",
+    "summary": "The customer asks whether a note from the admitting doctor could help challenge the denial and confirms the bill correctly shows four days and three nights. They first sought outpatient care for loss of feeling in the left arm and were admitted that afternoon, but the claim was declined because the scans and physiotherapy could have been done as outpatient care. The physiotherapist offered a note but first saw them on day three.",
+    "draft_reply": "Hello,\n\nThank you for clarifying that your stay was four days and three nights and that the bill is correct. I understand why the reason for the denial was frustrating when you first sought outpatient care and were admitted that same afternoon.\n\nA note from the doctor who arranged your admission could help explain why inpatient care was considered necessary at the time. A note from the physiotherapist could add context about your care from day three, but may not address the original admission decision. Neither note guarantees a different outcome.\n\nPlease check your denial letter for how to request a review and for any deadline. If it doesn't explain how to submit supporting notes securely, please ask us for the secure submission process rather than sending medical records by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1728,
+      "completion_tokens": 296,
+      "total_tokens": 2024,
+      "complete": true,
+      "latency_ms": 7533,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 1,
+            "total_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1973
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 1,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1549
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 246,
+            "completion_tokens": 1,
+            "total_tokens": 247,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2115
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 1,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2552
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 254,
+            "completion_tokens": 1,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2390
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 437,
+            "completion_tokens": 291,
+            "total_tokens": 728,
+            "input_tokens": 437,
+            "output_tokens": 291
+          },
+          "latency_ms": 7477
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They first sought outpatient care for loss of feeling in the left arm and were admitted that afternoon, but the claim was declined because the scans and physiotherapy could have been done as outpatient care.",
+      "summary.must_address.1": "The customer asks whether a note from the admitting doctor could help challenge the denial and confirms the bill correctly shows four days and three nights.",
+      "summary.must_include.0": "The customer asks whether a note from the admitting doctor could help challenge the denial and confirms the bill correctly shows four days and three nights.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand why the reason for the denial was frustrating when you first sought outpatient care and were admitted that same afternoon.",
+      "reply.must_address.1": "A note from the doctor who arranged your admission could help explain why inpatient care was considered necessary at the time. A note from the physiotherapist could add context about your care from day three, but may not address the original admission decision.",
+      "reply.must_include.0": "I understand why the reason for the denial was frustrating when you first sought outpatient care and were admitted that same afternoon.",
+      "reply.must_include.verify": "Please check your denial letter for how to request a review and for any deadline. If it doesn't explain how to submit supporting notes securely, please ask us for the secure submission process rather than sending medical records by email.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 612,
+          "completion_tokens": 52,
+          "total_tokens": 664,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 821,
+          "completion_tokens": 97,
+          "total_tokens": 918,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

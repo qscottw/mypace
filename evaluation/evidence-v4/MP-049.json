@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9869773985730182,
+      "PREMIUM_BILLING": 0.9999106010263265,
+      "ADDRESS_CHANGE": 0.9999730587015059,
+      "CLAIM": 0.9946926230897648,
+      "COMPLAINT": 0.9913030862040961
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9869773985730182,
+        "token_probability": 0.9869773985730182
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9999106010263265,
+        "token_probability": 0.9999106010263265
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 2.902240141575845e-06,
+        "token_probability": 0.9999730587015059
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.005219667884944285,
+        "token_probability": 0.9946926230897648
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9913030862040961,
+        "token_probability": 0.9913030862040961
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for contacting us, and I am sorry for the worry this has caused. I understand you need to know who is looking after your policy now and how to pay for October and November today, before the stated midnight deadline.\n\nPlease reply to confirm the policy number and the best way to reach you securely, and we will direct you to the correct team for payment. For your security, please do not send card or bank details by email; we will confirm a secure payment method with you.\n\nI have noted your complaint about being given a number that is no longer in service, and it will be reviewed.\n\nKind regards,\nCustomer Support",
+    "priority": "URGENT",
+    "priority_reason": "Cover reportedly ends at midnight tonight unless two missed months are paid, and the provided phone number is dead.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer reports the broker's shop closed in June and October and November debits were missed; a reminder says cover ends at midnight tonight unless both months are paid. They ask who now services the policy, a way to pay today, and a complaint about being directed to a disconnected number.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2102,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 280,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 281
+          }
+        },
+        {
+          "latency_ms": 1860,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 276,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 277
+          }
+        },
+        {
+          "latency_ms": 2274,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 264,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 265
+          }
+        },
+        {
+          "latency_ms": 2167,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 289,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 290
+          }
+        },
+        {
+          "latency_ms": 1987,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 273
+          }
+        },
+        {
+          "latency_ms": 4289,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 238,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 483,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 721
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 243,
+      "latency_ms": 4333,
+      "prompt_tokens": 1864,
+      "total_tokens": 2107
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They ask who now services the policy, a way to pay today, and a complaint about being directed to a disconnected number.",
+      "summary.must_address.1": "They ask who now services the policy, a way to pay today, and a complaint about being directed to a disconnected number.",
+      "summary.must_address.2": "They ask who now services the policy, a way to pay today, and a complaint about being directed to a disconnected number.",
+      "summary.must_include.0": "Customer reports the broker's shop closed in June and October and November debits were missed; a reminder says cover ends at midnight tonight unless both months are paid.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you need to know who is looking after your policy now and how to pay for October and November today, before the stated midnight deadline.\n\nPlease reply to confirm the policy number and the best way to reach you securely, and we will direct you to the correct team for payment.",
+      "reply.must_address.1": "I understand you need to know who is looking after your policy now and how to pay for October and November today, before the stated midnight deadline.\n\nPlease reply to confirm the policy number and the best way to reach you securely, and we will direct you to the correct team for payment.",
+      "reply.must_address.2": "I have noted your complaint about being given a number that is no longer in service, and it will be reviewed.",
+      "reply.must_include.verify": "Please reply to confirm the policy number and the best way to reach you securely, and we will direct you to the correct team for payment.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 608,
+          "completion_tokens": 64,
+          "total_tokens": 672,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 799,
+          "completion_tokens": 96,
+          "total_tokens": 895,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

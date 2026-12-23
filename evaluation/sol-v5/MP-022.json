@@ -1,0 +1,210 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.914504883604261,
+      "PREMIUM_BILLING": 0.9993736147730101,
+      "ADDRESS_CHANGE": 0.99995839595758,
+      "CLAIM": 0.9996754984420235,
+      "COMPLAINT": 0.5620389006972197
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.914504883604261,
+        "p_yes": 0.914504883604261
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9993736147730101,
+        "p_yes": 0.9993736147730101
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.99995839595758,
+        "p_yes": 1.3006764261799333e-05
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9996754984420235,
+        "p_yes": 0.0003129588222685307
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.5620389006972197,
+        "p_yes": 0.4377163098896603
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The annual premium is still listed as unpaid, and today is the payment deadline.",
+    "summary": "The customer requests a transfer trace before close of business today and asks how to recover a duplicate payment if they also pay by card. Their Lisbon bank shows Monday’s transfer as completed, but the receipt reference ends in 81 and the policy number ends in 18.",
+    "draft_reply": "Hello,\n\nI understand why this is concerning with your annual premium due today. Please contact us through your secure policy portal or the contact details in your policy documents today to request an urgent transfer trace. Have your bank receipt ready, and mention that the transfer reference ends in 81 while your policy number ends in 18. Please don’t send the receipt by email.\n\nAsk the team whether a card payment is needed to meet today’s deadline. If you pay by card and the transfer is later applied to your policy, contact us through the same secure channel to request a refund of the duplicate payment and confirm the next steps.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1623,
+      "completion_tokens": 245,
+      "total_tokens": 1868,
+      "complete": true,
+      "latency_ms": 6549,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 244,
+            "completion_tokens": 1,
+            "total_tokens": 245,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2012
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 240,
+            "completion_tokens": 1,
+            "total_tokens": 241,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2234
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 228,
+            "completion_tokens": 1,
+            "total_tokens": 229,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2072
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 253,
+            "completion_tokens": 1,
+            "total_tokens": 254,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1970
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 236,
+            "completion_tokens": 1,
+            "total_tokens": 237,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2384
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 422,
+            "completion_tokens": 240,
+            "total_tokens": 662,
+            "input_tokens": 422,
+            "output_tokens": 240
+          },
+          "latency_ms": 6505
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer requests a transfer trace before close of business today and asks how to recover a duplicate payment if they also pay by card.",
+      "summary.must_address.1": "The customer requests a transfer trace before close of business today and asks how to recover a duplicate payment if they also pay by card.",
+      "summary.must_include.0": "Their Lisbon bank shows Monday’s transfer as completed, but the receipt reference ends in 81 and the policy number ends in 18.",
+      "summary.must_include.1": "Their Lisbon bank shows Monday’s transfer as completed, but the receipt reference ends in 81 and the policy number ends in 18.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please contact us through your secure policy portal or the contact details in your policy documents today to request an urgent transfer trace.",
+      "reply.must_address.1": "If you pay by card and the transfer is later applied to your policy, contact us through the same secure channel to request a refund of the duplicate payment and confirm the next steps.",
+      "reply.must_include.0": "Have your bank receipt ready, and mention that the transfer reference ends in 81 while your policy number ends in 18.",
+      "reply.must_include.verify": "Please contact us through your secure policy portal or the contact details in your policy documents today to request an urgent transfer trace. Have your bank receipt ready, and mention that the transfer reference ends in 81 while your policy number ends in 18. Please don’t send the receipt by email.\n\nAsk the team whether a card payment is needed to meet today’s deadline.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 579,
+          "completion_tokens": 65,
+          "total_tokens": 644,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 777,
+          "completion_tokens": 94,
+          "total_tokens": 871,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

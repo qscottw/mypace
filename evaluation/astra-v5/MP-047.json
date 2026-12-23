@@ -1,0 +1,222 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.7770148923686921,
+      "PREMIUM_BILLING": 0.8807224087465736,
+      "ADDRESS_CHANGE": 0.9999755620941193,
+      "CLAIM": 0.9739933002422103,
+      "COMPLAINT": 0.9999830722786401
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.7770148923686921,
+        "p_yes": 0.7770148923686921
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.8807224087465736,
+        "p_yes": 0.8807224087465736
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999755620941193,
+        "p_yes": 3.288678335825847e-06
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9739933002422103,
+        "p_yes": 0.025956051497371596
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9999830722786401,
+        "p_yes": 0.9999830722786401
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The trustee disputes a past reduction in the sum assured and requests records before an annual meeting, but gives no meeting date or imminent deadline.",
+    "summary": "The trustee requests a formal complaint investigation into missing notices and a review-by-review explanation: dates, sums before and after, options and addressees. Cover reportedly fell by over half despite little premium change; no premium increase is authorised.",
+    "draft_reply": "Dear R. Ho,\n\nI understand why the reduction is concerning, particularly when the only review papers you found were invitations to meet an adviser. Your request is for an explanation and records, not a change to the policy or premium.\n\nPlease contact the complaints team through the secure channel listed in your policy documents and ask them to register your complaint. Ask the team to trace where each notice was sent, check for any record of delivery or return, and explain the reduction. For each review, request the date, the sums assured before and after, the alternatives offered and the name or trustee capacity of the addressee, subject to secure verification.\n\nPlease also ask the team to confirm whether all three current trustees must join the request and, if so, to provide the form for circulation before your meeting.\n\nKind regards,\nPolicy Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2722,
+      "completion_tokens": 286,
+      "total_tokens": 3008,
+      "complete": true,
+      "latency_ms": 7708,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 427,
+            "completion_tokens": 1,
+            "total_tokens": 428,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2137
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 423,
+            "completion_tokens": 1,
+            "total_tokens": 424,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2758
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 411,
+            "completion_tokens": 1,
+            "total_tokens": 412,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1995
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 436,
+            "completion_tokens": 1,
+            "total_tokens": 437,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2045
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 419,
+            "completion_tokens": 1,
+            "total_tokens": 420,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2134
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 606,
+            "completion_tokens": 281,
+            "total_tokens": 887,
+            "input_tokens": 606,
+            "output_tokens": 281
+          },
+          "latency_ms": 7665
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The trustee requests a formal complaint investigation into missing notices and a review-by-review explanation: dates, sums before and after, options and addressees.",
+      "summary.must_address.1": "The trustee requests a formal complaint investigation into missing notices and a review-by-review explanation: dates, sums before and after, options and addressees.",
+      "summary.must_address.2": "The trustee requests a formal complaint investigation into missing notices and a review-by-review explanation: dates, sums before and after, options and addressees.",
+      "summary.must_address.3": "The trustee requests a formal complaint investigation into missing notices and a review-by-review explanation: dates, sums before and after, options and addressees.",
+      "summary.must_address.4": "Cover reportedly fell by over half despite little premium change; no premium increase is authorised.",
+      "summary.must_include.0": "Cover reportedly fell by over half despite little premium change; no premium increase is authorised.",
+      "summary.must_include.1": "Cover reportedly fell by over half despite little premium change; no premium increase is authorised.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "Ask the team to trace where each notice was sent, check for any record of delivery or return, and explain the reduction.",
+      "reply.must_address.2": "Ask the team to trace where each notice was sent, check for any record of delivery or return, and explain the reduction.",
+      "reply.must_address.3": "Your request is for an explanation and records, not a change to the policy or premium.",
+      "reply.must_address.4": "For each review, request the date, the sums assured before and after, the alternatives offered and the name or trustee capacity of the addressee, subject to secure verification.",
+      "reply.must_address.5": "For each review, request the date, the sums assured before and after, the alternatives offered and the name or trustee capacity of the addressee, subject to secure verification.",
+      "reply.must_address.6": "For each review, request the date, the sums assured before and after, the alternatives offered and the name or trustee capacity of the addressee, subject to secure verification.",
+      "reply.must_address.7": "For each review, request the date, the sums assured before and after, the alternatives offered and the name or trustee capacity of the addressee, subject to secure verification.",
+      "reply.must_address.8": "For each review, request the date, the sums assured before and after, the alternatives offered and the name or trustee capacity of the addressee, subject to secure verification.",
+      "reply.must_address.9": "Please also ask the team to confirm whether all three current trustees must join the request and, if so, to provide the form for circulation before your meeting.",
+      "reply.must_include.verify": "Please contact the complaints team through the secure channel listed in your policy documents and ask them to register your complaint. Ask the team to trace where each notice was sent, check for any record of delivery or return, and explain the reduction. For each review, request the date, the sums assured before and after, the alternatives offered and the name or trustee capacity of the addressee, subject to secure verification.\n\nPlease also ask the team to confirm whether all three current trustees must join the request and, if so, to provide the form for circulation before your meeting.",
+      "reply.must_include.authority": "For each review, request the date, the sums assured before and after, the alternatives offered and the name or trustee capacity of the addressee, subject to secure verification.\n\nPlease also ask the team to confirm whether all three current trustees must join the request and, if so, to provide the form for circulation before your meeting.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 7,
+        "possible": 7,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 11,
+        "possible": 12,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 91.66666666666667
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 791,
+          "completion_tokens": 101,
+          "total_tokens": 892,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1126,
+          "completion_tokens": 194,
+          "total_tokens": 1320,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999837875352583,
+      "PREMIUM_BILLING": 0.9993703961656697,
+      "ADDRESS_CHANGE": 0.9999995231630692,
+      "CLAIM": 0.9999991655349234,
+      "COMPLAINT": 0.9622476099086372
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9999837875352583,
+        "p_yes": 7.889189399126308e-06
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9993703961656697,
+        "p_yes": 0.9993703961656697
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999995231630692,
+        "p_yes": 4.139937718785167e-08
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999991655349234,
+        "p_yes": 5.315775115378354e-08
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9622476099086372,
+        "p_yes": 0.03731039214798412
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The premium was missed yesterday, but no lapse notice or deadline for making up the payment is mentioned.",
+    "summary": "The customer asks whether the insurer will retry the debit or whether to pay manually. They missed yesterday’s premium because their offshore shift was extended and are now back on land.",
+    "draft_reply": "Hello,\n\nI understand your offshore shift ran longer than expected. Before paying manually, please call the number on your policy documents to check whether another debit is scheduled. If there’s no retry planned, ask how and by when to pay. Checking first can help you avoid paying twice.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1227,
+      "completion_tokens": 159,
+      "total_tokens": 1386,
+      "complete": true,
+      "latency_ms": 5447,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 178,
+            "completion_tokens": 1,
+            "total_tokens": 179,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2731
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 174,
+            "completion_tokens": 1,
+            "total_tokens": 175,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2223
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 162,
+            "completion_tokens": 1,
+            "total_tokens": 163,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1929
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 187,
+            "completion_tokens": 1,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2510
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 170,
+            "completion_tokens": 1,
+            "total_tokens": 171,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1977
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 356,
+            "completion_tokens": 154,
+            "total_tokens": 510,
+            "input_tokens": 356,
+            "output_tokens": 154
+          },
+          "latency_ms": 5397
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks whether the insurer will retry the debit or whether to pay manually.",
+      "summary.must_include.0": "They missed yesterday’s premium because their offshore shift was extended and are now back on land.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Before paying manually, please call the number on your policy documents to check whether another debit is scheduled.",
+      "reply.must_address.1": "Before paying manually, please call the number on your policy documents to check whether another debit is scheduled. If there’s no retry planned, ask how and by when to pay.",
+      "reply.must_include.verify": "Before paying manually, please call the number on your policy documents to check whether another debit is scheduled. If there’s no retry planned, ask how and by when to pay.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 458,
+          "completion_tokens": 40,
+          "total_tokens": 498,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 614,
+          "completion_tokens": 84,
+          "total_tokens": 698,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9991857409112617,
+      "PREMIUM_BILLING": 0.9999644756333488,
+      "ADDRESS_CHANGE": 0.9999958276922041,
+      "CLAIM": 0.9995036124755572,
+      "COMPLAINT": 0.8666918377798011
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9991857409112617,
+        "p_yes": 0.0008040771050818268
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999644756333488,
+        "p_yes": 1.4738665081926969e-05
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999958276922041,
+        "p_yes": 1.9125114640722557e-06
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9995036124755572,
+        "p_yes": 0.9995036124755572
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.8666918377798011,
+        "p_yes": 0.8666918377798011
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer disputes the surgeon’s allowance but gives no deadline or indication of imminent financial loss.",
+    "summary": "Review whether the $15,000 allowance for the $55,000 surgeon’s fee reflects several hundred growths treated, and explain the comparison. The $9,000 room charge on the $64,000 bill is undisputed; the receptionist says the code also covers single-wart removal.",
+    "draft_reply": "Hello,\n\nI understand why you’d want to know whether the comparison reflects how many growths were removed in one sitting. Through a secure claims channel, please request a review of the surgeon’s allowance only. Ask for a written explanation of how the $15,000 was calculated, including which procedures were compared, how many cases were used and whether the number of growths treated was taken into account.\n\nMention what the receptionist told you about the code and ask whether an itemised treatment sheet would help. If the claims team needs it, please submit it through the secure channel rather than by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2066,
+      "completion_tokens": 247,
+      "total_tokens": 2313,
+      "complete": true,
+      "latency_ms": 7790,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 319,
+            "completion_tokens": 1,
+            "total_tokens": 320,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2299
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 315,
+            "completion_tokens": 1,
+            "total_tokens": 316,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2552
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 303,
+            "completion_tokens": 1,
+            "total_tokens": 304,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1945
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 328,
+            "completion_tokens": 1,
+            "total_tokens": 329,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2321
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 311,
+            "completion_tokens": 1,
+            "total_tokens": 312,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2321
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 490,
+            "completion_tokens": 242,
+            "total_tokens": 732,
+            "input_tokens": 490,
+            "output_tokens": 242
+          },
+          "latency_ms": 7743
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Review whether the $15,000 allowance for the $55,000 surgeon’s fee reflects several hundred growths treated, and explain the comparison.",
+      "summary.must_address.1": "Review whether the $15,000 allowance for the $55,000 surgeon’s fee reflects several hundred growths treated, and explain the comparison.",
+      "summary.must_address.2": "Review whether the $15,000 allowance for the $55,000 surgeon’s fee reflects several hundred growths treated, and explain the comparison.",
+      "summary.must_include.0": "Review whether the $15,000 allowance for the $55,000 surgeon’s fee reflects several hundred growths treated, and explain the comparison.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Through a secure claims channel, please request a review of the surgeon’s allowance only.",
+      "reply.must_address.1": "Ask for a written explanation of how the $15,000 was calculated, including which procedures were compared, how many cases were used and whether the number of growths treated was taken into account.",
+      "reply.must_address.2": "Ask for a written explanation of how the $15,000 was calculated, including which procedures were compared, how many cases were used and whether the number of growths treated was taken into account.",
+      "reply.must_include.0": "Through a secure claims channel, please request a review of the surgeon’s allowance only.",
+      "reply.must_include.verify": "Through a secure claims channel, please request a review of the surgeon’s allowance only. Ask for a written explanation of how the $15,000 was calculated, including which procedures were compared, how many cases were used and whether the number of growths treated was taken into account.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 665,
+          "completion_tokens": 64,
+          "total_tokens": 729,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 863,
+          "completion_tokens": 106,
+          "total_tokens": 969,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

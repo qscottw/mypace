@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9997136220939831,
+      "PREMIUM_BILLING": 0.9990646243247435,
+      "ADDRESS_CHANGE": 0.9999837875352583,
+      "CLAIM": 0.9959220887770415,
+      "COMPLAINT": 0.4990537479640807
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9997136220939831,
+        "p_yes": 0.9997136220939831
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9990646243247435,
+        "p_yes": 0.9990646243247435
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999837875352583,
+        "p_yes": 1.1478702844025705e-05
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9959220887770415,
+        "p_yes": 0.9959220887770415
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.4990537479640807,
+        "p_yes": 0.4990537479640807
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine request for policy history and waiver evidence; no stated deadline or imminent risk.",
+    "summary": "Customer signed off work in 2019 and had premiums paid for a time; the statement column goes blank halfway through 2022. They ask for the date of the last premium covered and what evidence is needed to restart the waiver, and ask that the bank instruction be left alone for now.",
+    "draft_reply": "Dear Customer,\n\nThank you for getting in touch. I understand you would like to know the date of the last premium we covered under your waiver and what evidence we would need to consider restarting it. I also note your request that the bank instruction be left unchanged for now.\n\nI will look into the premium history and the note about the unanswered medical questionnaire, and I will write back to you with the date and the evidence we would need. If any medical information is required, we will ask you to send it through a secure channel rather than by email.\n\nThank you for your patience.\n\nKind regards,\nCustomer Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1614,
+      "completion_tokens": 234,
+      "total_tokens": 1848,
+      "complete": true,
+      "latency_ms": 4422,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 242,
+            "completion_tokens": 1,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2730
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 238,
+            "completion_tokens": 1,
+            "total_tokens": 239,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2588
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 226,
+            "completion_tokens": 1,
+            "total_tokens": 227,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2426
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 251,
+            "completion_tokens": 1,
+            "total_tokens": 252,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2623
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 234,
+            "completion_tokens": 1,
+            "total_tokens": 235,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2433
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 423,
+            "completion_tokens": 229,
+            "total_tokens": 652,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4380
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They ask for the date of the last premium covered and what evidence is needed to restart the waiver, and ask that the bank instruction be left alone for now.",
+      "summary.must_address.1": "They ask for the date of the last premium covered and what evidence is needed to restart the waiver, and ask that the bank instruction be left alone for now.",
+      "summary.must_address.2": "They ask for the date of the last premium covered and what evidence is needed to restart the waiver, and ask that the bank instruction be left alone for now.",
+      "summary.must_include.0": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you would like to know the date of the last premium we covered under your waiver and what evidence we would need to consider restarting it. I also note your request that the bank instruction be left unchanged for now.\n\nI will look into the premium history and the note about the unanswered medical questionnaire, and I will write back to you with the date and the evidence we would need.",
+      "reply.must_address.1": "I understand you would like to know the date of the last premium we covered under your waiver and what evidence we would need to consider restarting it. I also note your request that the bank instruction be left unchanged for now.\n\nI will look into the premium history and the note about the unanswered medical questionnaire, and I will write back to you with the date and the evidence we would need.",
+      "reply.must_address.2": "I also note your request that the bank instruction be left unchanged for now.",
+      "reply.must_include.verify": "I will look into the premium history and the note about the unanswered medical questionnaire, and I will write back to you with the date and the evidence we would need.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 75.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 572,
+          "completion_tokens": 62,
+          "total_tokens": 634,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 761,
+          "completion_tokens": 96,
+          "total_tokens": 857,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

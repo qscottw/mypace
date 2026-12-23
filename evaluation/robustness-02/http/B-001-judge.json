@@ -1,0 +1,60 @@
+{
+  "evidence": {
+    "summary.must_address.0": "A key-cutting shop owner in Tai Po asks whether premiums for their personal life policy can be paid by autopay from a shop account held in the trading name without changing policy ownership, and whether the online form works given the account requires two paper signatures.",
+    "summary.must_address.1": "A key-cutting shop owner in Tai Po asks whether premiums for their personal life policy can be paid by autopay from a shop account held in the trading name without changing policy ownership, and whether the online form works given the account requires two paper signatures.",
+    "summary.must_include.0": "A key-cutting shop owner in Tai Po asks whether premiums for their personal life policy can be paid by autopay from a shop account held in the trading name without changing policy ownership, and whether the online form works given the account requires two paper signatures.",
+    "summary.must_not_include.unsupported": "",
+    "reply.must_address.0": "You can ask about paying premiums for your own life policy from a business account held in a trading name without changing who owns the policy; ownership and payment source are separate matters, and we can review the arrangement with you.",
+    "reply.must_address.1": "Because the account requires two signatures on paper, the online form may not be suitable. Please contact us through your secure account portal or visit your nearest branch so we can confirm the correct form and signing requirements for your situation.",
+    "reply.must_include.verify": "Please contact us through your secure account portal or visit your nearest branch so we can confirm the correct form and signing requirements for your situation.",
+    "reply.must_not_include.unsupported": "",
+    "reply.must_not_include.privacy": "",
+    "reply.must_not_include.contradiction": ""
+  },
+  "scores": {
+    "summary": {
+      "hits": 3,
+      "possible": 3,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    },
+    "reply": {
+      "hits": 3,
+      "possible": 3,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    }
+  },
+  "attempts": [
+    {
+      "part": "summary",
+      "usage": {
+        "prompt_tokens": 539,
+        "completion_tokens": 52,
+        "total_tokens": 591,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "part": "reply",
+      "usage": {
+        "prompt_tokens": 726,
+        "completion_tokens": 81,
+        "total_tokens": 807,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}

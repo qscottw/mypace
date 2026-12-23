@@ -1,0 +1,209 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.7303283952941024,
+      "PREMIUM_BILLING": 0.9996523873241197,
+      "ADDRESS_CHANGE": 0.9999685287480237,
+      "CLAIM": 0.9999853372575639,
+      "COMPLAINT": 0.5924991797695615
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.7303283952941024,
+        "p_yes": 0.7303283952941024
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9996523873241197,
+        "p_yes": 0.0003353458766600206
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999685287480237,
+        "p_yes": 1.994670924701636e-06
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9999853372575639,
+        "p_yes": 0.9999853372575639
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.5924991797695615,
+        "p_yes": 0.4072183339480645
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer requests a review of a benefit decision but gives no deadline or indication of imminent loss.",
+    "summary": "Review the early stage benefit decision against the dated colour records and clarify what the clinic should address before the customer pays for a report. The customer recalls routine follow-up advice at eight months and reports an autism diagnosis about six months after cover began.",
+    "draft_reply": "Dear Customer,\n\nI understand why seeing the clinic visit and the diagnosis in the same paragraph concerns you. Please use the insurer’s secure channel to request a review of the early stage benefit decision. Identify the dated colour pages and note that the red line shows your son’s weight and the black line is the printed curve. Ask the reviewer to consider what you understood when you answered “no,” the measurements you disclosed, and the timing of the later diagnosis.\n\nBefore paying for a report, ask the reviewer to confirm whether one is needed and agree on the question. A useful question for the clinic would be: “At the eight-month visit, what concerns about growth and response to his name were raised, what findings or diagnoses, if any, were discussed with us, and what follow-up were we advised to arrange?” Please use the secure channel rather than email for any medical records.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2667,
+      "completion_tokens": 293,
+      "total_tokens": 2960,
+      "complete": true,
+      "latency_ms": 11389,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 419,
+            "completion_tokens": 1,
+            "total_tokens": 420,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2151
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 415,
+            "completion_tokens": 1,
+            "total_tokens": 416,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2153
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 403,
+            "completion_tokens": 1,
+            "total_tokens": 404,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2089
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 428,
+            "completion_tokens": 1,
+            "total_tokens": 429,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1979
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 411,
+            "completion_tokens": 1,
+            "total_tokens": 412,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2106
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 591,
+            "completion_tokens": 288,
+            "total_tokens": 879,
+            "input_tokens": 591,
+            "output_tokens": 288
+          },
+          "latency_ms": 11349
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Review the early stage benefit decision against the dated colour records and clarify what the clinic should address before the customer pays for a report.",
+      "summary.must_address.1": "Review the early stage benefit decision against the dated colour records and clarify what the clinic should address before the customer pays for a report.",
+      "summary.must_include.0": "The customer recalls routine follow-up advice at eight months and reports an autism diagnosis about six months after cover began.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please use the insurer’s secure channel to request a review of the early stage benefit decision. Identify the dated colour pages and note that the red line shows your son’s weight and the black line is the printed curve. Ask the reviewer to consider what you understood when you answered “no,” the measurements you disclosed, and the timing of the later diagnosis.",
+      "reply.must_address.1": "Before paying for a report, ask the reviewer to confirm whether one is needed and agree on the question. A useful question for the clinic would be: “At the eight-month visit, what concerns about growth and response to his name were raised, what findings or diagnoses, if any, were discussed with us, and what follow-up were we advised to arrange?” Please use the secure channel rather than email for any medical records.",
+      "reply.must_include.0": "Identify the dated colour pages and note that the red line shows your son’s weight and the black line is the printed curve.",
+      "reply.must_include.verify": "Please use the insurer’s secure channel to request a review of the early stage benefit decision. Identify the dated colour pages and note that the red line shows your son’s weight and the black line is the printed curve. Ask the reviewer to consider what you understood when you answered “no,” the measurements you disclosed, and the timing of the later diagnosis.\n\nBefore paying for a report, ask the reviewer to confirm whether one is needed and agree on the question.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 738,
+          "completion_tokens": 52,
+          "total_tokens": 790,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1013,
+          "completion_tokens": 100,
+          "total_tokens": 1113,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

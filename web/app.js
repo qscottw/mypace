@@ -7,6 +7,82 @@ const fields = ['subject', 'sender', 'receiver', 'text']
 const labels = items => items.length ? items.map(k => names[k]) : ['Other']
 const percent = p => p == null ? '—' : (p * 100).toFixed(2) + '%'
 const reviews = new Map()
+let judgments = {}
+let view = 'analysis'
+const groups = {must_address:'Must address', must_include:'Must include', must_not_include:'Must not include'}
+
+function displayView(next) {
+  const record = selected && el('editor').hidden && judgments[selected.id]
+  view = record ? next : 'analysis'
+  el('judgeBar').hidden = !record
+  const analysis = view === 'analysis'
+  el('analysis').hidden = !analysis
+  el('rubrics').hidden = analysis
+  el('heading').textContent = analysis ? 'Analysis' : 'Rubric & evidence'
+  el('status').textContent = analysis ? (el('output').hidden ? '' : current.source) : 'Saved run'
+  el('review').scrollTop = 0
+  if (!record) return
+  for (const key of ['analysis','summary','reply']) {
+    const button = el(key + 'View')
+    button.setAttribute('aria-pressed', String(key === view))
+    if (key !== 'analysis') button.querySelector('b').textContent = formatScore(record[key].score)
+  }
+  if (analysis) {
+    if (!el('output').hidden) resizeDraft()
+    return
+  }
+  const {output, score, criteria} = record[view]
+  const panel = el('rubrics')
+  panel.replaceChildren()
+  const card = add(panel, 'div', '')
+  card.className = 'card'
+  const header = add(card, 'div', '')
+  header.className = 'row'
+  add(header, 'h3', view === 'reply' ? 'Evaluated draft' : 'Evaluated summary')
+  add(header, 'span', '').className = 'spacer'
+  add(header, 'strong', formatScore(score)).className = 'resultScore'
+  add(card, 'small', score.hits + ' of ' + score.possible + ' hits · ' + score.penalties +
+    ' penalty points · ' + (score.grounded ? 'Grounded' : 'Unsupported claim flagged'))
+  add(card, 'p', output).className = 'evaluated'
+  for (const [key, title] of Object.entries(groups)) {
+    const rows = criteria.filter(c => c.group === key)
+    if (!rows.length) continue
+    const section = add(panel, 'section', '')
+    section.className = 'card rubric'
+    add(section, 'h3', title)
+    for (const check of rows) {
+      const negative = key === 'must_not_include'
+      const problem = negative === Boolean(check.quote)
+      const verdict = negative ? (problem ? 'Violation −1' : 'Clear') : (problem ? 'Miss 0' : 'Hit +1')
+      const detail = add(section, 'details', '')
+      detail.open = problem
+      const line = add(detail, 'summary', '')
+      add(line, 'span', verdict).className = problem ? 'flag' : 'pass'
+      add(line, 'span', check.criterion)
+      add(detail, 'small', check.source ? 'Email ' + check.source.field : 'Global system constraint')
+      if (check.source) add(detail, 'blockquote', check.source.span)
+      if (check.quote) {
+        add(detail, 'small', 'Judge evidence')
+        add(detail, 'blockquote', check.quote).className = 'quote'
+      } else {
+        add(detail, 'p', negative ? 'No violation identified.' : 'No matching evidence identified.')
+      }
+    }
+  }
+}
+
+function formatScore(score) {
+  return Number(score.percent.toFixed(1)) + '%'
+}
+
+function resizeDraft() {
+  el('draft').style.height = 'auto'
+  el('draft').style.height = el('draft').scrollHeight + 6 + 'px'
+}
+
+for (const name of ['analysis','summary','reply']) {
+  el(name + 'View').onclick = () => displayView(name)
+}
 let cases, saved, selected, current, revision = 0
 
 function add(parent, tag, text) {
@@ -55,7 +131,7 @@ function select(c) {
   for (const field of fields) el('editor').elements[field].value = c?.[field] ?? ''
   if (!c) el('editor').elements.receiver.value = 'support@mypace.example'
   document.querySelector('article').scrollTop = el('review').scrollTop = 0
-  if (!c) return
+  if (!c) return displayView('analysis')
   el('title').textContent = c.subject
   el('from').textContent = c.sender
   el('to').textContent = c.receiver
@@ -63,6 +139,7 @@ function select(c) {
   el('reference').textContent = 'Original classification · ' + labels(c.label).join(' · ') + ' | Priority · ' + c.priority
   if (reviews.has(c.id)) show(reviews.get(c.id))
   else if (saved[c.id]) show({result: saved[c.id], source:'Saved run'})
+  displayView(view)
 }
 
 function draft(state) {
@@ -73,8 +150,7 @@ function draft(state) {
   el('revise').textContent = state === 'Editing' ? 'Save edit' : 'Edit'
   el('actions').hidden = ['Accepted', 'Discarded', 'No reply recommended'].includes(state)
   el('draft').hidden = state === 'Discarded'
-  el('draft').style.height = 'auto'
-  el('draft').style.height = el('draft').scrollHeight + 6 + 'px'
+  resizeDraft()
 }
 
 function show(item) {
@@ -130,6 +206,7 @@ el('edit').onclick = () => {
   el('message').hidden = true
   el('reference').textContent = ''
   el('edit').textContent = 'Cancel'
+  displayView('analysis')
 }
 el('editor').oninput = () => reset('Analyze the edited email to update the results.')
 el('new').onclick = () => select(null)
@@ -144,13 +221,17 @@ el('analyze').onclick = async () => {
   if (!el('editor').reportValidity()) return
   const email = Object.fromEntries(new FormData(el('editor')))
   reset('Analyzing five intents and preparing a reply…')
+  displayView('analysis')
   const request = revision
   el('analyze').disabled = true
   try {
     const response = await fetch('/api/triage', {method:'POST', headers:{'Content-Type':'application/json'},
       body:JSON.stringify(email)})
     const result = await response.json()
-    if (request === revision) show({result, source:'Live run'})
+    if (request === revision) {
+      show({result, source:'Live run'})
+      displayView(view)
+    }
   } catch {
     if (request === revision) el('notice').textContent = 'Unable to load analysis. Please retry.'
   } finally {
@@ -164,6 +245,20 @@ async function start() {
   saved = response.ok ? await response.json() : {}
   for (const [key, title] of Object.entries(names)) el('filter').add(new Option(title, key))
   el('search').oninput = el('filter').onchange = inbox
-  select(cases[0])
+  try {
+    const response = await fetch('judgments.json', {cache:'no-store'})
+    if (!response.ok) throw new Error('Missing evaluation')
+    const data = await response.json()
+    judgments = data.cases
+    el('judgeModel').textContent = data.model
+  } catch {
+    el('judgeBar').hidden = true
+    add(el('review'), 'p', 'Saved judge results unavailable. Reload to retry.')
+  }
+  const params = new URLSearchParams(location.search)
+  if (['summary', 'reply'].includes(params.get('view'))) view = params.get('view')
+  select(cases.find(c => c.id === params.get('case')) || cases[0])
+  const activeCase = el('list').querySelector('.active')
+  if (activeCase) el('list').scrollTop = activeCase.offsetTop - el('list').offsetTop
 }
 start().catch(() => reset('Cannot load the demo inbox. Please reload.'))

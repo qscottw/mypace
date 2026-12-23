@@ -1,0 +1,217 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.8002136055633781,
+      "PREMIUM_BILLING": 0.9999308586159221,
+      "ADDRESS_CHANGE": 0.9999922513961864,
+      "CLAIM": 0.9998698403965215,
+      "COMPLAINT": 0.9889562762807792
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.8002136055633781,
+        "p_yes": 0.8002136055633781
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999308586159221,
+        "p_yes": 1.4738159078704657e-05
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999922513961864,
+        "p_yes": 8.315215820659519e-07
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9998698403965215,
+        "p_yes": 0.9998698403965215
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9889562762807792,
+        "p_yes": 0.9889562762807792
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The hospital is holding the outstanding balance for only one more month while the disputed treatment charges are reviewed.",
+    "summary": "Requests joint review under reference ending 06 of two successive drug pairs billed on four marked lines, plus written clarification of the exclusion, guidelines and doctor’s report format. Exclude the paid pharmacy bill and separate scan (60); hospital hold lasts one more month.",
+    "draft_reply": "I’m sorry for the loss of your wife. I understand why the phrase “experimental treatment” was upsetting and why you want a written explanation rather than another phone call.\n\nPlease submit the marked statement through a secure claims channel under the reference ending in 06. Label it as replacing Monday’s list: the four marked lines represent two successive courses to be reviewed together, two drugs per course. The paid pharmacy bill and the September scan under reference ending in 60 are outside this request.\n\nPlease flag the hospital’s one-month hold and ask the claims team to confirm in writing whether your wife’s doctor can provide one report addressing the reasons for each combination or whether separate reports are needed. Before the doctor prepares anything, also ask the team to identify the exact policy exclusion and guidelines relied on and explain how they apply to each course. Any medical report should be sent through a secure channel, not by ordinary email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 3995,
+      "completion_tokens": 305,
+      "total_tokens": 4300,
+      "complete": true,
+      "latency_ms": 11996,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 641,
+            "completion_tokens": 1,
+            "total_tokens": 642,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1898
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 637,
+            "completion_tokens": 1,
+            "total_tokens": 638,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2053
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 625,
+            "completion_tokens": 1,
+            "total_tokens": 626,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2090
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 650,
+            "completion_tokens": 1,
+            "total_tokens": 651,
+            "prompt_tokens_details": {
+              "cached_tokens": 512
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1957
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 633,
+            "completion_tokens": 1,
+            "total_tokens": 634,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1890
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 809,
+            "completion_tokens": 300,
+            "total_tokens": 1109,
+            "input_tokens": 809,
+            "output_tokens": 300
+          },
+          "latency_ms": 11951
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Exclude the paid pharmacy bill and separate scan (60); hospital hold lasts one more month.",
+      "summary.must_address.1": "Requests joint review under reference ending 06 of two successive drug pairs billed on four marked lines, plus written clarification of the exclusion, guidelines and doctor’s report format.",
+      "summary.must_address.2": "Requests joint review under reference ending 06 of two successive drug pairs billed on four marked lines, plus written clarification of the exclusion, guidelines and doctor’s report format.",
+      "summary.must_address.3": "Requests joint review under reference ending 06 of two successive drug pairs billed on four marked lines, plus written clarification of the exclusion, guidelines and doctor’s report format.",
+      "summary.must_include.0": "",
+      "summary.must_include.1": "Exclude the paid pharmacy bill and separate scan (60); hospital hold lasts one more month.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "The paid pharmacy bill and the September scan under reference ending in 60 are outside this request.",
+      "reply.must_address.1": "Label it as replacing Monday’s list: the four marked lines represent two successive courses to be reviewed together, two drugs per course.",
+      "reply.must_address.2": "Before the doctor prepares anything, also ask the team to identify the exact policy exclusion and guidelines relied on and explain how they apply to each course.",
+      "reply.must_address.3": "Please flag the hospital’s one-month hold and ask the claims team to confirm in writing whether your wife’s doctor can provide one report addressing the reasons for each combination or whether separate reports are needed.",
+      "reply.must_address.4": "Please flag the hospital’s one-month hold and ask the claims team to confirm in writing whether your wife’s doctor can provide one report addressing the reasons for each combination or whether separate reports are needed. Before the doctor prepares anything, also ask the team to identify the exact policy exclusion and guidelines relied on and explain how they apply to each course.",
+      "reply.must_include.0": "Please submit the marked statement through a secure claims channel under the reference ending in 06.",
+      "reply.must_include.1": "I understand why the phrase “experimental treatment” was upsetting and why you want a written explanation rather than another phone call.",
+      "reply.must_include.verify": "Please flag the hospital’s one-month hold and ask the claims team to confirm in writing whether your wife’s doctor can provide one report addressing the reasons for each combination or whether separate reports are needed. Before the doctor prepares anything, also ask the team to identify the exact policy exclusion and guidelines relied on and explain how they apply to each course.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 83.33333333333333
+      },
+      "reply": {
+        "hits": 8,
+        "possible": 8,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 1011,
+          "completion_tokens": 87,
+          "total_tokens": 1098,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1312,
+          "completion_tokens": 146,
+          "total_tokens": 1458,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

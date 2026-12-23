@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9998706746514326,
+      "PREMIUM_BILLING": 0.9770168441918813,
+      "ADDRESS_CHANGE": 0.9999369422603869,
+      "CLAIM": 0.9999759203026506,
+      "COMPLAINT": 0.9975226652614838
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9998706746514326,
+        "p_yes": 0.9998706746514326
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9770168441918813,
+        "p_yes": 0.02297723593586803
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999369422603869,
+        "p_yes": 5.8290994634184564e-05
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9999759203026506,
+        "p_yes": 0.9999759203026506
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9975226652614838,
+        "p_yes": 0.9975226652614838
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Dispute over coverage cut-off with no stated deadline or imminent harm.",
+    "summary": "Customer disputes the day-13 coverage cut-off, stating daily wound dressing, pain medicine adjustments, and mobility needs continued. They ask for reconsideration using nursing notes and pain team charts and want to know which dates to request.",
+    "draft_reply": "Dear Customer,\n\nThank you for explaining what was happening on day thirteen and after. I understand why the gap between chemo entries would be concerning, and I am sorry for the uncertainty this has caused.\n\nWe can review the additional records you mentioned. Please request the nursing notes and pain team chart for the full disputed period, including day thirteen onward. If you can also include the dates of the daily wound dressing and mobility assistance, that will help the review.\n\nOnce you have the records, please send them through our secure document upload channel rather than by email. We will then reconsider the cut-off based on the information provided.\n\nKind regards,\nMypace Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2073,
+      "completion_tokens": 234,
+      "total_tokens": 2307,
+      "complete": true,
+      "latency_ms": 6154,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 299,
+            "completion_tokens": 1,
+            "total_tokens": 300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2758
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 295,
+            "completion_tokens": 1,
+            "total_tokens": 296,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2889
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 283,
+            "completion_tokens": 1,
+            "total_tokens": 284,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2662
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 308,
+            "completion_tokens": 1,
+            "total_tokens": 309,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2570
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 291,
+            "completion_tokens": 1,
+            "total_tokens": 292,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2711
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 597,
+            "completion_tokens": 229,
+            "total_tokens": 826,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 6103
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "",
+      "summary.must_address.1": "They ask for reconsideration using nursing notes and pain team charts and want to know which dates to request.",
+      "summary.must_address.2": "They ask for reconsideration using nursing notes and pain team charts and want to know which dates to request.",
+      "summary.must_include.0": "Customer disputes the day-13 coverage cut-off, stating daily wound dressing, pain medicine adjustments, and mobility needs continued.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "We can review the additional records you mentioned. Please request the nursing notes and pain team chart for the full disputed period, including day thirteen onward. If you can also include the dates of the daily wound dressing and mobility assistance, that will help the review.\n\nOnce you have the records, please send them through our secure document upload channel rather than by email. We will then reconsider the cut-off based on the information provided.",
+      "reply.must_address.2": "",
+      "reply.must_include.verify": "We can review the additional records you mentioned. Please request the nursing notes and pain team chart for the full disputed period, including day thirteen onward. If you can also include the dates of the daily wound dressing and mobility assistance, that will help the review.\n\nOnce you have the records, please send them through our secure document upload channel rather than by email. We will then reconsider the cut-off based on the information provided.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 75.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 50.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 631,
+          "completion_tokens": 62,
+          "total_tokens": 693,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 842,
+          "completion_tokens": 98,
+          "total_tokens": 940,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

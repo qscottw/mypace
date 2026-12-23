@@ -1,0 +1,209 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9575611297021934,
+      "PREMIUM_BILLING": 0.9999438524257108,
+      "ADDRESS_CHANGE": 0.9999988079084972,
+      "CLAIM": 0.9999843838269337,
+      "COMPLAINT": 0.9143313783094075
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9575611297021934,
+        "p_yes": 0.04207228976526355
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999438524257108,
+        "p_yes": 2.429948714194238e-05
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999988079084972,
+        "p_yes": 1.5229950695859287e-08
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9999843838269337,
+        "p_yes": 0.9999843838269337
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9143313783094075,
+        "p_yes": 0.9143313783094075
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer disputes a claim denial for a past admission and asks about supporting evidence; no deadline or current medical need is reported.",
+    "summary": "The customer asks whether the admitting doctor’s note or a physio note from day three could help challenge the denial. The bill correctly reflects four days and three nights; the customer initially attended outpatients, where the insurer says scans and physio could have been done.",
+    "draft_reply": "Hello,\n\nThank you for clarifying that the bill is correct: you stayed four days and three nights. I understand why the reason for the denial is frustrating when you went to outpatients first.\n\nYes, a note from the doctor who assessed you could help. Ask them to explain what they found when you reported losing feeling in your left arm, why they recommended admission that afternoon, and whether outpatient care was appropriate at that point. The physio’s note could support what they observed on day three, but it would not give a firsthand account of the admission decision.\n\nPlease check the decision letter for review instructions and any deadline. Use a secure claims channel, rather than email, to submit medical notes. Neither note guarantees a change in the decision.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1728,
+      "completion_tokens": 280,
+      "total_tokens": 2008,
+      "complete": true,
+      "latency_ms": 7067,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 1,
+            "total_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2014
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 1,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1987
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 246,
+            "completion_tokens": 1,
+            "total_tokens": 247,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1619
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 1,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1957
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 254,
+            "completion_tokens": 1,
+            "total_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2125
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 437,
+            "completion_tokens": 275,
+            "total_tokens": 712,
+            "input_tokens": 437,
+            "output_tokens": 275
+          },
+          "latency_ms": 7021
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "",
+      "summary.must_address.1": "The customer asks whether the admitting doctor’s note or a physio note from day three could help challenge the denial.",
+      "summary.must_include.0": "The bill correctly reflects four days and three nights; the customer initially attended outpatients, where the insurer says scans and physio could have been done.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand why the reason for the denial is frustrating when you went to outpatients first.",
+      "reply.must_address.1": "Yes, a note from the doctor who assessed you could help. Ask them to explain what they found when you reported losing feeling in your left arm, why they recommended admission that afternoon, and whether outpatient care was appropriate at that point.",
+      "reply.must_include.0": "I understand why the reason for the denial is frustrating when you went to outpatients first.",
+      "reply.must_include.verify": "Please check the decision letter for review instructions and any deadline.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 66.66666666666667
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 582,
+          "completion_tokens": 50,
+          "total_tokens": 632,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 830,
+          "completion_tokens": 94,
+          "total_tokens": 924,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

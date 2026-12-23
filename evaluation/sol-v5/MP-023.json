@@ -1,0 +1,204 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999833109769694,
+      "PREMIUM_BILLING": 0.9999989271162875,
+      "ADDRESS_CHANGE": 0.9999995231628418,
+      "CLAIM": 0.9999977350235625,
+      "COMPLAINT": 0.9999997615814209
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9999833109769694,
+        "p_yes": 0.9999833109769694
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999989271162875,
+        "p_yes": 3.4663241069161144e-07
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999995231628418,
+        "p_yes": 1.522997974471263e-08
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999977350235625,
+        "p_yes": 4.450839766446488e-07
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9999997615814209,
+        "p_yes": 3.224180587614433e-08
+      }
+    },
+    "priority": "LOW",
+    "priority_reason": "The customer asks a general beneficiary eligibility question and gives no deadline.",
+    "summary": "The customer asks whether a life insurance beneficiary must be a family member. They would like to name the chef who helped them open their first place.",
+    "draft_reply": "Hello,\n\nA life insurance beneficiary generally doesn’t have to be a family member. If you’d like to name the chef, please use your secure policy portal or an official customer service channel to confirm what applies to your policy and get the beneficiary designation instructions. Please don’t send the chef’s personal details by email.\n\nBest regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1220,
+      "completion_tokens": 154,
+      "total_tokens": 1374,
+      "complete": true,
+      "latency_ms": 4830,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 177,
+            "completion_tokens": 1,
+            "total_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2133
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 173,
+            "completion_tokens": 1,
+            "total_tokens": 174,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2114
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 161,
+            "completion_tokens": 1,
+            "total_tokens": 162,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2075
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 186,
+            "completion_tokens": 1,
+            "total_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2108
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 169,
+            "completion_tokens": 1,
+            "total_tokens": 170,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2074
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 354,
+            "completion_tokens": 149,
+            "total_tokens": 503,
+            "input_tokens": 354,
+            "output_tokens": 149
+          },
+          "latency_ms": 4783
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks whether a life insurance beneficiary must be a family member.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "A life insurance beneficiary generally doesn’t have to be a family member.",
+      "reply.must_include.verify": "If you’d like to name the chef, please use your secure policy portal or an official customer service channel to confirm what applies to your policy and get the beneficiary designation instructions.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 433,
+          "completion_tokens": 27,
+          "total_tokens": 460,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 604,
+          "completion_tokens": 66,
+          "total_tokens": 670,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

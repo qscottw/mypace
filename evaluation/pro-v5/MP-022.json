@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.985923517966597,
+      "PREMIUM_BILLING": 0.9999624504845601,
+      "ADDRESS_CHANGE": 0.9990832872032359,
+      "CLAIM": 0.9998996358499792,
+      "COMPLAINT": 0.9626604782682675
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.985923517966597,
+        "p_yes": 0.985923517966597
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9999624504845601,
+        "p_yes": 0.9999624504845601
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9990832872032359,
+        "p_yes": 0.0009110461914665316
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9998996358499792,
+        "p_yes": 9.610202832576476e-05
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9626604782682675,
+        "p_yes": 0.9626604782682675
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The email states the last day to pay is today and the sender's transfer may be misdirected, creating imminent risk of cover lapse or double payment.",
+    "summary": "Customer reports a Lisbon bank transfer completed Monday but the insurer still shows the annual premium outstanding with today as the final payment day. They suspect transposed digits and ask for a trace and refund process if they also pay by card.",
+    "draft_reply": "Dear Customer,\n\nThank you for contacting us. I understand the urgency given today's payment deadline.\n\nWe can look into tracing the transfer you made from your bank in Lisbon. Please send the receipt or confirmation, including the reference ending 81, through our secure customer portal rather than by email.\n\nIf you choose to pay by card today to prevent a lapse, please keep the card payment confirmation. If the original transfer is later located and applied to your policy, we can review the duplicate payment and advise on the refund process at that time.\n\nWe recommend contacting us through the secure portal as soon as possible so we can assist before close of business.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1737,
+      "completion_tokens": 257,
+      "total_tokens": 1994,
+      "complete": true,
+      "latency_ms": 6726,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 243,
+            "completion_tokens": 1,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2835
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 239,
+            "completion_tokens": 1,
+            "total_tokens": 240,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2456
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 227,
+            "completion_tokens": 1,
+            "total_tokens": 228,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2615
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 252,
+            "completion_tokens": 1,
+            "total_tokens": 253,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2592
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 235,
+            "completion_tokens": 1,
+            "total_tokens": 236,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2914
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 541,
+            "completion_tokens": 252,
+            "total_tokens": 793,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 6676
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They suspect transposed digits and ask for a trace and refund process if they also pay by card.",
+      "summary.must_address.1": "They suspect transposed digits and ask for a trace and refund process if they also pay by card.",
+      "summary.must_include.0": "Customer reports a Lisbon bank transfer completed Monday but the insurer still shows the annual premium outstanding with today as the final payment day.",
+      "summary.must_include.1": "They suspect transposed digits and ask for a trace and refund process if they also pay by card.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We can look into tracing the transfer you made from your bank in Lisbon.",
+      "reply.must_address.1": "If the original transfer is later located and applied to your policy, we can review the duplicate payment and advise on the refund process at that time.",
+      "reply.must_include.0": "Please send the receipt or confirmation, including the reference ending 81, through our secure customer portal rather than by email.",
+      "reply.must_include.verify": "Please send the receipt or confirmation, including the reference ending 81, through our secure customer portal rather than by email.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 570,
+          "completion_tokens": 65,
+          "total_tokens": 635,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 783,
+          "completion_tokens": 91,
+          "total_tokens": 874,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

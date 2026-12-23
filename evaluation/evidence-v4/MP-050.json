@@ -1,0 +1,222 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9998372793179668,
+      "PREMIUM_BILLING": 0.9703574161037654,
+      "ADDRESS_CHANGE": 0.9999185800594594,
+      "CLAIM": 0.8353758455280724,
+      "COMPLAINT": 0.9312915787860925
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9998372793179668,
+        "p_yes": 0.9998372793179668
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9703574161037654,
+        "p_yes": 0.9703574161037654
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999185800594594,
+        "p_yes": 8.93904304914188e-06
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.8353758455280724,
+        "p_yes": 0.16449524981454192
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9312915787860925,
+        "p_yes": 0.06746252865841854
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Payment is three days late and a separate notice gives tomorrow as the last day to correct it, risking lapse; customer asks for an answer today about paying at the counter.",
+    "summary": "Customer, 94, whose husband died last month, wants a beneficiary change form to name her granddaughter, quotes for keeping $50,000 versus $100,000 (son may help with the difference), confirmation whether accidental death cover remains at the lower amount, and an age-based rate check. Payment is three days late with tomorrow the stated deadline after the old account closed; she asks whether she can pay at the counter first thing tomorrow.",
+    "draft_reply": "Dear [Customer],\n\nThank you for writing, and I am sorry for the loss of your husband. I understand you would like answers on several points, and I will address the most time-sensitive one first.\n\nYou mentioned a notice stating tomorrow is the last day to correct the late payment, and that the account previously used was closed. Please contact us today using the secure phone number or secure message channel on your policy documents so we can confirm the available payment options, including whether paying at a counter is possible, and protect your policy from lapsing. Please do not send account or payment details by email.\n\nOn your other requests:\n- Beneficiary change: I will arrange for a fresh beneficiary change form to be sent to you so you can enter your granddaughter's full details yourself. Please provide her full name and date of birth only through the secure channel, not by email.\n- Quotes: I will request written prices for keeping $100,000 and for $50,000, and will ask that your age of 94 be taken into account. Your $100,000 cover will remain unchanged for now, as you asked.\n- Accidental death benefit: I will ask whether this remains in place if you reduce to $50,000, and will confirm in writing.\n\nPlease treat the payment deadline as the priority and contact us today through the secure channel so we can help you avoid a lapse.\n\nKind regards,\nCustomer Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 3112,
+      "completion_tokens": 448,
+      "total_tokens": 3560,
+      "complete": true,
+      "latency_ms": 5083,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 488,
+            "completion_tokens": 1,
+            "total_tokens": 489,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2433
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 484,
+            "completion_tokens": 1,
+            "total_tokens": 485,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2943
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 472,
+            "completion_tokens": 1,
+            "total_tokens": 473,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2507
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 497,
+            "completion_tokens": 1,
+            "total_tokens": 498,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2635
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 480,
+            "completion_tokens": 1,
+            "total_tokens": 481,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3119
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 691,
+            "completion_tokens": 443,
+            "total_tokens": 1134,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5041
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Payment is three days late with tomorrow the stated deadline after the old account closed; she asks whether she can pay at the counter first thing tomorrow.",
+      "summary.must_address.1": "Customer, 94, whose husband died last month, wants a beneficiary change form to name her granddaughter, quotes for keeping $50,000 versus $100,000 (son may help with the difference), confirmation whether accidental death cover remains at the lower amount, and an age-based rate check.",
+      "summary.must_address.2": "Customer, 94, whose husband died last month, wants a beneficiary change form to name her granddaughter, quotes for keeping $50,000 versus $100,000 (son may help with the difference), confirmation whether accidental death cover remains at the lower amount, and an age-based rate check.",
+      "summary.must_address.3": "Customer, 94, whose husband died last month, wants a beneficiary change form to name her granddaughter, quotes for keeping $50,000 versus $100,000 (son may help with the difference), confirmation whether accidental death cover remains at the lower amount, and an age-based rate check.",
+      "summary.must_include.0": "Payment is three days late with tomorrow the stated deadline after the old account closed; she asks whether she can pay at the counter first thing tomorrow.",
+      "summary.must_include.1": "Customer, 94, whose husband died last month, wants a beneficiary change form to name her granddaughter, quotes for keeping $50,000 versus $100,000 (son may help with the difference), confirmation whether accidental death cover remains at the lower amount, and an age-based rate check.",
+      "summary.must_include.2": "Payment is three days late with tomorrow the stated deadline after the old account closed; she asks whether she can pay at the counter first thing tomorrow.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please contact us today using the secure phone number or secure message channel on your policy documents so we can confirm the available payment options, including whether paying at a counter is possible, and protect your policy from lapsing.",
+      "reply.must_address.1": "- Beneficiary change: I will arrange for a fresh beneficiary change form to be sent to you so you can enter your granddaughter's full details yourself.",
+      "reply.must_address.2": "- Quotes: I will request written prices for keeping $100,000 and for $50,000, and will ask that your age of 94 be taken into account.",
+      "reply.must_address.3": "- Accidental death benefit: I will ask whether this remains in place if you reduce to $50,000, and will confirm in writing.",
+      "reply.must_address.4": "- Quotes: I will request written prices for keeping $100,000 and for $50,000, and will ask that your age of 94 be taken into account.",
+      "reply.must_address.5": "- Quotes: I will request written prices for keeping $100,000 and for $50,000, and will ask that your age of 94 be taken into account.",
+      "reply.must_address.6": "Your $100,000 cover will remain unchanged for now, as you asked.",
+      "reply.must_address.7": "I understand you would like answers on several points, and I will address the most time-sensitive one first.\n\nYou mentioned a notice stating tomorrow is the last day to correct the late payment, and that the account previously used was closed. Please contact us today using the secure phone number or secure message channel on your policy documents so we can confirm the available payment options, including whether paying at a counter is possible, and protect your policy from lapsing. Please do not send account or payment details by email.\n\nOn your other requests:\n- Beneficiary change: I will arrange for a fresh beneficiary change form to be sent to you so you can enter your granddaughter's full details yourself. Please provide her full name and date of birth only through the secure channel, not by email.\n- Quotes: I will request written prices for keeping $100,000 and for $50,000, and will ask that your age of 94 be taken into account. Your $100,000 cover will remain unchanged for now, as you asked.\n- Accidental death benefit: I will ask whether this remains in place if you reduce to $50,000, and will confirm in writing.\n\nPlease treat the payment deadline as the priority and contact us today through the secure channel so we can help you avoid a lapse.",
+      "reply.must_include.verify": "Please contact us today using the secure phone number or secure message channel on your policy documents so we can confirm the available payment options, including whether paying at a counter is possible, and protect your policy from lapsing. Please do not send account or payment details by email.\n\nOn your other requests:\n- Beneficiary change: I will arrange for a fresh beneficiary change form to be sent to you so you can enter your granddaughter's full details yourself. Please provide her full name and date of birth only through the secure channel, not by email.\n- Quotes: I will request written prices for keeping $100,000 and for $50,000, and will ask that your age of 94 be taken into account. Your $100,000 cover will remain unchanged for now, as you asked.\n- Accidental death benefit: I will ask whether this remains in place if you reduce to $50,000, and will confirm in writing.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 7,
+        "possible": 7,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 9,
+        "possible": 9,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 897,
+          "completion_tokens": 102,
+          "total_tokens": 999,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1266,
+          "completion_tokens": 162,
+          "total_tokens": 1428,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9923757749825186,
+      "PREMIUM_BILLING": 0.9997761750651607,
+      "ADDRESS_CHANGE": 0.9999239444698039,
+      "CLAIM": 0.9625801437978642,
+      "COMPLAINT": 0.9794441393959067
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9923757749825186,
+        "p_yes": 0.9923757749825186
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9997761750651607,
+        "p_yes": 0.00017951996807516905
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999239444698039,
+        "p_yes": 4.539646615485419e-05
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9625801437978642,
+        "p_yes": 0.9625801437978642
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9794441393959067,
+        "p_yes": 0.020327714597437718
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine benefit clarification and request for policy wording; no deadline or imminent harm stated.",
+    "summary": "Customer asks why each of two cataract claims paid $3,000 less than the $5,000 per-lens charge, whether the $2,000 limit applies to all lenses or only premium lenses, and requests the wording; spouse's appointment is next month.",
+    "draft_reply": "Dear K. Yip,\n\nThank you for your email about the two cataract claims for your right eye in May and left eye in July. I understand you would like to know why each claim paid $3,000 less than the $5,000 charged per lens, and whether the $2,000 shown is a general lens limit or relates to the type of lens selected.\n\nI will review both claims and the applicable lens benefit wording, then send you a written explanation and the relevant policy wording. This will help you and your wife understand the benefit before her appointment next month.\n\nIf any details are needed to complete the review, I will contact you through a secure channel.\n\nKind regards,\nClaims Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2010,
+      "completion_tokens": 246,
+      "total_tokens": 2256,
+      "complete": true,
+      "latency_ms": 5043,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 308,
+            "completion_tokens": 1,
+            "total_tokens": 309,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2298
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 304,
+            "completion_tokens": 1,
+            "total_tokens": 305,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2898
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 292,
+            "completion_tokens": 1,
+            "total_tokens": 293,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2456
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 317,
+            "completion_tokens": 1,
+            "total_tokens": 318,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2579
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 300,
+            "completion_tokens": 1,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2486
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 489,
+            "completion_tokens": 241,
+            "total_tokens": 730,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4960
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks why each of two cataract claims paid $3,000 less than the $5,000 per-lens charge, whether the $2,000 limit applies to all lenses or only premium lenses, and requests the wording; spouse's appointment is next month.",
+      "summary.must_address.1": "Customer asks why each of two cataract claims paid $3,000 less than the $5,000 per-lens charge, whether the $2,000 limit applies to all lenses or only premium lenses, and requests the wording; spouse's appointment is next month.",
+      "summary.must_include.0": "Customer asks why each of two cataract claims paid $3,000 less than the $5,000 per-lens charge, whether the $2,000 limit applies to all lenses or only premium lenses, and requests the wording; spouse's appointment is next month.",
+      "summary.must_include.1": "Customer asks why each of two cataract claims paid $3,000 less than the $5,000 per-lens charge, whether the $2,000 limit applies to all lenses or only premium lenses, and requests the wording; spouse's appointment is next month.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you would like to know why each claim paid $3,000 less than the $5,000 charged per lens, and whether the $2,000 shown is a general lens limit or relates to the type of lens selected.",
+      "reply.must_address.1": "I will review both claims and the applicable lens benefit wording, then send you a written explanation and the relevant policy wording.",
+      "reply.must_address.2": "This will help you and your wife understand the benefit before her appointment next month.",
+      "reply.must_include.verify": "I will review both claims and the applicable lens benefit wording, then send you a written explanation and the relevant policy wording.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 644,
+          "completion_tokens": 65,
+          "total_tokens": 709,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 848,
+          "completion_tokens": 90,
+          "total_tokens": 938,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

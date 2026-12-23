@@ -1,0 +1,209 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9998033433511908,
+      "PREMIUM_BILLING": 0.9706592408406535,
+      "ADDRESS_CHANGE": 0.9975239700644339,
+      "CLAIM": 0.9975214791418066,
+      "COMPLAINT": 0.9525586793842276
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9998033433511908,
+        "p_yes": 0.9998033433511908
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9706592408406535,
+        "p_yes": 0.9706592408406535
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9975239700644339,
+        "p_yes": 0.0024726147713712327
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9975214791418066,
+        "p_yes": 0.0024726088762052558
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9525586793842276,
+        "p_yes": 0.047425105684955275
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine request to add a newborn to a life policy; no urgent deadline or risk indicated.",
+    "summary": "Customer asks whether they can add their newborn daughter to their life policy now or must wait until her name is registered.",
+    "draft_reply": "Congratulations on your new arrival!\n\nThank you for reaching out. We can help you with the process for adding your daughter to your life policy. Please contact our support team through your secure online account or by phone, and we will guide you through the next steps and any documentation required.\n\nKind regards,\nMyPace Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1335,
+      "completion_tokens": 146,
+      "total_tokens": 1481,
+      "complete": true,
+      "latency_ms": 4123,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 176,
+            "completion_tokens": 1,
+            "total_tokens": 177,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2658
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 172,
+            "completion_tokens": 1,
+            "total_tokens": 173,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3723
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 160,
+            "completion_tokens": 1,
+            "total_tokens": 161,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3331
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 185,
+            "completion_tokens": 1,
+            "total_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2900
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 168,
+            "completion_tokens": 1,
+            "total_tokens": 169,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3267
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 474,
+            "completion_tokens": 141,
+            "total_tokens": 615,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4075
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks whether they can add their newborn daughter to their life policy now or must wait until her name is registered.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_include.verify": "Please contact our support team through your secure online account or by phone, and we will guide you through the next steps and any documentation required.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 1,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 50.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 423,
+          "completion_tokens": 27,
+          "total_tokens": 450,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 594,
+          "completion_tokens": 64,
+          "total_tokens": 658,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

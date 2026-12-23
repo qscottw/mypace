@@ -1,0 +1,217 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9942799806120008,
+      "PREMIUM_BILLING": 0.9941739435894321,
+      "ADDRESS_CHANGE": 0.9999896287910207,
+      "CLAIM": 0.5651956412914882,
+      "COMPLAINT": 0.9998875856361146
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9942799806120008,
+        "token_probability": 0.9942799806120008
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0052169481914949465,
+        "token_probability": 0.9941739435894321
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 3.0589911147560753e-07,
+        "token_probability": 0.9999896287910207
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.43465513211519446,
+        "token_probability": 0.5651956412914882
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9998875856361146,
+        "token_probability": 0.9998875856361146
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for your email. I understand you want both plans left in force while we look into what you asked about at the time and how the two plans came to be arranged as they are. I also note your question about whether the extra monthly cost of replacing the cover can be included in your complaint.\n\nI am not able to confirm any outcome or timescale here. Your request to keep both plans running will be passed to the team handling your complaint, and you will not need to discuss cancellation with your husband before that is noted.\n\nTo protect your details, please send any policy or verification information through our secure channel rather than by email.\n\nKind regards,\nCustomer Support",
+    "priority": "URGENT",
+    "priority_reason": "Customer asks to keep both life plans running during a complaint about accidental-death-only cover, with risk of cover lapse if cancelled.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks that both life plans stay in force while the complaint is investigated, and wants to know how the plans ended up covering accidental death only. Customer also asks whether the extra monthly cost of replacing cover can be included in the complaint.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 3044,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 444,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 445
+          }
+        },
+        {
+          "latency_ms": 2636,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 440,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 441
+          }
+        },
+        {
+          "latency_ms": 2166,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 428,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 429
+          }
+        },
+        {
+          "latency_ms": 2223,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 453,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 454
+          }
+        },
+        {
+          "latency_ms": 2219,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 436,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 437
+          }
+        },
+        {
+          "latency_ms": 4126,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 240,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 647,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 887
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 245,
+      "latency_ms": 4162,
+      "prompt_tokens": 2848,
+      "total_tokens": 3093
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "",
+      "summary.must_address.1": "Customer asks that both life plans stay in force while the complaint is investigated, and wants to know how the plans ended up covering accidental death only.",
+      "summary.must_address.2": "Customer also asks whether the extra monthly cost of replacing cover can be included in the complaint.",
+      "summary.must_address.3": "Customer asks that both life plans stay in force while the complaint is investigated, and wants to know how the plans ended up covering accidental death only.",
+      "summary.must_include.0": "Customer asks that both life plans stay in force while the complaint is investigated, and wants to know how the plans ended up covering accidental death only.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "I understand you want both plans left in force while we look into what you asked about at the time and how the two plans came to be arranged as they are.",
+      "reply.must_address.2": "I also note your question about whether the extra monthly cost of replacing the cover can be included in your complaint.",
+      "reply.must_address.3": "I understand you want both plans left in force while we look into what you asked about at the time and how the two plans came to be arranged as they are. I also note your question about whether the extra monthly cost of replacing the cover can be included in your complaint.\n\nI am not able to confirm any outcome or timescale here. Your request to keep both plans running will be passed to the team handling your complaint, and you will not need to discuss cancellation with your husband before that is noted.",
+      "reply.must_address.4": "I understand you want both plans left in force while we look into what you asked about at the time and how the two plans came to be arranged as they are.",
+      "reply.must_include.verify": "I am not able to confirm any outcome or timescale here. Your request to keep both plans running will be passed to the team handling your complaint, and you will not need to discuss cancellation with your husband before that is noted.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 80.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 83.33333333333333
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 781,
+          "completion_tokens": 74,
+          "total_tokens": 855,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1004,
+          "completion_tokens": 118,
+          "total_tokens": 1122,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

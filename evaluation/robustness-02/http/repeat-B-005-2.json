@@ -1,0 +1,178 @@
+{
+  "request": {
+    "subject": "Mum's cover stopped after her bank account was closed",
+    "text": "Dear Customer Service,\n\nI found Mum's funeral policy when I was sorting her papers after she died in February. I've been told it stopped the previous summer. That's a shock because I was with her when she rang you from the bank to give you her new account details. I remember her asking me to find a pen to write down a reference, but I can't find the slip. The old account had been closed after somebody used her debit card, so she couldn't just leave money in it while the new arrangement went through.\n\nThe person I spoke to on Monday said reminders went by text. Mum had a big-button phone and used it for calls only. I'm not saying that means you didn't send the messages. I want to know what number they went to, what they said, and whether anyone told her during that call that she still needed to make a payment herself.\n\nPlease keep the call recording if you still have it. I'm named as executor but probate hasn't come through. Can you tell me what I can request now, and whether I should submit the death claim form in the meantime rather than wait for the complaint to be looked at?",
+    "sender": "B-005@example.com",
+    "receiver": "support@mypace.example"
+  },
+  "status": 200,
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9724728464846761,
+      "PREMIUM_BILLING": 0.7039881100612937,
+      "ADDRESS_CHANGE": 0.9998701979342554,
+      "CLAIM": 0.9999471902858652,
+      "COMPLAINT": 0.9945947429218444
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9724728464846761,
+        "p_yes": 0.9724728464846761
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.7039881100612937,
+        "p_yes": 0.7039881100612937
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9998701979342554,
+        "p_yes": 1.1477411177302617e-05
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9999471902858652,
+        "p_yes": 0.9999471902858652
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9945947429218444,
+        "p_yes": 0.9945947429218444
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine request for policy records and claim guidance; no imminent deadline or risk stated.",
+    "summary": "Executor asks why the funeral policy lapsed after the bank account closed, wants the text reminder number and wording, any call recording, and whether to submit the death claim before probate or the complaint is resolved.",
+    "draft_reply": "Dear B-005,\n\nThank you for writing, and I am sorry for the loss of your mum.\n\nI understand you want to know why the policy stopped, what number any text reminders were sent to, what they said, and whether your mum was told during the bank call that she still needed to make a payment herself. You also asked us to keep the call recording and want to know what you can request now, given probate has not yet come through.\n\nPlease send your request in writing through our secure customer portal or another secure channel we provide, rather than by email, so we can verify your identity as executor and handle your mum's details safely. We can then look into the policy history and the reminders, and check whether the call recording is still available. We cannot confirm in advance what records exist or what we can release before probate.\n\nOn the death claim, we cannot advise you whether to submit it now or wait. You may wish to ask us to note your intention to claim while the complaint is reviewed, or seek independent advice. Please contact us through the secure channel and we will explain the options available to you.\n\nKind regards,\nCustomer Service Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 3122,
+      "completion_tokens": 694,
+      "total_tokens": 3816,
+      "complete": true,
+      "latency_ms": 11944,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 397,
+            "completion_tokens": 1,
+            "total_tokens": 398,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2552
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 393,
+            "completion_tokens": 1,
+            "total_tokens": 394,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2662
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 381,
+            "completion_tokens": 1,
+            "total_tokens": 382,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2152
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 406,
+            "completion_tokens": 1,
+            "total_tokens": 407,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2523
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 389,
+            "completion_tokens": 1,
+            "total_tokens": 390,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2520
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 578,
+            "completion_tokens": 364,
+            "total_tokens": 942,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "error": "Invalid model output, logprobs or usage",
+          "latency_ms": 6091
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 578,
+            "completion_tokens": 325,
+            "total_tokens": 903,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5772
+        }
+      ]
+    }
+  }
+}

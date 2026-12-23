@@ -1,0 +1,205 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9986542463766194,
+      "PREMIUM_BILLING": 0.9993572831092331,
+      "ADDRESS_CHANGE": 0.9999964237338475,
+      "CLAIM": 0.9999974966110088,
+      "COMPLAINT": 0.999997377402439
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9986542463766194,
+        "p_yes": 0.9986542463766194
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9993572831092331,
+        "p_yes": 0.9993572831092331
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999964237338475,
+        "p_yes": 1.3709538566001813e-06
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999974966110088,
+        "p_yes": 1.3709551640442868e-06
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.999997377402439,
+        "p_yes": 9.044318202358842e-08
+      }
+    },
+    "priority": "LOW",
+    "priority_reason": "This is a general payment question with no stated deadline.",
+    "summary": "The customer wants to know whether their company can pay the premiums on their personal life insurance policy.",
+    "draft_reply": "Hello,\n\nYour company may be able to pay the premiums on your personal policy. Before setting up payments, please contact policy support through a secure channel to confirm whether your policy allows company payments and, if so, how to arrange them. Your company’s accountant can advise on any tax implications.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1100,
+      "completion_tokens": 137,
+      "total_tokens": 1237,
+      "complete": true,
+      "latency_ms": 5450,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 157,
+            "completion_tokens": 1,
+            "total_tokens": 158,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2109
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 153,
+            "completion_tokens": 1,
+            "total_tokens": 154,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2854
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 141,
+            "completion_tokens": 1,
+            "total_tokens": 142,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2204
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 166,
+            "completion_tokens": 1,
+            "total_tokens": 167,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2441
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 149,
+            "completion_tokens": 1,
+            "total_tokens": 150,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2205
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 334,
+            "completion_tokens": 132,
+            "total_tokens": 466,
+            "input_tokens": 334,
+            "output_tokens": 132
+          },
+          "latency_ms": 5406
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer wants to know whether their company can pay the premiums on their personal life insurance policy.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Your company may be able to pay the premiums on your personal policy.",
+      "reply.must_include.verify": "Before setting up payments, please contact policy support through a secure channel to confirm whether your policy allows company payments and, if so, how to arrange them.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 399,
+          "completion_tokens": 27,
+          "total_tokens": 426,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 576,
+          "completion_tokens": 66,
+          "total_tokens": 642,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

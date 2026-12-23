@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9686782376872,
+      "PREMIUM_BILLING": 0.9997462630059284,
+      "ADDRESS_CHANGE": 0.999113857700602,
+      "CLAIM": 0.9998849630244465,
+      "COMPLAINT": 0.9733885526584142
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9686782376872,
+        "p_yes": 0.02925153704130639
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9997462630059284,
+        "p_yes": 7.483284408072901e-05
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.999113857700602,
+        "p_yes": 0.0006261710902392772
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9998849630244465,
+        "p_yes": 0.9998849630244465
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9733885526584142,
+        "p_yes": 0.025939929523119284
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "May disputes a declined life insurance claim and requests a review, but gives no deadline or evidence of imminent harm or loss.",
+    "summary": "May asks the original decision-maker to review the 2012 scan report and a non-treating kidney specialist’s opinion that the findings might have been simple cysts, explain what would have changed in 2018, and provide the exact wording of any application question her husband is believed to have answered incorrectly. The report was printed last week; it recommends a follow-up scan, but May does not know whether it happened, and her husband died of a brain haemorrhage in 2020.",
+    "draft_reply": "Dear May,\n\nI’m sorry for your loss. Thank you for clarifying that the scan took place in 2012 and that the date on the report is the recent print date. I understand that you don’t know whether your husband had the recommended follow-up scan.\n\nThe next step is to ask the person who made the claim decision to review the original report, its translation and the kidney specialist’s opinion. We can ask them to explain what, if anything, would have been different when your husband applied in 2018 if the insurer had had the report, and to provide the exact wording of any application question they believe he answered incorrectly.\n\nIf any documents need to be resent or any details verified, we’ll guide you to a secure channel rather than asking you to send sensitive information by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2797,
+      "completion_tokens": 337,
+      "total_tokens": 3134,
+      "complete": true,
+      "latency_ms": 7964,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 441,
+            "completion_tokens": 1,
+            "total_tokens": 442,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2343
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 437,
+            "completion_tokens": 1,
+            "total_tokens": 438,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2191
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 425,
+            "completion_tokens": 1,
+            "total_tokens": 426,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2848
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 450,
+            "completion_tokens": 1,
+            "total_tokens": 451,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2273
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 433,
+            "completion_tokens": 1,
+            "total_tokens": 434,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1949
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 611,
+            "completion_tokens": 332,
+            "total_tokens": 943,
+            "input_tokens": 611,
+            "output_tokens": 332
+          },
+          "latency_ms": 7916
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "May asks the original decision-maker to review the 2012 scan report and a non-treating kidney specialist’s opinion that the findings might have been simple cysts, explain what would have changed in 2018, and provide the exact wording of any application question her husband is believed to have answered incorrectly.",
+      "summary.must_address.1": "May asks the original decision-maker to review the 2012 scan report and a non-treating kidney specialist’s opinion that the findings might have been simple cysts, explain what would have changed in 2018, and provide the exact wording of any application question her husband is believed to have answered incorrectly.",
+      "summary.must_address.2": "May asks the original decision-maker to review the 2012 scan report and a non-treating kidney specialist’s opinion that the findings might have been simple cysts, explain what would have changed in 2018, and provide the exact wording of any application question her husband is believed to have answered incorrectly.",
+      "summary.must_include.0": "May asks the original decision-maker to review the 2012 scan report and a non-treating kidney specialist’s opinion that the findings might have been simple cysts, explain what would have changed in 2018, and provide the exact wording of any application question her husband is believed to have answered incorrectly.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "The next step is to ask the person who made the claim decision to review the original report, its translation and the kidney specialist’s opinion.",
+      "reply.must_address.1": "We can ask them to explain what, if anything, would have been different when your husband applied in 2018 if the insurer had had the report, and to provide the exact wording of any application question they believe he answered incorrectly.",
+      "reply.must_address.2": "We can ask them to explain what, if anything, would have been different when your husband applied in 2018 if the insurer had had the report, and to provide the exact wording of any application question they believe he answered incorrectly.",
+      "reply.must_include.0": "Thank you for clarifying that the scan took place in 2012 and that the date on the report is the recent print date.",
+      "reply.must_include.1": "The next step is to ask the person who made the claim decision to review the original report, its translation and the kidney specialist’s opinion.",
+      "reply.must_include.verify": "The next step is to ask the person who made the claim decision to review the original report, its translation and the kidney specialist’s opinion. We can ask them to explain what, if anything, would have been different when your husband applied in 2018 if the insurer had had the report, and to provide the exact wording of any application question they believe he answered incorrectly.\n\nIf any documents need to be resent or any details verified, we’ll guide you to a secure channel rather than asking you to send sensitive information by email.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 834,
+          "completion_tokens": 64,
+          "total_tokens": 898,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1067,
+          "completion_tokens": 122,
+          "total_tokens": 1189,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

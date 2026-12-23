@@ -1,0 +1,204 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9967909453624452,
+      "PREMIUM_BILLING": 0.9999991655356624,
+      "ADDRESS_CHANGE": 0.9999996423721385,
+      "CLAIM": 0.9999889135356814,
+      "COMPLAINT": 0.9999992847447557
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9967909453624452,
+        "p_yes": 0.9967909453624452
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999991655356624,
+        "p_yes": 2.6995759288455584e-07
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999996423721385,
+        "p_yes": 1.0467381829779195e-08
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999889135356814,
+        "p_yes": 1.0129977669573009e-05
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9999992847447557,
+        "p_yes": 7.827264730652633e-08
+      }
+    },
+    "priority": "LOW",
+    "priority_reason": "The customer asks which plan sections to read and gives no treatment deadline.",
+    "summary": "The customer asks which part of the family plan applies to wisdom tooth removal. Their dad points to dental benefits, while the dentist says hospital benefits may be relevant if the customer is put under.",
+    "draft_reply": "Hi,\n\nThose answers may refer to different charges. Start with the dental or oral surgery section for the extraction itself. If you’ll be put under, also look for anaesthesia benefits and, if the procedure will be in hospital, hospital or day surgery benefits.\n\nAsk your dentist where the procedure is planned and which charges to expect. You can then contact the insurer through a secure member channel to check which benefits apply to each charge before treatment.\n\nBest regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1213,
+      "completion_tokens": 191,
+      "total_tokens": 1404,
+      "complete": true,
+      "latency_ms": 6510,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 176,
+            "completion_tokens": 1,
+            "total_tokens": 177,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3406
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 172,
+            "completion_tokens": 1,
+            "total_tokens": 173,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2017
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 160,
+            "completion_tokens": 1,
+            "total_tokens": 161,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2088
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 185,
+            "completion_tokens": 1,
+            "total_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2138
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 168,
+            "completion_tokens": 1,
+            "total_tokens": 169,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2555
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 352,
+            "completion_tokens": 186,
+            "total_tokens": 538,
+            "input_tokens": 352,
+            "output_tokens": 186
+          },
+          "latency_ms": 6458
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks which part of the family plan applies to wisdom tooth removal. Their dad points to dental benefits, while the dentist says hospital benefits may be relevant if the customer is put under.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Start with the dental or oral surgery section for the extraction itself. If you’ll be put under, also look for anaesthesia benefits and, if the procedure will be in hospital, hospital or day surgery benefits.",
+      "reply.must_include.verify": "Ask your dentist where the procedure is planned and which charges to expect. You can then contact the insurer through a secure member channel to check which benefits apply to each charge before treatment.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 446,
+          "completion_tokens": 30,
+          "total_tokens": 476,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 638,
+          "completion_tokens": 72,
+          "total_tokens": 710,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

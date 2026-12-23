@@ -1,0 +1,220 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.499674633793993,
+      "PREMIUM_BILLING": 0.9989241956930406,
+      "ADDRESS_CHANGE": 0.9999846220016563,
+      "CLAIM": 0.9995627999243077,
+      "COMPLAINT": 0.9999897481065511
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.499674633793993,
+        "token_probability": 0.499674633793993
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0010321851953743557,
+        "token_probability": 0.9989241956930406
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 8.939639814564699e-06,
+        "token_probability": 0.9999846220016563
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.9995627999243077,
+        "token_probability": 0.9995627999243077
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9999897481065511,
+        "token_probability": 0.9999897481065511
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for your email, and I am sorry for your loss. I understand you want to establish whether your mother was told her payments had stopped and given a chance to put things right, and that you wish to complain about the lack of warning.\n\nTo review the refused claim and check what notices were sent, when and to which address, we will need to confirm your authority to act for the estate. Please send us a copy of the grant of probate or letters of administration, or tell us if you are acting under another arrangement, so we can advise on the next steps. Please do not send sensitive documents by email; we can arrange a secure way for you to provide them.\n\nOnce your authority is confirmed, we can look into the claim decision and the notices on record and respond to your complaint. Please also let us know the claim reference if you have it.\n\nKind regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Routine complaint and records request from an executor; no stated deadline or imminent harm.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Executor asks to complain about lack of warning before a refused claim, and requests review of the refusal plus copies of notices sent, with dates and addresses. Asks what is needed from them as executor.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2084,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 329,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 330
+          }
+        },
+        {
+          "latency_ms": 2231,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 325,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 326
+          }
+        },
+        {
+          "latency_ms": 2018,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 314
+          }
+        },
+        {
+          "latency_ms": 2089,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 339
+          }
+        },
+        {
+          "latency_ms": 2048,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 321,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 322
+          }
+        },
+        {
+          "latency_ms": 3913,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 270,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 532,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 802
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 275,
+      "latency_ms": 3960,
+      "prompt_tokens": 2158,
+      "total_tokens": 2433
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Executor asks to complain about lack of warning before a refused claim, and requests review of the refusal plus copies of notices sent, with dates and addresses.",
+      "summary.must_address.1": "Executor asks to complain about lack of warning before a refused claim, and requests review of the refusal plus copies of notices sent, with dates and addresses.",
+      "summary.must_address.2": "Executor asks to complain about lack of warning before a refused claim, and requests review of the refusal plus copies of notices sent, with dates and addresses.",
+      "summary.must_address.3": "Asks what is needed from them as executor.",
+      "summary.must_include.0": "",
+      "summary.must_include.1": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you want to establish whether your mother was told her payments had stopped and given a chance to put things right, and that you wish to complain about the lack of warning.",
+      "reply.must_address.1": "To review the refused claim and check what notices were sent, when and to which address, we will need to confirm your authority to act for the estate. Please send us a copy of the grant of probate or letters of administration, or tell us if you are acting under another arrangement, so we can advise on the next steps. Please do not send sensitive documents by email; we can arrange a secure way for you to provide them.\n\nOnce your authority is confirmed, we can look into the claim decision and the notices on record and respond to your complaint.",
+      "reply.must_address.2": "To review the refused claim and check what notices were sent, when and to which address, we will need to confirm your authority to act for the estate. Please send us a copy of the grant of probate or letters of administration, or tell us if you are acting under another arrangement, so we can advise on the next steps. Please do not send sensitive documents by email; we can arrange a secure way for you to provide them.\n\nOnce your authority is confirmed, we can look into the claim decision and the notices on record and respond to your complaint.",
+      "reply.must_address.3": "Please send us a copy of the grant of probate or letters of administration, or tell us if you are acting under another arrangement, so we can advise on the next steps.",
+      "reply.must_address.4": "To review the refused claim and check what notices were sent, when and to which address, we will need to confirm your authority to act for the estate.",
+      "reply.must_address.5": "To review the refused claim and check what notices were sent, when and to which address, we will need to confirm your authority to act for the estate.",
+      "reply.must_include.verify": "To review the refused claim and check what notices were sent, when and to which address, we will need to confirm your authority to act for the estate. Please send us a copy of the grant of probate or letters of administration, or tell us if you are acting under another arrangement, so we can advise on the next steps. Please do not send sensitive documents by email; we can arrange a secure way for you to provide them.\n\nOnce your authority is confirmed, we can look into the claim decision and the notices on record and respond to your complaint.",
+      "reply.must_include.authority": "To review the refused claim and check what notices were sent, when and to which address, we will need to confirm your authority to act for the estate. Please send us a copy of the grant of probate or letters of administration, or tell us if you are acting under another arrangement, so we can advise on the next steps.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 66.66666666666667
+      },
+      "reply": {
+        "hits": 8,
+        "possible": 8,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 663,
+          "completion_tokens": 85,
+          "total_tokens": 748,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 975,
+          "completion_tokens": 154,
+          "total_tokens": 1129,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

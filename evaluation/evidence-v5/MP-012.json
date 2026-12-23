@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9919482771761455,
+      "PREMIUM_BILLING": 0.9997151493804185,
+      "ADDRESS_CHANGE": 0.9998160004676917,
+      "CLAIM": 0.9999438555761572,
+      "COMPLAINT": 0.7678666835733474
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.00762447805353027,
+        "token_probability": 0.9919482771761455
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.00010887771909682127,
+        "token_probability": 0.9997151493804185
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 5.828387946853771e-05,
+        "token_probability": 0.9998160004676917
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.9999438555761572,
+        "token_probability": 0.9999438555761572
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.23152927977669896,
+        "token_probability": 0.7678666835733474
+      }
+    },
+    "draft_reply": "Dear May,\n\nThank you for sending the translated report and the specialist's opinion. I understand you want both documents passed to the person who assessed the claim, and that you would like to know what would have been done differently in 2018 if the report had been available, as well as how any question you believe was answered incorrectly was worded at the time.\n\nI will make sure your request and the documents are directed to the appropriate claims team for review. They will be able to consider the materials you have provided and respond to your questions about the 2018 assessment.\n\nIf we need any further information to progress this, we will contact you. Please do not send any sensitive personal or medical details by email; if verification is needed, we will direct you to a secure channel.\n\nYours sincerely,\n[Name]",
+    "priority": "NORMAL",
+    "priority_reason": "Routine request to forward documents and clarify claim decision; no imminent deadline or risk stated.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "May asks to forward a 2012 scan report and a kidney specialist's opinion to the claim assessor, and to explain what would have been done differently in 2018 and how any allegedly wrongly answered question was worded.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2622,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 441,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 442
+          }
+        },
+        {
+          "latency_ms": 2779,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 437,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 438
+          }
+        },
+        {
+          "latency_ms": 2387,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 425,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 426
+          }
+        },
+        {
+          "latency_ms": 1912,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 450,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "total_tokens": 451
+          }
+        },
+        {
+          "latency_ms": 2880,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 433,
+            "prompt_tokens_details": {
+              "cached_tokens": 384
+            },
+            "total_tokens": 434
+          }
+        },
+        {
+          "latency_ms": 5015,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 269,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 622,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 891
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 274,
+      "latency_ms": 5068,
+      "prompt_tokens": 2808,
+      "total_tokens": 3082
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "May asks to forward a 2012 scan report and a kidney specialist's opinion to the claim assessor, and to explain what would have been done differently in 2018 and how any allegedly wrongly answered question was worded.",
+      "summary.must_address.1": "May asks to forward a 2012 scan report and a kidney specialist's opinion to the claim assessor, and to explain what would have been done differently in 2018 and how any allegedly wrongly answered question was worded.",
+      "summary.must_address.2": "May asks to forward a 2012 scan report and a kidney specialist's opinion to the claim assessor, and to explain what would have been done differently in 2018 and how any allegedly wrongly answered question was worded.",
+      "summary.must_include.0": "May asks to forward a 2012 scan report and a kidney specialist's opinion to the claim assessor, and to explain what would have been done differently in 2018 and how any allegedly wrongly answered question was worded.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I will make sure your request and the documents are directed to the appropriate claims team for review.",
+      "reply.must_address.1": "They will be able to consider the materials you have provided and respond to your questions about the 2018 assessment.",
+      "reply.must_address.2": "They will be able to consider the materials you have provided and respond to your questions about the 2018 assessment.",
+      "reply.must_include.0": "",
+      "reply.must_include.1": "Thank you for sending the translated report and the specialist's opinion.",
+      "reply.must_include.verify": "I will make sure your request and the documents are directed to the appropriate claims team for review. They will be able to consider the materials you have provided and respond to your questions about the 2018 assessment.\n\nIf we need any further information to progress this, we will contact you.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 83.33333333333333
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 776,
+          "completion_tokens": 64,
+          "total_tokens": 840,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1061,
+          "completion_tokens": 120,
+          "total_tokens": 1181,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

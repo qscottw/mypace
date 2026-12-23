@@ -1,0 +1,204 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999330043825841,
+      "PREMIUM_BILLING": 0.9525551166390528,
+      "ADDRESS_CHANGE": 0.9999995231628418,
+      "CLAIM": 0.9999972581860064,
+      "COMPLAINT": 0.9998708963212145
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9999330043825841,
+        "p_yes": 5.829077227211084e-05
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9525551166390528,
+        "p_yes": 0.9525551166390528
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999995231628418,
+        "p_yes": 6.023573837886479e-08
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999972581860064,
+        "p_yes": 2.260320784525092e-06
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9998708963212145,
+        "p_yes": 0.0001233939165867535
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer requests payment confirmation and a receipt, with no deadline stated.",
+    "summary": "The customer asks for a receipt and confirmation that the HK$1,850 payment made by their assistant last week was received.",
+    "draft_reply": "Hello,\n\nThanks for checking on the HK$1,850 payment. I can’t confirm receipt by email. Please contact us through your usual secure service channel so our team can check whether the payment was received and help you obtain a receipt if it was. Please don’t send payment or banking details by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1160,
+      "completion_tokens": 150,
+      "total_tokens": 1310,
+      "complete": true,
+      "latency_ms": 4423,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 167,
+            "completion_tokens": 1,
+            "total_tokens": 168,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1764
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 163,
+            "completion_tokens": 1,
+            "total_tokens": 164,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1898
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 151,
+            "completion_tokens": 1,
+            "total_tokens": 152,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1926
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 176,
+            "completion_tokens": 1,
+            "total_tokens": 177,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1982
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 159,
+            "completion_tokens": 1,
+            "total_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2031
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 344,
+            "completion_tokens": 145,
+            "total_tokens": 489,
+            "input_tokens": 344,
+            "output_tokens": 145
+          },
+          "latency_ms": 4383
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks for a receipt and confirmation that the HK$1,850 payment made by their assistant last week was received.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Thanks for checking on the HK$1,850 payment. I can’t confirm receipt by email. Please contact us through your usual secure service channel so our team can check whether the payment was received and help you obtain a receipt if it was.",
+      "reply.must_include.verify": "Please contact us through your usual secure service channel so our team can check whether the payment was received and help you obtain a receipt if it was.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 419,
+          "completion_tokens": 27,
+          "total_tokens": 446,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 599,
+          "completion_tokens": 72,
+          "total_tokens": 671,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

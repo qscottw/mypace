@@ -1,6 +1,37 @@
-# MyPace enquiry review
+# MyPace Life · Enquiry triage and reply drafting
 
-Run in WSL from /home/scott/projects/mypace with Python 3.12 and uv.
+A customer service reviewer can inspect a synthetic email, compare the suggested labels with the reference, read the priority reason and summary, and accept, edit or discard a draft. The review is local. Sending email is outside the demo.
+
+## Start here
+
+After cloning the repository, open [Results.html](Results.html) in a browser. The report runs offline with embedded data. It includes the three write-ups, four model configurations, 200 predictions and 400 separate summary and draft judgments on 50 synthetic emails.
+
+| Review question | Where to look |
+|---|---|
+| How does the system work and what would I ship? | [Deliverable C · Design and recommendation](docs/Deliverable-C.md) |
+| Which configuration performed best? | [Deliverable B · Model selection](docs/Deliverable-B.md) |
+| How were the labels, calibration and writing scores measured? | [Deliverable A · Metrics](docs/Deliverable-A.md#v5-source-review) and the [frozen V5 emails](data/cases.json) |
+| What evidence supports each score? | Use **Case review** in Results.html. Select MP-009 to compare the payment advice, or MP-047 to check the missing size of the benefit cut. |
+| How reliable is the evaluator? | Read **Judge audit** in Results.html, the [five new email reviews](evaluation/robustness-02/http/review.md) and the [B-005 controlled experiments](evaluation/diagnostic-b005-20261222/review.md). |
+
+## Decision and saved results
+
+**Advance Flash + Sol to independent testing. Hold the CS pilot.** All four configurations detected the six urgent cases. Sol reduced false alerts from 14 to 5 compared with Flash alone. Its draft grounding (98%) and p95 latency (8.97 s) missed the provisional thresholds of 99% and 5.5 s. Each link below opens the metrics for a run. Its directory also contains the manifest and one JSON record per email.
+
+| Classifier + writer | Macro F1 | Urgent precision | Summary | Draft | Grounding | p95 | CNY / 1,000 | Fitness / 100 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Flash + Flash](evaluation/evidence-v5/metrics.json) | 86.81% | 30.00% | 92.68% | 92.53% | 94% | 5.36 s | 5.58 | 87.99 |
+| [Pro + Pro](evaluation/pro-v5/metrics.json) | 82.58% | 46.15% | 87.92% | 84.69% | 88% | 7.21 s | 17.95 | 81.20 |
+| [Flash + Sol](evaluation/sol-v5/metrics.json) | 86.48% | 54.55% | 98.50% | 97.00% | 98% | 8.97 s | 5.13 | 90.66 |
+| [Flash + Astra](evaluation/astra-v5/metrics.json) | 85.80% | 37.50% | 97.77% | 98.83% | 100% | 11.39 s | 10.42 | 86.93 |
+
+Flash and Pro are DeepSeek V4 models. Both GPT-6.2 endpoints omitted classification log probabilities, so Sol and Astra handled priority, summary and reply with Flash providing the five classification decisions. The hybrid runs used isolated services with a separate writer endpoint. The included live service defaults to Flash on 4sapi. All four saved configurations can be rescored locally.
+
+These are development results. Pro judged every summary and draft, including its own. Grounding is the percentage of drafts with no unsupported claim flagged by the judge. Manual review found missed errors even at full marks.
+
+## Run the inbox
+
+From the extracted project root in WSL or Linux, use Python 3.12 and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync --locked
@@ -56,13 +87,31 @@ uv run python evaluate.py --out evaluation/run-002
 Use a new directory each time. Live evaluation calls the current triage handler directly,
 then judges only the two written outputs. It never sends the rubric to the candidate.
 Use --saved with a new --out directory to rejudge web/results.json. Both modes incur
-provider costs. For a local replay of the recorded results without provider calls:
+provider costs. To recompute the four V5 comparisons without provider calls, run each command individually. Each writes metrics.json in the corresponding folder. Exit code 1 is expected for all four recorded runs because at least one threshold was missed.
 
 ```sh
-uv run python metrics.py evaluation/baseline
+uv run python metrics.py evaluation/evidence-v5
+uv run python metrics.py evaluation/pro-v5
+uv run python metrics.py evaluation/sol-v5
+uv run python metrics.py evaluation/astra-v5
 ```
 
-To rerun the seven judge controls with the provider, use `uv run python judge_checks.py`.
-The command replaces evaluation/judge-checks.json. The frozen V3 references live in
-data/cases.json. Its normalized SHA-256 is checked in evaluate.py. Changes require a
-new benchmark revision. Keep web/cases.json free of reference notes.
+The active [V5 dataset](data/cases.json) and [global rules](data/system-constraints.json)
+are frozen by normalized SHA-256. The harness selects the reference version recorded
+in each run. The original baseline uses data/cases.v3.json and
+evaluation/evidence-v4 uses data/cases.v4.json. Run `uv run python judge_checks.py`
+for nine live controls (replaces evaluation/judge-checks-v5.json).
+
+For V5 each criterion was written directly from the email subject and body. The
+historical V4 proposal generator in annotate.py is excluded from V5 annotation.
+For subsequent revisions, write short individual checks, attach exact source spans,
+select applicable global rules, and freeze a new version before opening candidate
+answers. Keep reference notes out of the web inbox.
+
+### Reviewing saved scores
+
+In the inbox, select Summary or Draft reply under Rubrics & LLM judge. Expand a
+criterion for its original email evidence or global rule and the judge's citation.
+These views show the frozen V5 output even after a fresh analysis or draft edit.
+Use `uv run python export_review.py` to regenerate web/judgments.json from the
+recorded V5 evaluation. No model calls are made during export or display.

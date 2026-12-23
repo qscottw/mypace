@@ -1,0 +1,233 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.8803252675420802,
+      "PREMIUM_BILLING": 0.9997034668909904,
+      "ADDRESS_CHANGE": 0.9999935627395471,
+      "CLAIM": 0.9999802112591024,
+      "COMPLAINT": 0.591612924688907
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.8803252675420802,
+        "p_yes": 0.8803252675420802
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9997034668909904,
+        "p_yes": 0.0002611808323259094
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999935627395471,
+        "p_yes": 1.994720384242016e-06
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9999802112591024,
+        "p_yes": 0.9999802112591024
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.591612924688907,
+        "p_yes": 0.591612924688907
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine claim review request with no stated deadline; customer asks to send documents next week.",
+    "summary": "Customer asks why the same toric lens was reimbursed up to $8,000 for the January left-eye claim but only $3,000 for the right-eye claim done at a private hospital, and which documents are needed for a review.",
+    "draft_reply": "Dear Customer,\n\nThank you for your email, and I am sorry for the worry this difference in allowances has caused, especially after opening the second statement late.\n\nWe can review the second claim. To help us check whether the difference relates to the hospital, the billing description or a limit already used, please send the implant sticker and an itemised bill for the right-eye procedure. If the hospital charges for duplicate documents, please confirm the cost before ordering so you can decide what to obtain.\n\nYou may send the documents next week. Please use our secure channel for any personal or medical information rather than email.\n\nKind regards,\nClaims Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2864,
+      "completion_tokens": 467,
+      "total_tokens": 3331,
+      "complete": true,
+      "latency_ms": 9226,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 357,
+            "completion_tokens": 1,
+            "total_tokens": 358,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2973
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 353,
+            "completion_tokens": 1,
+            "total_tokens": 354,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3042
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 341,
+            "completion_tokens": 1,
+            "total_tokens": 342,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2384
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 366,
+            "completion_tokens": 1,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2924
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 1,
+            "total_tokens": 350,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2798
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 538,
+            "completion_tokens": 241,
+            "total_tokens": 779,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "error": "Invalid model output, logprobs or usage",
+          "latency_ms": 5148
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 560,
+            "completion_tokens": 221,
+            "total_tokens": 781,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3849
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks why the same toric lens was reimbursed up to $8,000 for the January left-eye claim but only $3,000 for the right-eye claim done at a private hospital, and which documents are needed for a review.",
+      "summary.must_address.1": "Customer asks why the same toric lens was reimbursed up to $8,000 for the January left-eye claim but only $3,000 for the right-eye claim done at a private hospital, and which documents are needed for a review.",
+      "summary.must_address.2": "",
+      "summary.must_include.0": "Customer asks why the same toric lens was reimbursed up to $8,000 for the January left-eye claim but only $3,000 for the right-eye claim done at a private hospital, and which documents are needed for a review.",
+      "summary.must_include.1": "Customer asks why the same toric lens was reimbursed up to $8,000 for the January left-eye claim but only $3,000 for the right-eye claim done at a private hospital, and which documents are needed for a review.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "To help us check whether the difference relates to the hospital, the billing description or a limit already used, please send the implant sticker and an itemised bill for the right-eye procedure.",
+      "reply.must_address.1": "To help us check whether the difference relates to the hospital, the billing description or a limit already used, please send the implant sticker and an itemised bill for the right-eye procedure. If the hospital charges for duplicate documents, please confirm the cost before ordering so you can decide what to obtain.",
+      "reply.must_address.2": "We can review the second claim. To help us check whether the difference relates to the hospital, the billing description or a limit already used, please send the implant sticker and an itemised bill for the right-eye procedure. If the hospital charges for duplicate documents, please confirm the cost before ordering so you can decide what to obtain.\n\nYou may send the documents next week.",
+      "reply.must_include.verify": "We can review the second claim. To help us check whether the difference relates to the hospital, the billing description or a limit already used, please send the implant sticker and an itemised bill for the right-eye procedure.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 80.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 697,
+          "completion_tokens": 75,
+          "total_tokens": 772,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 883,
+          "completion_tokens": 99,
+          "total_tokens": 982,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

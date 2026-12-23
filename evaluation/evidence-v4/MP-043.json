@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9995726942657923,
+      "PREMIUM_BILLING": 0.9979928568929538,
+      "ADDRESS_CHANGE": 0.9988121986914886,
+      "CLAIM": 0.999991059383269,
+      "COMPLAINT": 0.9913346166154611
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.00037996640276423193,
+        "token_probability": 0.9995726942657923
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9979928568929538,
+        "token_probability": 0.9979928568929538
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "p_yes": 0.9988121986914886,
+        "token_probability": 0.9988121986914886
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.999991059383269,
+        "token_probability": 0.999991059383269
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.008576724212391274,
+        "token_probability": 0.9913346166154611
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for getting in touch, and I'm sorry to hear about your accident — I hope your recovery is going as smoothly as possible.\n\nOn the claim date: you do not need to start over. Please send us the discharge slip through the app so the date can be corrected to reflect the actual discharge on the 18th.\n\nFor post, we can note a mailing change to your sister's address. Please update the address yourself through the app; if you can't find where, reply and we'll point you to the right section. This will be treated as a mailing change only.\n\nRegarding the debit due on the 25th, please submit a deferral request through the app or your online account so it can be reviewed. We can't confirm a three-week extension by email, but we'll look at your request as soon as it's received.\n\nTake care, and don't hesitate to reach out if you need help with any of these steps.\n\nKind regards,\nCustomer Support",
+    "priority": "URGENT",
+    "priority_reason": "Customer hospitalized after bike accident, no income this month, and requests a three-week deferral of the debit due on the 25th to avoid financial strain.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer hospitalized 12th–18th after a bike accident asks whether the claim date (17th) can be corrected from the discharge slip rather than restarted, requests mail be sent to their sister's address via the app, and asks to defer the 25th debit by three weeks due to no pay.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2220,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 302
+          }
+        },
+        {
+          "latency_ms": 1897,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 297,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 298
+          }
+        },
+        {
+          "latency_ms": 2282,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 285,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 286
+          }
+        },
+        {
+          "latency_ms": 2094,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 310,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 311
+          }
+        },
+        {
+          "latency_ms": 1968,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 293,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 294
+          }
+        },
+        {
+          "latency_ms": 4577,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 330,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 834
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 335,
+      "latency_ms": 4627,
+      "prompt_tokens": 1990,
+      "total_tokens": 2325
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer hospitalized 12th–18th after a bike accident asks whether the claim date (17th) can be corrected from the discharge slip rather than restarted, requests mail be sent to their sister's address via the app, and asks to defer the 25th debit by three weeks due to no pay.",
+      "summary.must_address.1": "Customer hospitalized 12th–18th after a bike accident asks whether the claim date (17th) can be corrected from the discharge slip rather than restarted, requests mail be sent to their sister's address via the app, and asks to defer the 25th debit by three weeks due to no pay.",
+      "summary.must_address.2": "Customer hospitalized 12th–18th after a bike accident asks whether the claim date (17th) can be corrected from the discharge slip rather than restarted, requests mail be sent to their sister's address via the app, and asks to defer the 25th debit by three weeks due to no pay.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "On the claim date: you do not need to start over. Please send us the discharge slip through the app so the date can be corrected to reflect the actual discharge on the 18th.",
+      "reply.must_address.1": "For post, we can note a mailing change to your sister's address. Please update the address yourself through the app; if you can't find where, reply and we'll point you to the right section. This will be treated as a mailing change only.",
+      "reply.must_address.2": "Regarding the debit due on the 25th, please submit a deferral request through the app or your online account so it can be reviewed. We can't confirm a three-week extension by email, but we'll look at your request as soon as it's received.",
+      "reply.must_address.3": "Please update the address yourself through the app; if you can't find where, reply and we'll point you to the right section.",
+      "reply.must_include.verify": "Please send us the discharge slip through the app so the date can be corrected to reflect the actual discharge on the 18th.\n\nFor post, we can note a mailing change to your sister's address. Please update the address yourself through the app; if you can't find where, reply and we'll point you to the right section. This will be treated as a mailing change only.\n\nRegarding the debit due on the 25th, please submit a deferral request through the app or your online account so it can be reviewed. We can't confirm a three-week extension by email, but we'll look at your request as soon as it's received.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 627,
+          "completion_tokens": 51,
+          "total_tokens": 678,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 937,
+          "completion_tokens": 120,
+          "total_tokens": 1057,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

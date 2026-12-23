@@ -1,0 +1,206 @@
+{
+  "prediction": {
+    "classification": [],
+    "confidence": {
+      "POLICY_QUERY": 0.9996507167935745,
+      "PREMIUM_BILLING": 0.9999988079070192,
+      "ADDRESS_CHANGE": 0.9999995231630407,
+      "CLAIM": 0.9999998807907271,
+      "COMPLAINT": 0.9999988079084972
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.0002304791861106121,
+        "token_probability": 0.9996507167935745
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 4.139929822488149e-08,
+        "token_probability": 0.9999988079070192
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 9.237449661970594e-09,
+        "token_probability": 0.9999995231630407
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 2.220610445049908e-09,
+        "token_probability": 0.9999998807907271
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": null,
+        "token_probability": 0.9999988079084972
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for reaching out. We can help with your question about registering a satellite phone for a three-month period.\n\nTo review the options, please reply with the device make and model and the dates you have in mind. Please do not include payment details or other sensitive information by email; we can direct you to a secure channel if needed.\n\nKind regards,\nCustomer Support",
+    "priority": "LOW",
+    "priority_reason": "General registration question with no deadline or risk stated.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks whether a satellite phone can be registered for three months. No account, device or timing details are provided, so eligibility and process need clarification.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2450,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 157,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 158
+          }
+        },
+        {
+          "latency_ms": 2258,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 153,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 154
+          }
+        },
+        {
+          "latency_ms": 2410,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 141,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 142
+          }
+        },
+        {
+          "latency_ms": 2007,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 166,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "total_tokens": 167
+          }
+        },
+        {
+          "latency_ms": 1609,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 149,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 150
+          }
+        },
+        {
+          "latency_ms": 3438,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 143,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 481
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 148,
+      "latency_ms": 3480,
+      "prompt_tokens": 1104,
+      "total_tokens": 1252
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks whether a satellite phone can be registered for three months.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We can help with your question about registering a satellite phone for a three-month period.",
+      "reply.must_include.clarify": "To review the options, please reply with the device make and model and the dates you have in mind.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 412,
+          "completion_tokens": 27,
+          "total_tokens": 439,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 577,
+          "completion_tokens": 67,
+          "total_tokens": 644,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

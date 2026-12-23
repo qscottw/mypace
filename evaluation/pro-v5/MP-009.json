@@ -1,0 +1,209 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9625943081694387,
+      "PREMIUM_BILLING": 0.9859052098909848,
+      "ADDRESS_CHANGE": 0.9241256180972203,
+      "CLAIM": 0.998054600873693,
+      "COMPLAINT": 0.9706751910923577
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9625943081694387,
+        "p_yes": 0.9625943081694387
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9859052098909848,
+        "p_yes": 0.9859052098909848
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9241256180972203,
+        "p_yes": 0.0758568512201751
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.998054600873693,
+        "p_yes": 0.0019266984222712125
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9706751910923577,
+        "p_yes": 0.029311848467057346
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine inquiry about payment arrangements with no stated deadline or imminent risk.",
+    "summary": "The customer asks whether their company can pay their personal life insurance premiums.",
+    "draft_reply": "Thank you for reaching out.\n\nWhether a company can pay personal life insurance premiums depends on your policy terms and applicable regulations. We recommend reviewing your policy documents or speaking with your tax or legal advisor.\n\nIf you would like, we can provide general information about accepted payment methods. Please let us know how you would like to proceed.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1215,
+      "completion_tokens": 141,
+      "total_tokens": 1356,
+      "complete": true,
+      "latency_ms": 6068,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 156,
+            "completion_tokens": 1,
+            "total_tokens": 157,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3382
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 152,
+            "completion_tokens": 1,
+            "total_tokens": 153,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5976
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 140,
+            "completion_tokens": 1,
+            "total_tokens": 141,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2947
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 165,
+            "completion_tokens": 1,
+            "total_tokens": 166,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2766
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 148,
+            "completion_tokens": 1,
+            "total_tokens": 149,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4123
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 454,
+            "completion_tokens": 136,
+            "total_tokens": 590,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 6020
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks whether their company can pay their personal life insurance premiums.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Whether a company can pay personal life insurance premiums depends on your policy terms and applicable regulations.",
+      "reply.must_include.verify": "If you would like, we can provide general information about accepted payment methods. Please let us know how you would like to proceed.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 394,
+          "completion_tokens": 27,
+          "total_tokens": 421,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 585,
+          "completion_tokens": 69,
+          "total_tokens": 654,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

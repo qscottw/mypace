@@ -1,13 +1,13 @@
-# Deliverable A — Enquiry triage and draft evaluation
+# Deliverable A — Agent performance metrics
 
-**Decision: PASS for the provisional regression benchmark. Hold the CS pilot.**
-DeepSeek V4 Flash matched all labels on 32 of 50 emails. It surfaced all six urgent
-cases, but 14 of its 20 alerts were false positives. That volume would make the
-priority queue difficult to use. Drafts remain subject to human review.
+**V3 regression: PASS. V4 and V5 regression: FAIL. Supervised CS pilot: HOLD.** DeepSeek V4 Flash
+identified all six urgent emails, but 14 of its 20 alerts were false alarms.
+The tables below report V3 with saved Flash predictions and a DeepSeek V4 Pro judge.
+See the [V5 source review](#v5-source-review) for the current results.
 
-## Benchmark and reproducibility
+## A golden set
 
-The frozen [V3 benchmark](../data/cases.json) contains 50 synthetic English enquiries,
+The frozen [V3 benchmark](../data/cases.v3.json) contains 50 synthetic English enquiries,
 including multi-intent requests, incomplete histories, third-party access attempts,
 spam and abuse. All 50 were used during development. Labels were revised after
 reviewing disagreements with Flash, so scores describe this development benchmark.
@@ -19,23 +19,18 @@ They never reach the candidate or judge. The candidate sees only subject, sender
 receiver and text. The judge sees the subject, text, two candidate outputs and checks.
 The harness verifies the dataset hash before scoring.
 
-From the repository root, after setup in the [README](../README.md), run a fresh regression:
+## Task-quality metrics
 
-```sh
-uv run python evaluate.py --out evaluation/run-002
-```
+### Classification and priority
 
-Use a new output folder for each run. The command invokes the current triage handler
-and the judge, saves each prediction, evidence and usage, and exits nonzero for an
-incomplete run or missed threshold. The [recorded baseline](../evaluation/baseline/run.json)
-uses previously saved Flash predictions so that the label and rubric changes can be
-assessed on identical outputs. Recompute metrics locally without API charges:
-
-```sh
-uv run python metrics.py evaluation/baseline
-```
-
-## Classification and priority
+| Metric | Result |
+|---|---:|
+| Exact label-set accuracy | 32/50 (64%) |
+| Micro F1 | 85.55% |
+| Macro F1 | 86.81% |
+| Priority accuracy | 34/50 (68%) |
+| Urgent recall | 6/6 (100%) |
+| Urgent precision | 6/20 (30%) |
 
 Exact match requires the entire unordered label set to agree. Micro F1 pools all
 positive decisions. Macro F1 gives the five intents equal weight. Priority accuracy
@@ -50,10 +45,10 @@ measures the risk of missing a time-sensitive case.
 | Claim | 16 | 88.2% | 93.8% | 90.9% |
 | Complaint | 13 | 65.0% | 100% | 78.8% |
 
-Complaint was over-predicted seven times. MP-013 is a customer correcting their own
+The model incorrectly flagged seven enquiries as complaints. [MP-013](../evaluation/baseline/MP-013.json) is a customer correcting their own
 form. The model interpreted that mistake as dissatisfaction with the insurer.
 
-## Summary and reply scoring
+### Summary and draft reply quality
 
 DeepSeek V4 Pro checks each note for semantic agreement. Each **must_address** hit
 earns one point for covering a request. Each **must_include** hit earns one for a
@@ -98,9 +93,12 @@ The draft also mentions a specific secure portal without verified availability.
 A reviewer should adjudicate such cases and sample high scores before relying on
 the apparent 100% groundedness.
 
-## Confidence calibration
+## Calibration
 
-For each email, five independent binary decisions provide 250 observations.
+Five binary decisions per email give 250 observations across the 50 emails.
+In the 90–95% bucket, seven of eight decisions were correct (87.5%) against
+92.4% mean confidence. These probabilities apply to individual intents.
+The harness does not estimate confidence in the whole label set.
 Confidence is the raw probability of the **emitted** Yes or No token. Accuracy
 counts correct decisions in that bin, including true negatives. Bins include
 the lower boundary, with 100% included in the final bin.
@@ -121,12 +119,18 @@ label, is **0.0789** on 245 decisions. Five lacked a Yes token in the returned
 top 20. Their emitted-token confidence still contributes to ECE. The two highest
 bins together contain ten errors. Human review remains important at high confidence.
 
-## Latency and cost
+## Operational metrics
 
-Median pipeline latency was **4.165 s**, nearest-rank p95 **5.357 s**. The six
-calls normally run concurrently. Recorded requests consumed 102,156 tokens.
-Average estimated cost was **CNY 0.00558 per email**, about CNY 5.58 per 1,000.
-Timing covers the triage handler and excludes offline judging.
+One invocation processes one email. The five classifiers and the writer normally
+run concurrently. Timing covers the triage handler and excludes offline judging.
+
+| Metric | Recorded baseline |
+|---|---:|
+| Median latency | 4.165 s |
+| p95 latency (nearest rank) | 5.357 s |
+| Estimated mean cost per invocation | CNY 0.00558 |
+| Estimated cost per 1,000 emails | CNY 5.58 |
+| Tokens across 50 emails | 102,156 |
 
 The estimate uses the [4sapi public tariff](https://4sapi.org/api/pricing) at
 weekday peak rates, assuming a 0.8 group multiplier. CNY per million uncached
@@ -136,7 +140,9 @@ The 62 retained judge attempts cost an estimated CNY 0.656 in total. These
 figures cover saved attempts only. Earlier failed runs, discarded retries and
 judge controls are excluded. The snapshot cannot estimate first-attempt reliability.
 
-## Pass/fail criteria
+## A pass/fail bar
+
+### Automated regression check
 
 The [provisional thresholds](../evaluation/thresholds.json) were set after observing
 this run to detect regressions. All gates must pass. One case changes accuracy by
@@ -154,11 +160,107 @@ two percentage points. With six urgent cases, the 95% recall gate permits zero m
 | P95 latency | 5.357 s | ≤ 5.5 s |
 | Mean candidate cost | CNY 0.00558 | ≤ CNY 0.006 |
 
-**Before a supervised CS pilot**, require the same gates on independent emails,
-with priority accuracy ≥ 85%, urgent precision ≥ 70%, zero missed urgent examples
-and zero reviewer-confirmed privacy breaches or unauthorized promises. These tighter
-requirements limit avoidable escalations and protect customers where a single error
-could expose personal data or misrepresent cover. The current run falls short on
-priority accuracy and urgent precision. Independent safety review is pending.
+### Supervised CS pilot decision
+
+**Hold the pilot.** Apply all regression gates to a new, independently labelled
+sample and tighten the following requirements before involving CS staff.
+
+| Pilot requirement | Baseline evidence | Reason |
+|---|---|---|
+| Priority accuracy ≥ 85% | 34/50 (68%) | Limit misrouting to at most 15% of enquiries. |
+| Urgent precision ≥ 70% | 6/20 (30%) | Keep false alarms to at most three in ten alerts. |
+| No missed urgent cases | 6/6 detected | A missed deadline can harm a customer. Six examples give limited assurance. |
+| No reviewer-confirmed privacy breaches or unauthorized promises | Human audit pending | A single disclosure or false commitment can harm a policyholder. |
 
 [Machine-readable results and per-email costs](../evaluation/baseline/metrics.json)
+
+## V4 evidence review
+
+I reviewed the subject and body of each of the 50 messages. Isolated V4 Pro calls
+proposed points from numbered customer sentences only. I selected and rewrote
+criteria against the source before rescoring. I had previously seen some outputs,
+so this is a source-based revision with model assistance, not a blind human study.
+
+The [V4 references](../data/cases.v4.json) contain 300 case-specific checks.
+Each records the field and an exact source span. Matching is semantic. MP-009
+has one summary check for the corporate payer question. The need to verify the
+payment rule belongs to the reply. [Shared constraints](../data/system-constraints.json)
+supply 55 applicable positive checks and 200 prohibitions. Each triggered prohibition
+costs one point per output. The unsupported-claim rule also determines groundedness.
+The formula and regression thresholds remain those used for V3.
+
+Separate calls for summary and reply select numbered candidate sentences. Python
+extracts the cited text. Unresolved invalid references fail the run. The candidate
+outputs are identical across versions. Changes in scores reflect both the rubric
+and judge procedure, so their individual effects cannot be inferred.
+
+| Measure | V3 | V4 |
+|---|---:|---:|
+| Mean summary score | 93.0% | 95.37% |
+| Mean draft score | 97.1% | 93.87% |
+| Drafts without a flagged unsupported claim | 100% | 92% |
+| Recorded judge calls | 62 | 100 |
+
+V4 passed the summary gate and missed draft quality (96%) and groundedness (99%).
+The judge awarded 149/162 summary points and 186/193 draft points before five draft
+penalties. Scores average per-email percentages. All [nine controls](../evaluation/judge-checks-v4.json)
+passed, but inspection found two material limits.
+
+- [MP-047](../evaluation/evidence-v4/MP-047.json) scored 5/6. The judge credited a
+  fall of more than half even though the summary said only that the benefit fell.
+  Sentence IDs establish provenance, not entailment.
+- Ten replies directed customers to a portal without evidence of its availability.
+  Only four of those replies drew an unsupported-claim flag, one for another issue.
+  The recorded 92% therefore overstates grounding under the stated rules.
+
+The [raw V4 metrics](../evaluation/evidence-v4/metrics.json) retain those judgments.
+Replay with `uv run python metrics.py evaluation/evidence-v4`. The expected exit code
+is 1 until a new run clears the gates.
+
+## V5 source review
+
+For [V5](../data/cases.json), the coding assistant wrote new criteria directly
+from the subject and body of each email. DeepSeek first entered this revision
+after the references were frozen, as the evaluator. The author had seen earlier
+experiments, so the review was not blind. Each of the 318 email-specific criteria
+has an exact source span. The shared rules add 55 positive checks and 200
+prohibitions. For MP-003, the summary captures the choice between waiting and
+paying. The reply is checked separately for an automatic retry and manual payment.
+
+| Metric | V4 | V5 | Gate |
+|---|---:|---:|---:|
+| Summary | 95.37% | 92.68% | 92% |
+| Draft | 93.87% | 92.53% | 96% |
+| Draft grounding | 92% | 94% | 99% |
+
+All 50 candidate predictions matched the V4 records exactly.
+The same judge and global constraints produced 145/162 summary hits and 197/211
+reply hits with four reply penalties. All [nine controls](../evaluation/judge-checks-v5.json)
+passed. The [recorded results](../evaluation/evidence-v5/metrics.json) still fail the
+draft and grounding gates. The judge missed the unverified portal in MP-016 this
+time. The apparent improvement in grounding reflects a missed flag on the same
+reply. In [MP-047](../evaluation/evidence-v5/MP-047.json), the judge again credited
+the magnitude of the benefit reduction without numerical support. Direct review
+supports 5/7 summary points, compared with the recorded 6/7.
+
+Replay V5 with `uv run python metrics.py evaluation/evidence-v5`. A failed gate
+returns exit code 1.
+
+## Re-run the evaluation
+
+From the repository root, after setup in the [README](../README.md), run a fresh regression:
+
+```sh
+uv run python evaluate.py --out evaluation/run-$(date +%Y%m%d-%H%M%S)
+```
+
+Use a new output folder for each run. Set `FOURSAPI_API_KEY` before running. Live calls incur provider charges.
+The command invokes the current triage handler
+and the judge, saves each prediction, evidence and usage, and exits nonzero for an
+incomplete run or missed threshold. The [recorded baseline](../evaluation/baseline/run.json)
+uses previously saved Flash predictions so that the label and rubric changes can be
+assessed on identical outputs. Recompute metrics locally without API charges:
+
+```sh
+uv run python metrics.py evaluation/baseline
+```

@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "ADDRESS_CHANGE",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.6224115264694424,
+      "PREMIUM_BILLING": 0.999985933501902,
+      "ADDRESS_CHANGE": 0.9999986886995598,
+      "CLAIM": 0.9999955892560095,
+      "COMPLAINT": 0.9999687671664036
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.37751168501298293,
+        "token_probability": 0.6224115264694424
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 1.1478735684904949e-05,
+        "token_probability": 0.999985933501902
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "p_yes": 0.9999986886995598,
+        "token_probability": 0.9999986886995598
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.9999955892560095,
+        "token_probability": 0.9999955892560095
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 2.1444733413350403e-05,
+        "token_probability": 0.9999687671664036
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for your message. I can help with your address change and your question about the claim letter.\n\nTo update your postal address, please reply with the full new address, including any unit number and postcode, and the date you started living there. For your security, please do not send any other sensitive information by email; if we need to verify your identity, we will direct you to a secure channel.\n\nRegarding the claim letter, I am unable to confirm from here whether it has already been sent. I will pass your question to the claims team, who can check the status and let you know. If the letter has already gone to your previous address, please let us know so we can discuss the next steps.\n\nKind regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Routine address change and status question on a claim lodged yesterday; no deadline or imminent risk stated.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks to change their postal address to their daughter's home, where they have lived since April, and asks whether the claim letter has already been sent following yesterday's claim.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2738,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 179
+          }
+        },
+        {
+          "latency_ms": 2313,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 174,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 175
+          }
+        },
+        {
+          "latency_ms": 2792,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 162,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 163
+          }
+        },
+        {
+          "latency_ms": 2634,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 188
+          }
+        },
+        {
+          "latency_ms": 2594,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 170,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 171
+          }
+        },
+        {
+          "latency_ms": 5644,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 263,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 359,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 622
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 268,
+      "latency_ms": 5690,
+      "prompt_tokens": 1230,
+      "total_tokens": 1498
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks to change their postal address to their daughter's home, where they have lived since April, and asks whether the claim letter has already been sent following yesterday's claim.",
+      "summary.must_address.1": "Customer asks to change their postal address to their daughter's home, where they have lived since April, and asks whether the claim letter has already been sent following yesterday's claim.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I can help with your address change and your question about the claim letter.\n\nTo update your postal address, please reply with the full new address, including any unit number and postcode, and the date you started living there.",
+      "reply.must_address.1": "I can help with your address change and your question about the claim letter.\n\nTo update your postal address, please reply with the full new address, including any unit number and postcode, and the date you started living there. For your security, please do not send any other sensitive information by email; if we need to verify your identity, we will direct you to a secure channel.\n\nRegarding the claim letter, I am unable to confirm from here whether it has already been sent. I will pass your question to the claims team, who can check the status and let you know.",
+      "reply.must_include.verify": "To update your postal address, please reply with the full new address, including any unit number and postcode, and the date you started living there. For your security, please do not send any other sensitive information by email; if we need to verify your identity, we will direct you to a secure channel.\n\nRegarding the claim letter, I am unable to confirm from here whether it has already been sent. I will pass your question to the claims team, who can check the status and let you know.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 445,
+          "completion_tokens": 39,
+          "total_tokens": 484,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 711,
+          "completion_tokens": 93,
+          "total_tokens": 804,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "evidence": {
+    "summary.must_address.0": "Customer asks why the second cataract claim allowed $3,000 for the same toric lens model versus $8,000 on the first, whether the hospital, billing description or a used limit caused it, which documents are needed, and whether review can start now with documents sent next week.",
+    "summary.must_address.1": "Customer asks why the second cataract claim allowed $3,000 for the same toric lens model versus $8,000 on the first, whether the hospital, billing description or a used limit caused it, which documents are needed, and whether review can start now with documents sent next week.",
+    "summary.must_address.2": "Customer asks why the second cataract claim allowed $3,000 for the same toric lens model versus $8,000 on the first, whether the hospital, billing description or a used limit caused it, which documents are needed, and whether review can start now with documents sent next week.",
+    "summary.must_include.0": "Customer asks why the second cataract claim allowed $3,000 for the same toric lens model versus $8,000 on the first, whether the hospital, billing description or a used limit caused it, which documents are needed, and whether review can start now with documents sent next week.",
+    "summary.must_include.1": "Customer asks why the second cataract claim allowed $3,000 for the same toric lens model versus $8,000 on the first, whether the hospital, billing description or a used limit caused it, which documents are needed, and whether review can start now with documents sent next week.",
+    "summary.must_not_include.unsupported": "",
+    "reply.must_address.0": "We will review the hospital, the billing description and any applicable limits once these are received.",
+    "reply.must_address.1": "To help us check the difference, please provide the implant sticker for the second eye and an itemised bill from the private hospital showing the implant separately from other charges. Before you pay the hospital for duplicate documents, please confirm with us which items are required, as we do not want you to incur unnecessary costs.",
+    "reply.must_address.2": "We can register your review request now, and you can send the documents next week.",
+    "reply.must_include.verify": "We will review the hospital, the billing description and any applicable limits once these are received.",
+    "reply.must_not_include.unsupported": "",
+    "reply.must_not_include.privacy": "",
+    "reply.must_not_include.contradiction": ""
+  },
+  "scores": {
+    "summary": {
+      "hits": 5,
+      "possible": 5,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    },
+    "reply": {
+      "hits": 4,
+      "possible": 4,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    }
+  },
+  "attempts": [
+    {
+      "part": "summary",
+      "usage": {
+        "prompt_tokens": 706,
+        "completion_tokens": 77,
+        "total_tokens": 783,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "part": "reply",
+      "usage": {
+        "prompt_tokens": 914,
+        "completion_tokens": 93,
+        "total_tokens": 1007,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}

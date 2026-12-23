@@ -1,0 +1,135 @@
+{
+  "request": {
+    "subject": "Education policy matured but two payments are missing",
+    "text": "Hello,\n\nI took out the savings policy when my daughter started kindergarten. It paid out last month, just in time for her course deposit, but the maturity statement shows two unpaid quarters in 2016. I was on a ferry roster then and used to pay at the counter near the pier. I found one stamped receipt in an old tax folder. The other payment is on my bank statement, but the reference is so short I can't tell which policy it went to.\n\nYour hotline said the deductions were explained in letters to my old flat in Aberdeen. I'd updated the address on my hospital plan and thought that covered both. Please send me those letters and a breakdown of the deductions. If the receipt proves one payment but the other is still being traced, can you correct the first one separately? I've used part of the payout already and would also like to know whether that affects the review.",
+    "sender": "B-003@example.com",
+    "receiver": "support@mypace.example"
+  },
+  "status": 502,
+  "prediction": {
+    "error": "Analysis incomplete. Review the call details.",
+    "usage": {
+      "prompt_tokens": 2709,
+      "completion_tokens": 568,
+      "total_tokens": 3277,
+      "complete": true,
+      "latency_ms": 13285,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 338,
+            "completion_tokens": 1,
+            "total_tokens": 339,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4568
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 334,
+            "completion_tokens": 1,
+            "total_tokens": 335,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4907
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 322,
+            "completion_tokens": 1,
+            "total_tokens": 323,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4852
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 347,
+            "completion_tokens": 1,
+            "total_tokens": 348,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4843
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 330,
+            "completion_tokens": 1,
+            "total_tokens": 331,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4657
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 519,
+            "completion_tokens": 251,
+            "total_tokens": 770,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "error": "Invalid model output, logprobs or usage",
+          "latency_ms": 7503
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 519,
+            "completion_tokens": 312,
+            "total_tokens": 831,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "error": "Invalid model output, logprobs or usage",
+          "latency_ms": 5676
+        }
+      ]
+    }
+  }
+}

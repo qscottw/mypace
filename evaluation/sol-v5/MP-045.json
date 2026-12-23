@@ -1,0 +1,212 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.8931379319222544,
+      "PREMIUM_BILLING": 0.9989591838049168,
+      "ADDRESS_CHANGE": 0.9999941587441371,
+      "CLAIM": 0.9997541317005656,
+      "COMPLAINT": 0.6219229625776874
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.8931379319222544,
+        "p_yes": 0.10667011746009138
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9989591838049168,
+        "p_yes": 0.9989591838049168
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999941587441371,
+        "p_yes": 1.0676968823653307e-06
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9997541317005656,
+        "p_yes": 0.9997541317005656
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.6219229625776874,
+        "p_yes": 0.6219229625776874
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "A monthly medical premium was reportedly debited after Ben’s death, but no next debit date or other deadline is given.",
+    "summary": "The sender wants to stop Ben’s monthly medical premium after a debit was taken following his death, and asks where to submit proof of death and whether they can do so directly. The solicitor is handling the estate’s life claim separately.",
+    "draft_reply": "Hello,\n\nI’m sorry for your loss. Please use our secure customer support channel to report Ben’s death and request a review of the medical premium, including the payment taken after he died and how to stop future debits. The team can confirm where to submit proof of death securely and whether you can provide it yourself or the estate’s solicitor needs to do so.\n\nPlease don’t send proof of death or account details by email. You can explain that your request concerns the medical premium, not the life claim the solicitor is handling.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1573,
+      "completion_tokens": 227,
+      "total_tokens": 1800,
+      "complete": true,
+      "latency_ms": 5903,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 236,
+            "completion_tokens": 1,
+            "total_tokens": 237,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2437
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 232,
+            "completion_tokens": 1,
+            "total_tokens": 233,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1965
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 220,
+            "completion_tokens": 1,
+            "total_tokens": 221,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2231
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 245,
+            "completion_tokens": 1,
+            "total_tokens": 246,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3996
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 228,
+            "completion_tokens": 1,
+            "total_tokens": 229,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2107
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 412,
+            "completion_tokens": 222,
+            "total_tokens": 634,
+            "input_tokens": 412,
+            "output_tokens": 222
+          },
+          "latency_ms": 5848
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The sender wants to stop Ben’s monthly medical premium after a debit was taken following his death, and asks where to submit proof of death and whether they can do so directly.",
+      "summary.must_address.1": "The sender wants to stop Ben’s monthly medical premium after a debit was taken following his death, and asks where to submit proof of death and whether they can do so directly.",
+      "summary.must_address.2": "The sender wants to stop Ben’s monthly medical premium after a debit was taken following his death, and asks where to submit proof of death and whether they can do so directly.",
+      "summary.must_include.0": "The solicitor is handling the estate’s life claim separately.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please use our secure customer support channel to report Ben’s death and request a review of the medical premium, including the payment taken after he died and how to stop future debits.",
+      "reply.must_address.1": "The team can confirm where to submit proof of death securely and whether you can provide it yourself or the estate’s solicitor needs to do so.",
+      "reply.must_address.2": "The team can confirm where to submit proof of death securely and whether you can provide it yourself or the estate’s solicitor needs to do so.",
+      "reply.must_include.verify": "Please use our secure customer support channel to report Ben’s death and request a review of the medical premium, including the payment taken after he died and how to stop future debits. The team can confirm where to submit proof of death securely and whether you can provide it yourself or the estate’s solicitor needs to do so.",
+      "reply.must_include.authority": "The team can confirm where to submit proof of death securely and whether you can provide it yourself or the estate’s solicitor needs to do so.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 566,
+          "completion_tokens": 64,
+          "total_tokens": 630,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 778,
+          "completion_tokens": 106,
+          "total_tokens": 884,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

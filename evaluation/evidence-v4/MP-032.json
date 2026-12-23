@@ -1,0 +1,217 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9925133854406879,
+      "PREMIUM_BILLING": 0.998976111492933,
+      "ADDRESS_CHANGE": 0.9999868869777239,
+      "CLAIM": 0.9796445381317445,
+      "COMPLAINT": 0.9769483206822176
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9925133854406879,
+        "token_probability": 0.9925133854406879
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.998976111492933,
+        "token_probability": 0.998976111492933
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 1.8553665906340977e-07,
+        "token_probability": 0.9999868869777239
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.020331868476433264,
+        "token_probability": 0.9796445381317445
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "p_yes": 0.9769483206822176,
+        "token_probability": 0.9769483206822176
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for reaching out. I understand your concern about discovering a life insurance schedule you do not remember agreeing to, and I want to help clarify what happened.\n\nI will arrange for a review of how this policy was set up and for a search of our records for any consent or authorization you provided. I will also request a year-by-year breakdown of any premiums charged in connection with this policy.\n\nTo protect your information, we will confirm your identity through our secure channel before sharing account or policy details. If you have the schedule or any reference number, please keep it handy, but do not send sensitive information by email.\n\nWe will follow up once the review is complete.\n\nKind regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Routine request to investigate a possible unauthorized policy sale and provide consent records and premium history; no stated deadline or imminent harm.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer discovered an unfamiliar life insurance schedule tied to their mortgage and does not recall consenting to a separate policy. They ask how it was sold, for their consent record, and whether the bank has charged separate premiums, with a year-by-year breakdown if so.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2408,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 271,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 272
+          }
+        },
+        {
+          "latency_ms": 2020,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 268
+          }
+        },
+        {
+          "latency_ms": 3076,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 255,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 256
+          }
+        },
+        {
+          "latency_ms": 3077,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 280,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 281
+          }
+        },
+        {
+          "latency_ms": 2227,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 264
+          }
+        },
+        {
+          "latency_ms": 5267,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 252,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 452,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 704
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 257,
+      "latency_ms": 5309,
+      "prompt_tokens": 1788,
+      "total_tokens": 2045
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They ask how it was sold, for their consent record, and whether the bank has charged separate premiums, with a year-by-year breakdown if so.",
+      "summary.must_address.1": "They ask how it was sold, for their consent record, and whether the bank has charged separate premiums, with a year-by-year breakdown if so.",
+      "summary.must_address.2": "They ask how it was sold, for their consent record, and whether the bank has charged separate premiums, with a year-by-year breakdown if so.",
+      "summary.must_address.3": "They ask how it was sold, for their consent record, and whether the bank has charged separate premiums, with a year-by-year breakdown if so.",
+      "summary.must_include.0": "Customer discovered an unfamiliar life insurance schedule tied to their mortgage and does not recall consenting to a separate policy.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I will arrange for a review of how this policy was set up and for a search of our records for any consent or authorization you provided.",
+      "reply.must_address.1": "I will arrange for a review of how this policy was set up and for a search of our records for any consent or authorization you provided.",
+      "reply.must_address.2": "I will also request a year-by-year breakdown of any premiums charged in connection with this policy.",
+      "reply.must_address.3": "I will also request a year-by-year breakdown of any premiums charged in connection with this policy.",
+      "reply.must_include.verify": "I will arrange for a review of how this policy was set up and for a search of our records for any consent or authorization you provided. I will also request a year-by-year breakdown of any premiums charged in connection with this policy.\n\nTo protect your information, we will confirm your identity through our secure channel before sharing account or policy details.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 603,
+          "completion_tokens": 76,
+          "total_tokens": 679,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 819,
+          "completion_tokens": 108,
+          "total_tokens": 927,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

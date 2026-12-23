@@ -1,0 +1,219 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.731003240952636,
+      "PREMIUM_BILLING": 0.5621467144518516,
+      "ADDRESS_CHANGE": 0.5621666512057354,
+      "CLAIM": 0.9914183757565482,
+      "COMPLAINT": 0.9913996286350987
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.731003240952636,
+        "p_yes": 0.731003240952636
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.5621467144518516,
+        "p_yes": 0.5621467144518516
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.5621666512057354,
+        "p_yes": 0.5621666512057354
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9914183757565482,
+        "p_yes": 0.00857744811998143
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9913996286350987,
+        "p_yes": 0.9913996286350987
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "A second envelope is due to be sent this afternoon to an address the customer never lived at, creating imminent privacy exposure.",
+    "summary": "The customer asks to remove Flat 9C from their records, stop any further mail to that address, and disclose what has been posted since February. They are also concerned their mortgage life cover may be linked to a property they never bought.",
+    "draft_reply": "Dear Customer,\n\nThank you for letting us know. I understand your concern about mail going to Flat 9C and the potential impact on your mortgage life cover.\n\nWe will treat this as a priority. Please do not send any personal details by email. For immediate help, contact our secure customer line and quote your policy or reference number so we can verify your identity and review what has been sent since February.\n\nWe will also arrange for the address to be corrected and for any pending correspondence to be held while we investigate.\n\nKind regards,\nMyPace Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1965,
+      "completion_tokens": 228,
+      "total_tokens": 2193,
+      "complete": true,
+      "latency_ms": 5699,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 281,
+            "completion_tokens": 1,
+            "total_tokens": 282,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2934
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 277,
+            "completion_tokens": 1,
+            "total_tokens": 278,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3017
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 265,
+            "completion_tokens": 1,
+            "total_tokens": 266,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3455
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 290,
+            "completion_tokens": 1,
+            "total_tokens": 291,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2670
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 273,
+            "completion_tokens": 1,
+            "total_tokens": 274,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2796
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 579,
+            "completion_tokens": 223,
+            "total_tokens": 802,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5650
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks to remove Flat 9C from their records, stop any further mail to that address, and disclose what has been posted since February.",
+      "summary.must_address.1": "The customer asks to remove Flat 9C from their records, stop any further mail to that address, and disclose what has been posted since February.",
+      "summary.must_address.2": "The customer asks to remove Flat 9C from their records, stop any further mail to that address, and disclose what has been posted since February.",
+      "summary.must_address.3": "They are also concerned their mortgage life cover may be linked to a property they never bought.",
+      "summary.must_include.0": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "For immediate help, contact our secure customer line and quote your policy or reference number so we can verify your identity and review what has been sent since February.",
+      "reply.must_address.2": "We will also arrange for the address to be corrected and for any pending correspondence to be held while we investigate.",
+      "reply.must_address.3": "",
+      "reply.must_include.0": "I understand your concern about mail going to Flat 9C and the potential impact on your mortgage life cover.",
+      "reply.must_include.verify": "For immediate help, contact our secure customer line and quote your policy or reference number so we can verify your identity and review what has been sent since February.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 80.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 66.66666666666667
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 627,
+          "completion_tokens": 74,
+          "total_tokens": 701,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 830,
+          "completion_tokens": 111,
+          "total_tokens": 941,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

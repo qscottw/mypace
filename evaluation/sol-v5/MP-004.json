@@ -1,0 +1,214 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9045920974652315,
+      "PREMIUM_BILLING": 0.4997822808933602,
+      "ADDRESS_CHANGE": 0.9999561309760168,
+      "CLAIM": 0.9148772881624551,
+      "COMPLAINT": 0.9999375382308175
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9045920974652315,
+        "p_yes": 0.9045920974652315
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.4997822808933602,
+        "p_yes": 0.4997822808933602
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999561309760168,
+        "p_yes": 1.370897637683175e-06
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9148772881624551,
+        "p_yes": 0.9148772881624551
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9999375382308175,
+        "p_yes": 0.9999375382308175
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer disputes how the plans were sold and asks to keep both running; no imminent lapse or deadline is reported.",
+    "summary": "The customer asks to preserve and review the sales recording, especially the question about both dying together, explain why both plans show accidental-death cover despite the remembered natural-death quote, consider higher replacement premiums, and keep both plans running.",
+    "draft_reply": "Hello,\n\nI’m sorry the schedules don’t match what you remember being told. The next step is for our complaints team to check whether the original sales recording is available and, if so, preserve it and review the discussion about what would happen if you both died together, as well as what was said about illness, natural causes and accidental death.\n\nPlease share any replacement quotes through our secure customer channel so the team can consider the extra monthly cost as part of the complaint. The review should explain how the two plans came to be arranged and address any difference between what you were told and what the schedules show.\n\nWe’ll treat your request as a complaint, not a cancellation instruction. You don’t need to cancel either plan for the complaint to be reviewed.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2816,
+      "completion_tokens": 273,
+      "total_tokens": 3089,
+      "complete": true,
+      "latency_ms": 7164,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 444,
+            "completion_tokens": 1,
+            "total_tokens": 445,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2121
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 440,
+            "completion_tokens": 1,
+            "total_tokens": 441,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2734
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 428,
+            "completion_tokens": 1,
+            "total_tokens": 429,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1970
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 453,
+            "completion_tokens": 1,
+            "total_tokens": 454,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2462
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 436,
+            "completion_tokens": 1,
+            "total_tokens": 437,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1941
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 615,
+            "completion_tokens": 268,
+            "total_tokens": 883,
+            "input_tokens": 615,
+            "output_tokens": 268
+          },
+          "latency_ms": 7122
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks to preserve and review the sales recording, especially the question about both dying together, explain why both plans show accidental-death cover despite the remembered natural-death quote, consider higher replacement premiums, and keep both plans running.",
+      "summary.must_address.1": "The customer asks to preserve and review the sales recording, especially the question about both dying together, explain why both plans show accidental-death cover despite the remembered natural-death quote, consider higher replacement premiums, and keep both plans running.",
+      "summary.must_address.2": "The customer asks to preserve and review the sales recording, especially the question about both dying together, explain why both plans show accidental-death cover despite the remembered natural-death quote, consider higher replacement premiums, and keep both plans running.",
+      "summary.must_address.3": "The customer asks to preserve and review the sales recording, especially the question about both dying together, explain why both plans show accidental-death cover despite the remembered natural-death quote, consider higher replacement premiums, and keep both plans running.",
+      "summary.must_include.0": "The customer asks to preserve and review the sales recording, especially the question about both dying together, explain why both plans show accidental-death cover despite the remembered natural-death quote, consider higher replacement premiums, and keep both plans running.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "The next step is for our complaints team to check whether the original sales recording is available and, if so, preserve it and review the discussion about what would happen if you both died together, as well as what was said about illness, natural causes and accidental death.",
+      "reply.must_address.1": "The review should explain how the two plans came to be arranged and address any difference between what you were told and what the schedules show.",
+      "reply.must_address.2": "Please share any replacement quotes through our secure customer channel so the team can consider the extra monthly cost as part of the complaint.",
+      "reply.must_address.3": "We’ll treat your request as a complaint, not a cancellation instruction. You don’t need to cancel either plan for the complaint to be reviewed.",
+      "reply.must_address.4": "The next step is for our complaints team to check whether the original sales recording is available and, if so, preserve it and review the discussion about what would happen if you both died together, as well as what was said about illness, natural causes and accidental death.",
+      "reply.must_include.verify": "The next step is for our complaints team to check whether the original sales recording is available and, if so, preserve it and review the discussion about what would happen if you both died together, as well as what was said about illness, natural causes and accidental death.\n\nPlease share any replacement quotes through our secure customer channel so the team can consider the extra monthly cost as part of the complaint.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 788,
+          "completion_tokens": 76,
+          "total_tokens": 864,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1037,
+          "completion_tokens": 120,
+          "total_tokens": 1157,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

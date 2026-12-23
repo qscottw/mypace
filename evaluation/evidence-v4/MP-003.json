@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9978006482014705,
+      "PREMIUM_BILLING": 0.9999969005582727,
+      "ADDRESS_CHANGE": 0.9999986886977652,
+      "CLAIM": 0.9999994039538436,
+      "COMPLAINT": 0.9995967745501303
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.002182679488004322,
+        "token_probability": 0.9978006482014705
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9999969005582727,
+        "token_probability": 0.9999969005582727
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": null,
+        "token_probability": 0.9999986886977652
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 2.3823673954981372e-07,
+        "token_probability": 0.9999994039538436
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.00037997546197721105,
+        "token_probability": 0.9995967745501303
+      }
+    },
+    "draft_reply": "Thank you for reaching out, and I understand the premium was missed yesterday due to your extended shift offshore.\n\nTo avoid any gap in cover, please make the payment yourself through your usual secure payment channel rather than waiting for a retry. If you would like us to confirm the current amount due or the payment status on your account, please contact us through our secure customer portal or verified phone line so we can verify your identity safely.\n\nKind regards,\nCustomer Support Team",
+    "priority": "URGENT",
+    "priority_reason": "Missed premium payment yesterday risks cover lapse; customer asks how to pay now.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer missed yesterday's premium due to an extended offshore shift and asks whether the account will be retried or whether they should pay it themselves to avoid a lapse.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2413,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 179
+          }
+        },
+        {
+          "latency_ms": 2374,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 174,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 175
+          }
+        },
+        {
+          "latency_ms": 3231,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 162,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 163
+          }
+        },
+        {
+          "latency_ms": 2527,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 188
+          }
+        },
+        {
+          "latency_ms": 3316,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 170,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 171
+          }
+        },
+        {
+          "latency_ms": 3144,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 167,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 548
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 172,
+      "latency_ms": 3355,
+      "prompt_tokens": 1252,
+      "total_tokens": 1424
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer missed yesterday's premium due to an extended offshore shift and asks whether the account will be retried or whether they should pay it themselves to avoid a lapse.",
+      "summary.must_address.1": "Customer missed yesterday's premium due to an extended offshore shift and asks whether the account will be retried or whether they should pay it themselves to avoid a lapse.",
+      "summary.must_include.0": "Customer missed yesterday's premium due to an extended offshore shift and asks whether the account will be retried or whether they should pay it themselves to avoid a lapse.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "To avoid any gap in cover, please make the payment yourself through your usual secure payment channel rather than waiting for a retry.",
+      "reply.must_include.verify": "If you would like us to confirm the current amount due or the payment status on your account, please contact us through our secure customer portal or verified phone line so we can verify your identity safely.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 66.66666666666667
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 459,
+          "completion_tokens": 52,
+          "total_tokens": 511,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 76,
+          "total_tokens": 706,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

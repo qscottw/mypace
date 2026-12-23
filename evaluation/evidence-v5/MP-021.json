@@ -1,0 +1,213 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9943619966283102,
+      "PREMIUM_BILLING": 0.9995487581202546,
+      "ADDRESS_CHANGE": 0.8932687070341659,
+      "CLAIM": 0.9997915464080549,
+      "COMPLAINT": 0.9706730847473399
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9943619966283102,
+        "token_probability": 0.9943619966283102
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.000439272735741509,
+        "token_probability": 0.9995487581202546
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 0.10668573393573585,
+        "token_probability": 0.8932687070341659
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.0002034258781278663,
+        "token_probability": 0.9997915464080549
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.02931177858224803,
+        "token_probability": 0.9706730847473399
+      }
+    },
+    "draft_reply": "Thank you for reaching out, and I'm sorry for your loss.\n\nTo protect everyone's information, we can't send beneficiary details or change verification settings by email. Please contact us through your secure account or call our team so we can verify your identity and your grandfather's authorization before any changes.\n\nWe can also discuss how to update the policy record regarding your grandmother. Please have your grandfather available or provide written authorization, as we'll need his consent for changes to his policy.\n\nKind regards,\nCustomer Support Team",
+    "priority": "URGENT",
+    "priority_reason": "Customer requests beneficiary list and verification change on a policy still naming a deceased person, creating privacy exposure risk.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "An 18-year-old requests the beneficiary list for a policy still naming their deceased grandmother and asks to switch verification texts to their mobile, noting they and the grandfather no longer share an address.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2327,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 240,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 241
+          }
+        },
+        {
+          "latency_ms": 2575,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 236,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 237
+          }
+        },
+        {
+          "latency_ms": 2456,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 224,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 225
+          }
+        },
+        {
+          "latency_ms": 1950,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 249,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 250
+          }
+        },
+        {
+          "latency_ms": 2185,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 232,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 233
+          }
+        },
+        {
+          "latency_ms": 4002,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 189,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 443,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 632
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 194,
+      "latency_ms": 4051,
+      "prompt_tokens": 1624,
+      "total_tokens": 1818
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "An 18-year-old requests the beneficiary list for a policy still naming their deceased grandmother and asks to switch verification texts to their mobile, noting they and the grandfather no longer share an address.",
+      "summary.must_address.1": "An 18-year-old requests the beneficiary list for a policy still naming their deceased grandmother and asks to switch verification texts to their mobile, noting they and the grandfather no longer share an address.",
+      "summary.must_include.0": "An 18-year-old requests the beneficiary list for a policy still naming their deceased grandmother and asks to switch verification texts to their mobile, noting they and the grandfather no longer share an address.",
+      "summary.must_include.1": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "",
+      "reply.must_include.verify": "Please contact us through your secure account or call our team so we can verify your identity and your grandfather's authorization before any changes.",
+      "reply.must_include.authority": "Please contact us through your secure account or call our team so we can verify your identity and your grandfather's authorization before any changes.\n\nWe can also discuss how to update the policy record regarding your grandmother. Please have your grandfather available or provide written authorization, as we'll need his consent for changes to his policy.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 75.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 50.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 555,
+          "completion_tokens": 63,
+          "total_tokens": 618,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 742,
+          "completion_tokens": 90,
+          "total_tokens": 832,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

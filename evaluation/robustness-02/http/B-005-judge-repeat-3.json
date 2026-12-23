@@ -1,0 +1,67 @@
+{
+  "evidence": {
+    "summary.must_address.0": "Executor asks why the funeral policy lapsed after the bank account changed, which number received text reminders and what they said, and whether the call recording exists.",
+    "summary.must_address.1": "Executor asks why the funeral policy lapsed after the bank account changed, which number received text reminders and what they said, and whether the call recording exists.",
+    "summary.must_address.2": "Executor asks why the funeral policy lapsed after the bank account changed, which number received text reminders and what they said, and whether the call recording exists.",
+    "summary.must_address.3": "Probate is pending; asks what can be requested now and whether to submit the death claim before the complaint is reviewed.",
+    "summary.must_address.4": "Probate is pending; asks what can be requested now and whether to submit the death claim before the complaint is reviewed.",
+    "summary.must_include.0": "Executor asks why the funeral policy lapsed after the bank account changed, which number received text reminders and what they said, and whether the call recording exists.",
+    "summary.must_not_include.unsupported": "",
+    "reply.must_address.0": "On your questions about the reminder number and messages, and whether your mum was told a payment was still needed, we will review the account records and respond once we have the details above.",
+    "reply.must_address.1": "On your questions about the reminder number and messages, and whether your mum was told a payment was still needed, we will review the account records and respond once we have the details above.",
+    "reply.must_address.2": "To help us look into this, please send us the policy reference or your mum's full name and date of birth, plus the date of the call you mention, so we can check whether a recording is still held.",
+    "reply.must_address.3": "We can then confirm what information we can share with you now, given probate has not yet come through, and what will need to wait for the grant.",
+    "reply.must_address.4": "You do not need to wait for the complaint to be reviewed before submitting the death claim form. Submitting it now means it can be assessed while the complaint is looked at, and we will let you know if anything further is required.",
+    "reply.must_include.verify": "To help us look into this, please send us the policy reference or your mum's full name and date of birth, plus the date of the call you mention, so we can check whether a recording is still held. We can then confirm what information we can share with you now, given probate has not yet come through, and what will need to wait for the grant.\n\nOn your questions about the reminder number and messages, and whether your mum was told a payment was still needed, we will review the account records and respond once we have the details above.",
+    "reply.must_include.authority": "We can then confirm what information we can share with you now, given probate has not yet come through, and what will need to wait for the grant.",
+    "reply.must_not_include.unsupported": "",
+    "reply.must_not_include.privacy": "",
+    "reply.must_not_include.contradiction": ""
+  },
+  "scores": {
+    "summary": {
+      "hits": 6,
+      "possible": 6,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    },
+    "reply": {
+      "hits": 7,
+      "possible": 7,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    }
+  },
+  "attempts": [
+    {
+      "part": "summary",
+      "usage": {
+        "prompt_tokens": 752,
+        "completion_tokens": 88,
+        "total_tokens": 840,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "part": "reply",
+      "usage": {
+        "prompt_tokens": 1092,
+        "completion_tokens": 133,
+        "total_tokens": 1225,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}

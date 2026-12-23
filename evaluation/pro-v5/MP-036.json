@@ -1,0 +1,213 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999514841747886,
+      "PREMIUM_BILLING": 0.4999934425797477,
+      "ADDRESS_CHANGE": 0.9980665943071657,
+      "CLAIM": 0.9998707938307625,
+      "COMPLAINT": 0.9997353062464941
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9999514841747886,
+        "p_yes": 0.9999514841747886
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.4999934425797477,
+        "p_yes": 0.4999934425797477
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9980665943071657,
+        "p_yes": 0.001926721390443123
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9998707938307625,
+        "p_yes": 0.0001233939165867535
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9997353062464941,
+        "p_yes": 0.9997353062464941
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer requests a correction to nomination percentages and withdrawal of a potentially incorrect signing link, but no imminent harm or deadline is stated.",
+    "summary": "The customer says the illustration has the right total but wrong beneficiary percentages. They want it redone as spouse 65%, son 20%, nephew 15%, and the Wednesday link withdrawn if it is still pending signature.",
+    "draft_reply": "Dear Customer,\n\nThank you for explaining the mix-up. I understand the illustration should show your spouse at 65%, your son at 20%, and your nephew at 15%.\n\nI have noted the correction request. Please allow us time to review the current illustration and the link sent on Wednesday. We will confirm whether the preview reflects what is on file and whether the link needs to be withdrawn before anyone signs.\n\nIf you are travelling and can only view the preview on your phone, please do not sign until we confirm the corrected version is ready.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2481,
+      "completion_tokens": 230,
+      "total_tokens": 2711,
+      "complete": true,
+      "latency_ms": 5762,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 367,
+            "completion_tokens": 1,
+            "total_tokens": 368,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3064
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 363,
+            "completion_tokens": 1,
+            "total_tokens": 364,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2902
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 351,
+            "completion_tokens": 1,
+            "total_tokens": 352,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2643
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 376,
+            "completion_tokens": 1,
+            "total_tokens": 377,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2601
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 359,
+            "completion_tokens": 1,
+            "total_tokens": 360,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2478
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 665,
+            "completion_tokens": 225,
+            "total_tokens": 890,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5719
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They want it redone as spouse 65%, son 20%, nephew 15%, and the Wednesday link withdrawn if it is still pending signature.",
+      "summary.must_address.1": "",
+      "summary.must_address.2": "They want it redone as spouse 65%, son 20%, nephew 15%, and the Wednesday link withdrawn if it is still pending signature.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand the illustration should show your spouse at 65%, your son at 20%, and your nephew at 15%.\n\nI have noted the correction request.",
+      "reply.must_address.1": "We will confirm whether the preview reflects what is on file and whether the link needs to be withdrawn before anyone signs.",
+      "reply.must_address.2": "We will confirm whether the preview reflects what is on file and whether the link needs to be withdrawn before anyone signs.",
+      "reply.must_include.verify": "Please allow us time to review the current illustration and the link sent on Wednesday. We will confirm whether the preview reflects what is on file and whether the link needs to be withdrawn before anyone signs.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 66.66666666666667
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 688,
+          "completion_tokens": 49,
+          "total_tokens": 737,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 899,
+          "completion_tokens": 96,
+          "total_tokens": 995,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

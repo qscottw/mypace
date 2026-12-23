@@ -1,0 +1,205 @@
+{
+  "prediction": {
+    "classification": [],
+    "confidence": {
+      "POLICY_QUERY": 0.9999986886977652,
+      "PREMIUM_BILLING": 0.9999997615814784,
+      "ADDRESS_CHANGE": 0.9999992847442343,
+      "CLAIM": 1.0,
+      "COMPLAINT": 0.9999989271175755
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 1.1253496007565217e-07,
+        "token_probability": 0.9999986886977652
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 3.296330245232511e-08,
+        "token_probability": 0.9999997615814784
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 1.4307214629695401e-08,
+        "token_probability": 0.9999992847442343
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": null,
+        "token_probability": 1.0
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 3.7220445724944287e-07,
+        "token_probability": 0.9999989271175755
+      }
+    },
+    "draft_reply": "No reply recommended.",
+    "priority": "LOW",
+    "priority_reason": "Incoherent message with no identifiable request or deadline.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "The email contains only fragmented words and gibberish with no clear request, so no action can be identified.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2464,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 159,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 160
+          }
+        },
+        {
+          "latency_ms": 2215,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 155,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 156
+          }
+        },
+        {
+          "latency_ms": 1950,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 143,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 144
+          }
+        },
+        {
+          "latency_ms": 2289,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 168,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 169
+          }
+        },
+        {
+          "latency_ms": 2257,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 151,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 152
+          }
+        },
+        {
+          "latency_ms": 2645,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 58,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 340,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 398
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 63,
+      "latency_ms": 2685,
+      "prompt_tokens": 1116,
+      "total_tokens": 1179
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The email contains only fragmented words and gibberish with no clear request, so no action can be identified.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_include.no_reply": "No reply recommended.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 401,
+          "completion_tokens": 27,
+          "total_tokens": 428,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 457,
+          "completion_tokens": 55,
+          "total_tokens": 512,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

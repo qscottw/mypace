@@ -1,0 +1,160 @@
+{
+  "request": {
+    "subject": "Different lens allowances for my two cataract claims",
+    "text": "Dear Claims Team,\n\nI had my left eye done in January at your network day centre in Mong Kok. The right eye was supposed to be done there too, but the surgeon moved it to a private hospital after the centre cancelled my slot. He used the same toric lens model both times because of my astigmatism. On the first statement you covered the lens up to $8,000; on the second you allowed $3,000 and called it a standard implant. The hospital bill just says 'implant package', which may be part of the problem.\n\nCould you tell me whether the difference is because of the hospital, the billing description or a limit I already used? I can get the implant sticker and an itemised bill, but the hospital charges for duplicate documents, so please tell me which you actually need. The second statement arrived while I was away looking after my sister and I only opened it this morning. Can I ask for a review now and send the documents next week?",
+    "sender": "B-002@example.com",
+    "receiver": "support@mypace.example"
+  },
+  "status": 200,
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.922969815390724,
+      "PREMIUM_BILLING": 0.9971771242028253,
+      "ADDRESS_CHANGE": 0.9999853372575639,
+      "CLAIM": 0.9977820517381041,
+      "COMPLAINT": 0.8807203745620029
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.922969815390724,
+        "p_yes": 0.922969815390724
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9971771242028253,
+        "p_yes": 0.0028008658129913145
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999853372575639,
+        "p_yes": 1.9947032634931005e-06
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9977820517381041,
+        "p_yes": 0.9977820517381041
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.8807203745620029,
+        "p_yes": 0.8807203745620029
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine claim review request with no stated deadline; customer asks to send documents next week.",
+    "summary": "Customer asks why the second cataract claim allowed $3,000 for the same toric lens model versus $8,000 on the first, whether the hospital, billing description or a used limit caused it, which documents are needed, and whether review can start now with documents sent next week.",
+    "draft_reply": "Dear Customer,\n\nThank you for your email. I understand your concern about the different lens allowances on your two cataract claims, and I am sorry the second statement reached you while you were away.\n\nWe can register your review request now, and you can send the documents next week. To help us check the difference, please provide the implant sticker for the second eye and an itemised bill from the private hospital showing the implant separately from other charges. Before you pay the hospital for duplicate documents, please confirm with us which items are required, as we do not want you to incur unnecessary costs.\n\nWe will review the hospital, the billing description and any applicable limits once these are received. Please send them through our secure channel rather than by email.\n\nKind regards,\nClaims Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2304,
+      "completion_tokens": 263,
+      "total_tokens": 2567,
+      "complete": true,
+      "latency_ms": 5179,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 357,
+            "completion_tokens": 1,
+            "total_tokens": 358,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2848
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 353,
+            "completion_tokens": 1,
+            "total_tokens": 354,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2632
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 341,
+            "completion_tokens": 1,
+            "total_tokens": 342,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3113
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 366,
+            "completion_tokens": 1,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2799
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 349,
+            "completion_tokens": 1,
+            "total_tokens": 350,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3085
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 538,
+            "completion_tokens": 258,
+            "total_tokens": 796,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5061
+        }
+      ]
+    }
+  }
+}

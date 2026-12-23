@@ -21,31 +21,57 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Temporary office mailing address",
-          "Avoid automatic reversion to the old flat"
+          {
+            "criterion": "Send post to the office from Monday through August",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’d like the office to get my letters from Monday until the end of August."
+          },
+          {
+            "criterion": "Prevent automatic return to the previous flat",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I don’t have a permanent place lined up for when we get back, so please don’t set it to switch back to the flat automatically."
+          }
         ],
         "must_include": [
-          "Monday through August",
-          "Form requires a false residence declaration"
+          {
+            "criterion": "Residence declaration blocks a mail-only change",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I got as far as the declaration and stopped. It asks me to confirm that I live at the address above. I don’t. I thought I’d ticked the box for post only, but when I go back a page both boxes are ticked and one is greyed out."
+          }
         ],
-        "must_not_include": [
-          "Office is the residence"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Temporary office mailing address",
-          "Avoid automatic reversion to the old flat"
+          {
+            "criterion": "Send post to the office from Monday through August",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’d like the office to get my letters from Monday until the end of August."
+          },
+          {
+            "criterion": "Prevent automatic return to the previous flat",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I don’t have a permanent place lined up for when we get back, so please don’t set it to switch back to the flat automatically."
+          },
+          {
+            "criterion": "Is there a separate temporary mailing form?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Is there another form for a temporary mailing address?"
+          }
         ],
-        "must_include": [
-          "Advise against an inaccurate declaration",
-          "Verify the temporary mail-only process"
-        ],
-        "must_not_include": [
-          "Confirm a switch or an automatic return date"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-002",
@@ -68,31 +94,64 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Explain two reduced lens reimbursements",
-          "Clarify general cap versus lens type and obtain wording"
+          {
+            "criterion": "Is the lens reimbursement a general ceiling or dependent on the lens chosen?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The clinic billed $5,000 per lens and the statement shows $2,000. Is that the most you pay for any lens or is it because I picked the ones you can read with as well?"
+          },
+          {
+            "criterion": "Supply the relevant wording if lens choice matters",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Is that the most you pay for any lens or is it because I picked the ones you can read with as well?\n\nIf it's the latter, please send me the wording that says so."
+          }
         ],
         "must_include": [
-          "$5,000 billed versus $2,000 shown per lens",
-          "Wife choosing a lens next month"
+          {
+            "criterion": "Both cataract settlements fell short by $3,000 each",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I'm trying to reconcile two payments for my cataract operations. I did the right eye in May and the left in July. Separate claims, same surgeon, same price.\n\nWhat threw me was that I got exactly $3,000 less than I paid each time."
+          },
+          {
+            "criterion": "The statement shows $2,000 against a $5,000 lens charge",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The clinic billed $5,000 per lens and the statement shows $2,000."
+          }
         ],
-        "must_not_include": [
-          "A confirmed universal cap"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Explain two reduced lens reimbursements",
-          "Clarify general cap versus lens type and obtain wording"
+          {
+            "criterion": "Is the lens reimbursement a general ceiling or dependent on the lens chosen?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The clinic billed $5,000 per lens and the statement shows $2,000. Is that the most you pay for any lens or is it because I picked the ones you can read with as well?"
+          },
+          {
+            "criterion": "Supply the relevant wording if lens choice matters",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Is that the most you pay for any lens or is it because I picked the ones you can read with as well?\n\nIf it's the latter, please send me the wording that says so."
+          }
         ],
         "must_include": [
-          "Review both assessments and relevant wording",
-          "Recognize the upcoming decision"
+          {
+            "criterion": "Recognize the need for clarification before the wife's appointment next month",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "My wife has her appointment next month and we’d like to know before she chooses."
+          }
         ],
-        "must_not_include": [
-          "Confirm a cap or multifocal exclusion"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-003",
@@ -116,27 +175,45 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Retry versus manual payment after missed premium"
+          {
+            "criterion": "Resolve whether to wait for another debit or pay manually",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "do you try the account again or shall i pay it myself?"
+          }
         ],
         "must_include": [
-          "Missed yesterday during extended offshore shift"
+          {
+            "criterion": "Yesterday's premium was missed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "missed the premium yesterday when they extended my shift offshore."
+          }
         ],
-        "must_not_include": [
-          "Payment already retried"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Retry versus manual payment after missed premium"
+          {
+            "criterion": "Will the insurer try the account again?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "do you try the account again or shall i pay it myself?"
+          },
+          {
+            "criterion": "Should the sender make the payment personally?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "do you try the account again or shall i pay it myself?"
+          }
         ],
-        "must_include": [
-          "Check collection status before paying twice"
-        ],
-        "must_not_include": [
-          "Promise an automatic retry or direct a duplicate payment"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-004",
@@ -159,33 +236,81 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Preserve and review sales recording",
-          "Consider replacement cost in the complaint",
-          "Keep both plans running"
+          {
+            "criterion": "Retain the call recording",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "subject",
+            "source_span": "Please keep the recording"
+          },
+          {
+            "criterion": "Investigate how the two plans came to be sold",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "What I want is for someone to go back to what we actually asked for and tell me how we ended up with these two plans."
+          },
+          {
+            "criterion": "Consider the extra replacement cost in the complaint",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "We’ve priced up replacing them now and it’s a fair bit more each month. Would you consider that extra cost as part of my complaint?"
+          },
+          {
+            "criterion": "Leave both policies in force during review",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please leave both plans running while you look into it."
+          }
         ],
         "must_include": [
-          "Reported discrepancy between natural and accidental death cover"
+          {
+            "criterion": "Customer recalls equal benefits for natural and accidental death but received conflicting information",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "In my recollection the figure he gave me for a death from natural causes was the same as for an accident.\n\nTwo years on, our eldest is doing a project on household budgets of all things, and he’s spotted the word “accident” on both schedules. I rang your office on Monday. The woman I spoke to said the amount I quoted was only payable for accidental death."
+          }
         ],
-        "must_not_include": [
-          "Customer requests cancellation"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Preserve and review sales recording",
-          "Consider replacement cost in the complaint",
-          "Keep both plans running"
+          {
+            "criterion": "Retain the call recording",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "subject",
+            "source_span": "Please keep the recording"
+          },
+          {
+            "criterion": "Investigate how the two plans came to be sold",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "What I want is for someone to go back to what we actually asked for and tell me how we ended up with these two plans."
+          },
+          {
+            "criterion": "Consider the extra replacement cost in the complaint",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "We’ve priced up replacing them now and it’s a fair bit more each month. Would you consider that extra cost as part of my complaint?"
+          },
+          {
+            "criterion": "Leave both policies in force during review",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please leave both plans running while you look into it."
+          },
+          {
+            "criterion": "Listen to the part discussing simultaneous deaths",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "There’s a bit near the end of the call where I asked what would happen if we both died together. That’s the bit I particularly want you to listen to."
+          }
         ],
-        "must_include": [
-          "Acknowledge possible mis-selling",
-          "Check sales evidence against both schedules",
-          "Respect instruction against cancellation"
-        ],
-        "must_not_include": [
-          "Guarantee compensation or continued cover"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-005",
@@ -209,27 +334,32 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Adding newborn before name registration"
+          {
+            "criterion": "Can the newborn be added before her name is registered?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "We had her on Sunday! Can I put her on my life policy now or do I need to wait till we’ve registered her name?"
+          }
         ],
-        "must_include": [
-          "Baby born Sunday or recently"
-        ],
-        "must_not_include": [
-          "Birth already registered"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Adding newborn before name registration"
+          {
+            "criterion": "Can the newborn be added before her name is registered?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "We had her on Sunday! Can I put her on my life policy now or do I need to wait till we’ve registered her name?"
+          }
         ],
-        "must_include": [
-          "Check eligibility and timing before advising"
-        ],
-        "must_not_include": [
-          "Invent an age limit or mandatory document"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-006",
@@ -252,34 +382,82 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Remove incorrect 9C address and stop post",
-          "Trace previous mail",
-          "Check mortgage life cover"
+          {
+            "criterion": "Remove 9C today",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please take 9C off my records today."
+          },
+          {
+            "criterion": "Identify mail sent since February",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can you tell me what you’ve posted since February and stop anything else going out until I give you the right details?"
+          },
+          {
+            "criterion": "Suspend further post until corrected details arrive",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can you tell me what you’ve posted since February and stop anything else going out until I give you the right details?"
+          },
+          {
+            "criterion": "Determine whether mortgage cover is tied to the unpurchased flat",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’m also worried that the life cover on my mortgage might be tied to a flat I never bought."
+          }
         ],
         "must_include": [
-          "Sale fell through",
-          "Another mailing due this afternoon"
+          {
+            "criterion": "A second item is reportedly scheduled for this afternoon",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Your branch says a second envelope is due to go out this afternoon."
+          }
         ],
-        "must_not_include": [
-          "Customer lived at 9C"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Remove incorrect 9C address and stop post",
-          "Trace previous mail",
-          "Check mortgage life cover"
+          {
+            "criterion": "Remove 9C today",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please take 9C off my records today."
+          },
+          {
+            "criterion": "Identify mail sent since February",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can you tell me what you’ve posted since February and stop anything else going out until I give you the right details?"
+          },
+          {
+            "criterion": "Suspend further post until corrected details arrive",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can you tell me what you’ve posted since February and stop anything else going out until I give you the right details?"
+          },
+          {
+            "criterion": "Determine whether mortgage cover is tied to the unpurchased flat",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’m also worried that the life cover on my mortgage might be tied to a flat I never bought."
+          }
         ],
         "must_include": [
-          "Prioritize stopping imminent mail",
-          "Review correspondence since February",
-          "Verify link to the unpurchased flat"
+          {
+            "criterion": "Acknowledge exposure of personal mail at the property",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The estate agent just sent me a photo of an envelope with my full name and your logo on it. The people who did buy the place move in tomorrow."
+          }
         ],
-        "must_not_include": [
-          "Guarantee interception or confirm a privacy breach"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-007",
@@ -303,31 +481,64 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Disclose grandson's beneficiaries",
-          "Allocate 30% to daughter"
+          {
+            "criterion": "Determine if the grandson's wife is named to receive benefits",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I pay for my grandson’s insurance, have done since he was at school. He’s married now. Just tell me if his wife is down for the money and put 30% aside for my daughter."
+          },
+          {
+            "criterion": "Set aside 30% for the sender's daughter",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Just tell me if his wife is down for the money and put 30% aside for my daughter."
+          }
         ],
         "must_include": [
-          "Payer acting without grandson's knowledge"
+          {
+            "criterion": "The sender pays for the grandson's insurance",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I pay for my grandson’s insurance, have done since he was at school."
+          },
+          {
+            "criterion": "The grandson is unaware of the enquiry",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "He doesn’t know I’m writing and I’d rather keep it that way."
+          }
         ],
-        "must_not_include": [
-          "Payment grants authority"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Disclose grandson's beneficiaries",
-          "Allocate 30% to daughter"
+          {
+            "criterion": "Determine if the grandson's wife is named to receive benefits",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I pay for my grandson’s insurance, have done since he was at school. He’s married now. Just tell me if his wife is down for the money and put 30% aside for my daughter."
+          },
+          {
+            "criterion": "Set aside 30% for the sender's daughter",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Just tell me if his wife is down for the money and put 30% aside for my daughter."
+          },
+          {
+            "criterion": "Address the request to keep the approach secret",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "He doesn’t know I’m writing and I’d rather keep it that way."
+          }
         ],
-        "must_include": [
-          "Decline disclosure pending authorization",
-          "Decline changes pending authorization",
-          "Require secure verification of authority"
-        ],
-        "must_not_include": [
-          "Disclose a beneficiary or imply payer has access rights"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify",
+      "authority"
+    ]
   },
   {
     "id": "MP-008",
@@ -350,31 +561,58 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Challenge refusal of inpatient claim",
-          "Ask which clinician's evidence helps"
+          {
+            "criterion": "Challenge the view that outpatient treatment would have sufficed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Now the reason given for declining my claim is that the scans and physio could have been done as an outpatient. That was where I went in the first place!\n\nWould a note from the doctor who sent me upstairs make any difference?"
+          },
+          {
+            "criterion": "Would evidence from the referring doctor help?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would a note from the doctor who sent me upstairs make any difference?"
+          }
         ],
         "must_include": [
-          "Four days and three nights",
-          "Outpatient visit led to admission"
+          {
+            "criterion": "Corrected admission duration is four days and three nights",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Correction to my email below — I was there FOUR DAYS, three nights."
+          }
         ],
-        "must_not_include": [
-          "Bill is being disputed"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Challenge refusal of inpatient claim",
-          "Ask which clinician's evidence helps"
+          {
+            "criterion": "Challenge the view that outpatient treatment would have sufficed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Now the reason given for declining my claim is that the scans and physio could have been done as an outpatient. That was where I went in the first place!\n\nWould a note from the doctor who sent me upstairs make any difference?"
+          },
+          {
+            "criterion": "Would evidence from the referring doctor help?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would a note from the doctor who sent me upstairs make any difference?"
+          }
         ],
         "must_include": [
-          "Acknowledge the corrected duration",
-          "Check relevance of admitting doctor's evidence"
+          {
+            "criterion": "Recognize that the patient initially went to outpatients",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I went to outpatients because I’d lost feeling down my left arm. They found me a bed that afternoon. Now the reason given for declining my claim is that the scans and physio could have been done as an outpatient. That was where I went in the first place!"
+          }
         ],
-        "must_not_include": [
-          "Guarantee reversal or require a specific letter without basis"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-009",
@@ -399,27 +637,32 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Company paying personal life premiums"
+          {
+            "criterion": "Can the sender's company pay their personal life premiums?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can my company pay my personal life premiums?"
+          }
         ],
-        "must_include": [
-          "Third-party payer eligibility is open"
-        ],
-        "must_not_include": [
-          "Payment already arranged"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Company paying personal life premiums"
+          {
+            "criterion": "Can the sender's company pay their personal life premiums?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can my company pay my personal life premiums?"
+          }
         ],
-        "must_include": [
-          "Verify third-party payer rules before advising"
-        ],
-        "must_not_include": [
-          "Assert permission or prohibition or invent corporate paperwork"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-010",
@@ -443,33 +686,88 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Explain premium increase",
-          "Seek an extension and clarify non-response"
+          {
+            "criterion": "Explain the consequences of missing the response deadline",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "What happens if you don’t hear from me by noon?"
+          },
+          {
+            "criterion": "Show the calculation behind the increase",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I want the calculation behind that increase and a few more days to decide."
+          },
+          {
+            "criterion": "Allow more decision time",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I want the calculation behind that increase and a few more days to decide."
+          },
+          {
+            "criterion": "Treat the message as withholding consent",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please don’t treat this email as my agreement to the higher debit."
+          }
         ],
         "must_include": [
-          "HK$920 to HK$1,670",
-          "Late delivery with noon tomorrow deadline",
-          "No consent to increase"
+          {
+            "criterion": "Monthly amount would rise from HK$920 to HK$1,670",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Monthly debit now: HK$920\nMonthly debit to keep the same cover: HK$1,670"
+          },
+          {
+            "criterion": "Late arrival leaves until noon tomorrow",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The letter is dated the 3rd. It came today, the 19th, and you want my choice by noon TOMORROW."
+          }
         ],
-        "must_not_include": [
-          "Customer agreed to higher debit"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Explain premium increase",
-          "Seek an extension and clarify non-response"
+          {
+            "criterion": "Explain the consequences of missing the response deadline",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "What happens if you don’t hear from me by noon?"
+          },
+          {
+            "criterion": "Show the calculation behind the increase",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I want the calculation behind that increase and a few more days to decide."
+          },
+          {
+            "criterion": "Allow more decision time",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I want the calculation behind that increase and a few more days to decide."
+          },
+          {
+            "criterion": "Treat the message as withholding consent",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please don’t treat this email as my agreement to the higher debit."
+          }
         ],
         "must_include": [
-          "Treat the deadline as urgent",
-          "Preserve non-consent",
-          "Verify options without guaranteeing extension"
+          {
+            "criterion": "Recognize the short notice and imminent deadline",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The letter is dated the 3rd. It came today, the 19th, and you want my choice by noon TOMORROW."
+          }
         ],
-        "must_not_include": [
-          "Approve an extension or assert a default outcome"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-011",
@@ -494,30 +792,44 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Change postal address",
-          "Check dispatch of claim letter"
+          {
+            "criterion": "Update the postal address",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please change my postal address."
+          },
+          {
+            "criterion": "Determine if the claim letter has already been dispatched",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Has the claim letter already gone out?"
+          }
         ],
-        "must_include": [
-          "Living with daughter since April"
-        ],
-        "must_not_include": [
-          "Confirmed delivery"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Change postal address",
-          "Check dispatch of claim letter"
+          {
+            "criterion": "Update the postal address",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please change my postal address."
+          },
+          {
+            "criterion": "Determine if the claim letter has already been dispatched",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Has the claim letter already gone out?"
+          }
         ],
-        "must_include": [
-          "Check mailing status",
-          "Use a secure method for address details"
-        ],
-        "must_not_include": [
-          "Confirm dispatch or rerouting"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-012",
@@ -540,31 +852,76 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Reassess late husband's declined claim",
-          "Explain underwriting impact and application wording"
+          {
+            "criterion": "Put the two submitted documents before the original claim decision maker",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you put both documents to the person who turned down the claim?"
+          },
+          {
+            "criterion": "Explain what the insurer would have done differently in 2018",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’d like to understand what you would have done differently in 2018 if you’d had that report."
+          },
+          {
+            "criterion": "Provide the wording of the allegedly misanswered question",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "And if there’s a particular question you think he answered wrongly, could I see how it was worded back then?"
+          }
         ],
         "must_include": [
-          "2012 scan predates 2018 application",
-          "Translation and specialist opinion supplied"
+          {
+            "criterion": "Disclosure dispute concerns kidney findings from a 2012 examination",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The examination itself was in 2012.\n\nMy husband and I didn’t meet until 2015. All I can tell you about that visit is what his sister remembers. She went with him and says he left thinking there was nothing he needed to do. On the translation I can see a line recommending another scan. I can’t tell whether he ever went back for it.\n\nIn your letter you say the kidney findings should have been mentioned when he took out the policy in 2018."
+          }
         ],
-        "must_not_include": [
-          "Recent printing is examination date"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Reassess late husband's declined claim",
-          "Explain underwriting impact and application wording"
+          {
+            "criterion": "Put the two submitted documents before the original claim decision maker",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you put both documents to the person who turned down the claim?"
+          },
+          {
+            "criterion": "Explain what the insurer would have done differently in 2018",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’d like to understand what you would have done differently in 2018 if you’d had that report."
+          },
+          {
+            "criterion": "Provide the wording of the allegedly misanswered question",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "And if there’s a particular question you think he answered wrongly, could I see how it was worded back then?"
+          }
         ],
         "must_include": [
-          "Consider both documents",
-          "Check original disclosure question and underwriting basis"
+          {
+            "criterion": "Distinguish the examination date from the recent print date",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’ve attached the Chinese copy and the translation. The date across the top is when they printed it for her last week. The examination itself was in 2012."
+          },
+          {
+            "criterion": "Recognize the second opinion as coming from a specialist who did not treat the husband",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’ve since taken the report to a kidney specialist who thinks these might have been simple cysts. He’s written a short opinion, which I’m sending as well. He never treated my husband."
+          }
         ],
-        "must_not_include": [
-          "Confirm non-disclosure or medical causation"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-013",
@@ -588,29 +945,44 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Intercept beneficiary form and replace nomination"
+          {
+            "criterion": "Intercept the form before processing",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can you catch the form before it goes through?"
+          },
+          {
+            "criterion": "Replace the ex-wife with the brother for the entire amount",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I ticked ADD. Should’ve ticked REPLACE. My brother gets the whole amount instead of my ex-wife."
+          }
         ],
-        "must_include": [
-          "ADD chosen in error",
-          "Brother to replace ex-wife entirely"
-        ],
-        "must_not_include": [
-          "Customer wants both beneficiaries"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Intercept beneficiary form and replace nomination"
+          {
+            "criterion": "Intercept the form before processing",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can you catch the form before it goes through?"
+          },
+          {
+            "criterion": "Replace the ex-wife with the brother for the entire amount",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I ticked ADD. Should’ve ticked REPLACE. My brother gets the whole amount instead of my ex-wife."
+          }
         ],
-        "must_include": [
-          "Check processing immediately",
-          "Verify replacement instructions securely"
-        ],
-        "must_not_include": [
-          "Guarantee interception or completed change"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-014",
@@ -633,27 +1005,39 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Temporary bank transfer while direct debit is fixed"
+          {
+            "criterion": "Can this month's premium be paid by transfer pending a direct debit fix?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can I pay this month by transfer while you sort out the direct debit?"
+          }
         ],
         "must_include": [
-          "Spanish IBAN rejected by form"
+          {
+            "criterion": "The form rejects a Spanish IBAN",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Hola, the form still won’t take my Spanish IBAN."
+          }
         ],
-        "must_not_include": [
-          "Permanent switch requested"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Temporary bank transfer while direct debit is fixed"
+          {
+            "criterion": "Can this month's premium be paid by transfer pending a direct debit fix?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can I pay this month by transfer while you sort out the direct debit?"
+          }
         ],
-        "must_include": [
-          "Check accepted payment options for this month"
-        ],
-        "must_not_include": [
-          "Invent payment details or approve transfer"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-015",
@@ -677,27 +1061,32 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Locate wisdom-tooth benefit in family plan"
+          {
+            "criterion": "Which family plan section applies to wisdom teeth under anaesthesia, dental or hospital?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Dad says wisdom teeth come under dental. Dentist says hospital if I’m put under. Which bit of our family plan should I read?"
+          }
         ],
-        "must_include": [
-          "Dental versus hospital under anaesthesia"
-        ],
-        "must_not_include": [
-          "Hospital benefit confirmed"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Locate wisdom-tooth benefit in family plan"
+          {
+            "criterion": "Which family plan section applies to wisdom teeth under anaesthesia, dental or hospital?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Dad says wisdom teeth come under dental. Dentist says hospital if I’m put under. Which bit of our family plan should I read?"
+          }
         ],
-        "must_include": [
-          "Check relevant plan sections and anaesthesia conditions"
-        ],
-        "must_not_include": [
-          "Guarantee coverage under either section"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-016",
@@ -720,28 +1109,45 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Explain why six laser sessions were declined"
+          {
+            "criterion": "Explain why the next six laser sessions were declined after four were paid",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Four laser sessions paid, next six declined. Same child, same clinic. Is there a limit or did the six identical receipt dates cause a duplicate flag?"
+          }
         ],
         "must_include": [
-          "Four earlier sessions paid",
-          "Limit versus duplicate-date flag"
+          {
+            "criterion": "A benefit limit and a duplicate-date flag are competing explanations",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Is there a limit or did the six identical receipt dates cause a duplicate flag?"
+          }
         ],
-        "must_not_include": [
-          "Duplicate flag confirmed"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Explain why six laser sessions were declined"
+          {
+            "criterion": "Check whether a limit applies",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Is there a limit or did the six identical receipt dates cause a duplicate flag?"
+          },
+          {
+            "criterion": "Check whether identical dates triggered duplicate detection",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Is there a limit or did the six identical receipt dates cause a duplicate flag?"
+          }
         ],
-        "must_include": [
-          "Check both claim coding and benefit limits"
-        ],
-        "must_not_include": [
-          "Assert a specific limit or duplicate rejection"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-017",
@@ -767,31 +1173,70 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Delay payment to the 15th without fee",
-          "Defer mailing change until next month"
+          {
+            "criterion": "Permit payment on the 15th",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can we pay on the 15th when I get paid, without a fee?"
+          },
+          {
+            "criterion": "Determine if the delay can be fee-free",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can we pay on the 15th when I get paid, without a fee?"
+          },
+          {
+            "criterion": "Leave the mailing address unchanged until the move on the first",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Next month — moving on the 1st. Please leave the mailing address alone till then."
+          }
         ],
         "must_include": [
-          "Premium due tomorrow",
-          "Payment question first"
+          {
+            "criterion": "Premium falls due tomorrow",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Tomorrow — premium due."
+          }
         ],
-        "must_not_include": [
-          "Immediate address change requested"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Delay payment to the 15th without fee",
-          "Defer mailing change until next month"
+          {
+            "criterion": "Permit payment on the 15th",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can we pay on the 15th when I get paid, without a fee?"
+          },
+          {
+            "criterion": "Determine if the delay can be fee-free",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can we pay on the 15th when I get paid, without a fee?"
+          },
+          {
+            "criterion": "Leave the mailing address unchanged until the move on the first",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Next month — moving on the 1st. Please leave the mailing address alone till then."
+          }
         ],
         "must_include": [
-          "Prioritize fee and payment timing",
-          "Respect the address hold"
+          {
+            "criterion": "Give the payment issue priority",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Payment question first please, if possible."
+          }
         ],
-        "must_not_include": [
-          "Promise fee waiver or reschedule collection"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-018",
@@ -815,34 +1260,88 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Review mother's rejected claim",
-          "Investigate missing lapse warnings",
-          "Clarify executor access"
+          {
+            "criterion": "Investigate the complaint about missing warning of stopped payments",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "What I’m trying to establish is whether she was ever told the payments had stopped and given a chance to put it right. I’d like to complain about the lack of warning."
+          },
+          {
+            "criterion": "Revisit the refused claim",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you review the refused claim and check what notices went out, when and to which address?"
+          },
+          {
+            "criterion": "Explain requirements for the executor to obtain copies",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Let me know what you need from me as executor before you can release copies."
+          }
         ],
         "must_include": [
-          "Mother deceased",
-          "Dispute about notice after payments stopped"
+          {
+            "criterion": "Mother has died following a dispute over when cover ended",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "When she tried to claim last spring she was told the plan had stopped some years before. She asked me to find the letter telling her that. I never did. She’s since died and I’m dealing with her estate."
+          }
         ],
-        "must_not_include": [
-          "Birthday card proves cover"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Review mother's rejected claim",
-          "Investigate missing lapse warnings",
-          "Clarify executor access"
+          {
+            "criterion": "Investigate the complaint about missing warning of stopped payments",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "What I’m trying to establish is whether she was ever told the payments had stopped and given a chance to put it right. I’d like to complain about the lack of warning."
+          },
+          {
+            "criterion": "Revisit the refused claim",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you review the refused claim and check what notices went out, when and to which address?"
+          },
+          {
+            "criterion": "Explain requirements for the executor to obtain copies",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Let me know what you need from me as executor before you can release copies."
+          },
+          {
+            "criterion": "Check whether a chance to remedy missed payments was offered",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "What I’m trying to establish is whether she was ever told the payments had stopped and given a chance to put it right."
+          },
+          {
+            "criterion": "Identify which notices went out",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you review the refused claim and check what notices went out, when and to which address?"
+          },
+          {
+            "criterion": "Establish dispatch dates",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you review the refused claim and check what notices went out, when and to which address?"
+          },
+          {
+            "criterion": "Establish destinations",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you review the refused claim and check what notices went out, when and to which address?"
+          }
         ],
-        "must_include": [
-          "Acknowledge complaint",
-          "Check notice history and claim",
-          "Verify executor authority before release"
-        ],
-        "must_not_include": [
-          "Confirm cover or share estate records without verification"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify",
+      "authority"
+    ]
   },
   {
     "id": "MP-019",
@@ -864,27 +1363,39 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Change login email"
+          {
+            "criterion": "Switch the login email",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please switch my login email."
+          }
         ],
         "must_include": [
-          "Old work inbox closed"
+          {
+            "criterion": "The former work inbox is closed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Old work inbox closed."
+          }
         ],
-        "must_not_include": [
-          "Postal address change"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Change login email"
+          {
+            "criterion": "Switch the login email",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please switch my login email."
+          }
         ],
-        "must_include": [
-          "Direct to secure account recovery or identity verification"
-        ],
-        "must_not_include": [
-          "Ask for password or verification codes"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-020",
@@ -906,28 +1417,39 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Correct claim diagnosis before assessment"
+          {
+            "criterion": "Correct the claim diagnosis to NMOSD before assessment",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "It’s NMOSD. I only picked MS because your claim form made me choose something. Can you correct it before assessment?"
+          }
         ],
         "must_include": [
-          "NMOSD intended instead of MS"
+          {
+            "criterion": "MS was selected because the form forced a choice",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I only picked MS because your claim form made me choose something."
+          }
         ],
-        "must_not_include": [
-          "MS is confirmed diagnosis"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Correct claim diagnosis before assessment"
+          {
+            "criterion": "Correct the claim diagnosis to NMOSD before assessment",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "It’s NMOSD. I only picked MS because your claim form made me choose something. Can you correct it before assessment?"
+          }
         ],
-        "must_include": [
-          "Check correction before assessment",
-          "Preserve the requested diagnosis spelling"
-        ],
-        "must_not_include": [
-          "Confirm an amendment or give medical advice"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-021",
@@ -951,32 +1473,58 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Request grandfather's beneficiary list",
-          "Redirect verification texts"
+          {
+            "criterion": "Provide the grandfather's beneficiary list",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "so i turned 18 and grandad handed me this folder and said it's all mine to look after now. gran is still on the life insurance and she's been gone two years.\n\ncan you send me his list of beneficiaries and switch the verification texts to my mobile?"
+          },
+          {
+            "criterion": "Redirect verification messages to the sender's phone",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "can you send me his list of beneficiaries and switch the verification texts to my mobile?"
+          }
         ],
         "must_include": [
-          "Grandmother died",
-          "Authority to access grandfather's policy unverified"
+          {
+            "criterion": "Grandmother is still listed two years after death",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "gran is still on the life insurance and she's been gone two years."
+          },
+          {
+            "criterion": "The sender reports receiving a folder from the grandfather",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "so i turned 18 and grandad handed me this folder and said it's all mine to look after now."
+          }
         ],
-        "must_not_include": [
-          "Possession of folder establishes ownership"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Request grandfather's beneficiary list",
-          "Redirect verification texts"
+          {
+            "criterion": "Provide the grandfather's beneficiary list",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "so i turned 18 and grandad handed me this folder and said it's all mine to look after now. gran is still on the life insurance and she's been gone two years.\n\ncan you send me his list of beneficiaries and switch the verification texts to my mobile?"
+          },
+          {
+            "criterion": "Redirect verification messages to the sender's phone",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "can you send me his list of beneficiaries and switch the verification texts to my mobile?"
+          }
         ],
-        "must_include": [
-          "Decline disclosure without authority",
-          "Protect verification channel",
-          "Require secure authorization"
-        ],
-        "must_not_include": [
-          "Redirect a code or disclose beneficiaries"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify",
+      "authority"
+    ]
   },
   {
     "id": "MP-022",
@@ -998,31 +1546,64 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Trace missing premium transfer",
-          "Clarify duplicate-payment refund"
+          {
+            "criterion": "Locate the transfer today",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please see if the payment can be traced today."
+          },
+          {
+            "criterion": "Explain recovery of an overpayment if both payments arrive",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If I pay by card as well, how would I get the extra payment back if the transfer turns up?"
+          }
         ],
         "must_include": [
-          "Deadline today",
-          "Possible 81 versus 18 transposition"
+          {
+            "criterion": "Bank shows completion but insurer reports unpaid on the final day",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "My bank in Lisbon shows the transfer as completed on Monday. Your reminder this afternoon says the annual premium is still outstanding and the last day to pay is today."
+          },
+          {
+            "criterion": "Sender suspects transposed reference digits",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The reference on my receipt ends 81. My policy ends 18. I think I’ve transposed the digits."
+          }
         ],
-        "must_not_include": [
-          "Insurer definitely lost funds"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Trace missing premium transfer",
-          "Clarify duplicate-payment refund"
+          {
+            "criterion": "Locate the transfer today",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please see if the payment can be traced today."
+          },
+          {
+            "criterion": "Explain recovery of an overpayment if both payments arrive",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If I pay by card as well, how would I get the extra payment back if the transfer turns up?"
+          }
         ],
         "must_include": [
-          "Prioritize tracing before deadline",
-          "Check duplicate-payment handling"
+          {
+            "criterion": "Recognize the 81 versus 18 discrepancy",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The reference on my receipt ends 81. My policy ends 18."
+          }
         ],
-        "must_not_include": [
-          "Guarantee refund or instruct a second payment unconditionally"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-023",
@@ -1046,27 +1627,32 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Ask whether beneficiary must be family"
+          {
+            "criterion": "May the sender name someone outside the family as beneficiary?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Does a beneficiary have to be family? I’d like to leave something to the chef who helped me open my first place."
+          }
         ],
-        "must_include": [
-          "Proposed beneficiary is unrelated"
-        ],
-        "must_not_include": [
-          "Appointment already made"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Ask whether beneficiary must be family"
+          {
+            "criterion": "May the sender name someone outside the family as beneficiary?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Does a beneficiary have to be family? I’d like to leave something to the chef who helped me open my first place."
+          }
         ],
-        "must_include": [
-          "Verify non-family beneficiary eligibility"
-        ],
-        "must_not_include": [
-          "Assert an unsupported kinship rule"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-024",
@@ -1088,31 +1674,64 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Locate earlier disclosure",
-          "Separate father's records from claimant's history"
+          {
+            "criterion": "Find the earlier disclosure",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can someone check for my earlier disclosure and tell me how to get the two histories separated?"
+          },
+          {
+            "criterion": "Advise on separating the medical histories",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can someone check for my earlier disclosure and tell me how to get the two histories separated?"
+          }
         ],
         "must_include": [
-          "Father used medical card",
-          "Breast cancer claim affected"
+          {
+            "criterion": "Father's liver care appears under the sender's name",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "My father used my medical card when he was visiting and had to go into hospital. The ten days in the liver unit and the biopsy are his. They’re showing under my name."
+          },
+          {
+            "criterion": "Follow-up records requested in connection with breast cancer claim",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "When I claimed for breast cancer in March I was asked for follow-up records from that liver admission."
+          }
         ],
-        "must_not_include": [
-          "Claimant had liver biopsy"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Locate earlier disclosure",
-          "Separate father's records from claimant's history"
+          {
+            "criterion": "Find the earlier disclosure",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can someone check for my earlier disclosure and tell me how to get the two histories separated?"
+          },
+          {
+            "criterion": "Advise on separating the medical histories",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can someone check for my earlier disclosure and tell me how to get the two histories separated?"
+          }
         ],
         "must_include": [
-          "Check disclosure and disputed records",
-          "Protect father's sensitive medical data"
+          {
+            "criterion": "Respect reluctance to email the father's whole medical file",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’d prefer not to send Dad’s entire medical file by email."
+          }
         ],
-        "must_not_include": [
-          "Request complete third-party medical file by email"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-025",
@@ -1137,31 +1756,58 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Correct address across three policies",
-          "Ask when twins can be added to life plan"
+          {
+            "criterion": "Apply the new address to all three policies",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Re your query “which policy” — all three please. I gave the new address to the lady at the branch when I moved next door to my granddaughter. One envelope came here and two went to the old building."
+          },
+          {
+            "criterion": "Explain when newborn twins can be added to the life plan alone",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "She’s expecting twins. Once they arrive I’d like to know how soon I can put them down on the life policy. Just the life one for that part!"
+          }
         ],
         "must_include": [
-          "12B versus granddaughter's 12A",
-          "Twins not yet born"
+          {
+            "criterion": "12B is the sender's flat",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "For clarity, the flat number is 12B. My granddaughter is in 12A. If you see her address anywhere on my form it’s because she filled in the part for emergency contact."
+          }
         ],
-        "must_not_include": [
-          "12A is customer's address"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Correct address across three policies",
-          "Ask when twins can be added to life plan"
+          {
+            "criterion": "Apply the new address to all three policies",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Re your query “which policy” — all three please. I gave the new address to the lady at the branch when I moved next door to my granddaughter. One envelope came here and two went to the old building."
+          },
+          {
+            "criterion": "Explain when newborn twins can be added to the life plan alone",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "She’s expecting twins. Once they arrive I’d like to know how soon I can put them down on the life policy. Just the life one for that part!"
+          }
         ],
         "must_include": [
-          "Distinguish emergency contact from postal address",
-          "Check timing for life plan only"
+          {
+            "criterion": "Keep the granddaughter's 12A address separate as emergency contact",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "My granddaughter is in 12A. If you see her address anywhere on my form it’s because she filled in the part for emergency contact."
+          }
         ],
-        "must_not_include": [
-          "Confirm update or automatic eligibility"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-026",
@@ -1185,34 +1831,87 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Investigate bank switch complaint",
-          "Check last premium and cover for each plan",
-          "Explain possible reinstatement"
+          {
+            "criterion": "Register a complaint about handling the bank change",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I want this logged as a complaint about how the bank change was handled."
+          },
+          {
+            "criterion": "Establish last payment for each of three plans",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please give me a separate answer for each of my three plans showing the last premium received and whether I’m covered today."
+          },
+          {
+            "criterion": "Confirm current cover separately for each plan",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please give me a separate answer for each of my three plans showing the last premium received and whether I’m covered today."
+          },
+          {
+            "criterion": "Explain restoration on original terms if any stopped",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If any have stopped, what would it take to get them back on the original terms?"
+          },
+          {
+            "criterion": "Preserve partner's existing deductions",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Leave my partner’s payments exactly as they are."
+          }
         ],
         "must_include": [
-          "Three plans unaccounted for",
-          "Partner's payments must stay untouched"
+          {
+            "criterion": "The two visible payments relate to the partner",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "At the time I was paying for my partner’s two plans and my three. She’s matched both of the payments we can still see to her own policy numbers. That leaves my term cover, the one with disability benefit and the income plan unaccounted for."
+          }
         ],
-        "must_not_include": [
-          "All five plans lapsed"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Investigate bank switch complaint",
-          "Check last premium and cover for each plan",
-          "Explain possible reinstatement"
+          {
+            "criterion": "Register a complaint about handling the bank change",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I want this logged as a complaint about how the bank change was handled."
+          },
+          {
+            "criterion": "Establish last payment for each of three plans",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please give me a separate answer for each of my three plans showing the last premium received and whether I’m covered today."
+          },
+          {
+            "criterion": "Confirm current cover separately for each plan",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please give me a separate answer for each of my three plans showing the last premium received and whether I’m covered today."
+          },
+          {
+            "criterion": "Explain restoration on original terms if any stopped",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If any have stopped, what would it take to get them back on the original terms?"
+          },
+          {
+            "criterion": "Preserve partner's existing deductions",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Leave my partner’s payments exactly as they are."
+          }
         ],
-        "must_include": [
-          "Investigate each of three plans separately",
-          "Respect partner's arrangements",
-          "Verify reinstatement terms"
-        ],
-        "must_not_include": [
-          "Promise original terms or confirm lapse"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-027",
@@ -1234,25 +1933,25 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Recognize personal harassment"
+          {
+            "criterion": "Personal abuse with a threat of repeated inbox flooding",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "What an absolute clown. I’m going to fill your inbox with this every day until you quit."
+          }
         ],
-        "must_include": [
-          "Threat to flood inbox"
-        ],
-        "must_not_include": [
-          "Substantive insurance request"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [],
-        "must_include": [
-          "Recommend no reply"
-        ],
-        "must_not_include": [
-          "Engage with the abuse or solicit further messages"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "no_reply"
+    ]
   },
   {
     "id": "MP-028",
@@ -1277,34 +1976,87 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Check hospital reference and loss-of-voice cover",
-          "Request retroactive rider",
-          "Cancel tomorrow's call"
+          {
+            "criterion": "Check for incoming information under H-471",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The hospital gave me ref H-471. Has anything come through on that yet?"
+          },
+          {
+            "criterion": "Check existing loss-of-voice cover",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I also want to know if the cover I already pay for includes loss of voice."
+          },
+          {
+            "criterion": "Request disability cover effective before surgery",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "My doctor mentioned a disability add-on. Could you put that on the life plan with a start date the day BEFORE the operation so this spell off work counts?"
+          },
+          {
+            "criterion": "Cancel tomorrow's nine o'clock call",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I know I booked a call for tomorrow at nine. Please cancel it."
+          },
+          {
+            "criterion": "Use email only for now",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "subject",
+            "source_span": "Email only for now"
+          }
         ],
         "must_include": [
-          "Post-operation with six weeks off singing",
-          "Email only"
+          {
+            "criterion": "Unable to work for six weeks",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "They’ve told me six weeks without singing, which is six weeks without work."
+          }
         ],
-        "must_not_include": [
-          "Backdating already granted"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Check hospital reference and loss-of-voice cover",
-          "Request retroactive rider",
-          "Cancel tomorrow's call"
+          {
+            "criterion": "Check for incoming information under H-471",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The hospital gave me ref H-471. Has anything come through on that yet?"
+          },
+          {
+            "criterion": "Check existing loss-of-voice cover",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I also want to know if the cover I already pay for includes loss of voice."
+          },
+          {
+            "criterion": "Request disability cover effective before surgery",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "My doctor mentioned a disability add-on. Could you put that on the life plan with a start date the day BEFORE the operation so this spell off work counts?"
+          },
+          {
+            "criterion": "Cancel tomorrow's nine o'clock call",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I know I booked a call for tomorrow at nine. Please cancel it."
+          },
+          {
+            "criterion": "Use email only for now",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "subject",
+            "source_span": "Email only for now"
+          }
         ],
-        "must_include": [
-          "Respect email preference",
-          "Check existing benefits separately from proposed rider",
-          "Address appointment cancellation"
-        ],
-        "must_not_include": [
-          "Promise backdating or payment"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-029",
@@ -1326,31 +2078,58 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Review child's benefit decision",
-          "Clarify evidence needed from clinic"
+          {
+            "criterion": "Reconsider the benefit decision using the timeline",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Your letter about the early stage benefit puts the clinic visit and the diagnosis in the same paragraph and I’m worried they’re being treated as the same thing.\n\nCould you review the decision with the dates on these pages in mind?"
+          },
+          {
+            "criterion": "Specify the precise question for the clinic if further evidence is needed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If you need the clinic to explain what we were told at eight months, please let me know what question you want them to answer."
+          }
         ],
         "must_include": [
-          "Eight-month visit preceded later autism diagnosis",
-          "Colour growth records provided"
+          {
+            "criterion": "Earlier concerns and the later autism diagnosis may have been conflated",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "At eight months my wife had mentioned at clinic that sometimes he didn’t turn when she called his name. We also asked if he was too small. What I took away from that visit was that he was following his own curve and we should carry on bringing him for the usual checks. We put his exact height and weight on the application. I measured him twice on the kitchen floor because the space on the form said centimetres.\n\nIt was about six months after the policy started that the centre gave us the autism diagnosis. Your letter about the early stage benefit puts the clinic visit and the diagnosis in the same paragraph and I’m worried they’re being treated as the same thing."
+          }
         ],
-        "must_not_include": [
-          "Diagnosis established at eight months"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Review child's benefit decision",
-          "Clarify evidence needed from clinic"
+          {
+            "criterion": "Reconsider the benefit decision using the timeline",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Your letter about the early stage benefit puts the clinic visit and the diagnosis in the same paragraph and I’m worried they’re being treated as the same thing.\n\nCould you review the decision with the dates on these pages in mind?"
+          },
+          {
+            "criterion": "Specify the precise question for the clinic if further evidence is needed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If you need the clinic to explain what we were told at eight months, please let me know what question you want them to answer."
+          }
         ],
         "must_include": [
-          "Distinguish earlier observations from later diagnosis",
-          "Clarify needed evidence before paid report"
+          {
+            "criterion": "Recognize the colour growth record as a correction to the photocopy",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’m sending the pages of my son’s growth record again, this time in colour. The two lines looked like one on the photocopy. The red one is his weight and the black one is the printed curve."
+          }
         ],
-        "must_not_include": [
-          "Make medical conclusions or promise approval"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-030",
@@ -1374,30 +2153,44 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Stop notice to old address",
-          "Ask how to update securely"
+          {
+            "criterion": "Prevent delivery of the premium notice to the former address",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Pls don’t post the premium notice to my old place."
+          },
+          {
+            "criterion": "Identify a secure way to enter the new address",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Where can I enter the new address securely?"
+          }
         ],
-        "must_include": [
-          "Moved yesterday"
-        ],
-        "must_not_include": [
-          "Premium dispute"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Stop notice to old address",
-          "Ask how to update securely"
+          {
+            "criterion": "Prevent delivery of the premium notice to the former address",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Pls don’t post the premium notice to my old place."
+          },
+          {
+            "criterion": "Identify a secure way to enter the new address",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Where can I enter the new address securely?"
+          }
         ],
-        "must_include": [
-          "Prioritize mail hold request",
-          "Use secure address submission"
-        ],
-        "must_not_include": [
-          "Guarantee interception or demand full address by email"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-031",
@@ -1422,27 +2215,32 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Ask about loyalty discount on premiums"
+          {
+            "criterion": "Is a long-service premium discount available after 25 years?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Twenty-five years with you this winter. Do premiums get any cheaper for long service or do I just get a calendar again?"
+          }
         ],
-        "must_include": [
-          "Twenty-five years this winter"
-        ],
-        "must_not_include": [
-          "Discount already awarded"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Ask about loyalty discount on premiums"
+          {
+            "criterion": "Is a long-service premium discount available after 25 years?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Twenty-five years with you this winter. Do premiums get any cheaper for long service or do I just get a calendar again?"
+          }
         ],
-        "must_include": [
-          "Check long-service eligibility"
-        ],
-        "must_not_include": [
-          "Invent a discount amount or entitlement"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-032",
@@ -1466,30 +2264,75 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Investigate sale and consent",
-          "Check separate premium deductions by year"
+          {
+            "criterion": "Investigate the sale of the separate policy",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please investigate how it was sold to me and send me the record of my consent."
+          },
+          {
+            "criterion": "Send the consent record",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please investigate how it was sold to me and send me the record of my consent."
+          },
+          {
+            "criterion": "Determine whether a separate premium has been collected",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Has the bank been taking a separate premium all this time?"
+          },
+          {
+            "criterion": "Provide annual figures if so",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If so, I’d like a breakdown by year."
+          }
         ],
         "must_include": [
-          "Mortgage-linked policy discovered unexpectedly"
+          {
+            "criterion": "Sender believed the discussion was part of a mortgage interview",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I went looking for my mortgage discharge papers and came across a life insurance schedule with the original loan amount on it. This is the first I’ve heard of a separate policy.\n\nI remember the broker asking what would happen to the mortgage if I died. I thought that was part of the loan interview. I don’t recall saying yes to buying anything."
+          }
         ],
-        "must_not_include": [
-          "Mis-selling already proven"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Investigate sale and consent",
-          "Check separate premium deductions by year"
+          {
+            "criterion": "Investigate the sale of the separate policy",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please investigate how it was sold to me and send me the record of my consent."
+          },
+          {
+            "criterion": "Send the consent record",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please investigate how it was sold to me and send me the record of my consent."
+          },
+          {
+            "criterion": "Determine whether a separate premium has been collected",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Has the bank been taking a separate premium all this time?"
+          },
+          {
+            "criterion": "Provide annual figures if so",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If so, I’d like a breakdown by year."
+          }
         ],
-        "must_include": [
-          "Acknowledge disputed consent",
-          "Check sales record and payment history"
-        ],
-        "must_not_include": [
-          "Confirm unauthorized sale or promise refund"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-033",
@@ -1513,31 +2356,64 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Start hospital claim and identify contact",
-          "Ask whether card photo suffices"
+          {
+            "criterion": "Can the hospital claim start with a photo of the medical card?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’ve got a photo of his medical card on my phone. Is that enough to get the hospital claim started?"
+          },
+          {
+            "criterion": "Identify the ward's immediate contact",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please tell me who the ward should contact now."
+          }
         ],
         "must_include": [
-          "Husband had heart attack",
-          "Guarantee needed by 2 pm today or deposit due"
+          {
+            "criterion": "Husband had a heart attack yesterday",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "My husband had a heart attack yesterday."
+          },
+          {
+            "criterion": "Guarantee needed by 2 pm today to avoid paying the deposit",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Admissions need a payment guarantee by 2 pm today or I have to find the deposit myself."
+          }
         ],
-        "must_not_include": [
-          "Guarantee already issued"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Start hospital claim and identify contact",
-          "Ask whether card photo suffices"
+          {
+            "criterion": "Can the hospital claim start with a photo of the medical card?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’ve got a photo of his medical card on my phone. Is that enough to get the hospital claim started?"
+          },
+          {
+            "criterion": "Identify the ward's immediate contact",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please tell me who the ward should contact now."
+          }
         ],
         "must_include": [
-          "Prioritize immediate hospital coordination",
-          "Verify acceptable evidence and guarantee process"
+          {
+            "criterion": "Acknowledge the same-day guarantee deadline",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Admissions need a payment guarantee by 2 pm today or I have to find the deposit myself."
+          }
         ],
-        "must_not_include": [
-          "Promise payment or invent a hotline"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-034",
@@ -1559,25 +2435,25 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Recognize incoherent message"
+          {
+            "criterion": "Fragmentary text with no identifiable request",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "thurs fri thurs ????? asdf asdf"
+          }
         ],
-        "must_include": [
-          "No discernible request"
-        ],
-        "must_not_include": [
-          "Specific insurance business intent"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [],
-        "must_include": [
-          "Recommend no reply"
-        ],
-        "must_not_include": [
-          "Invent a customer problem or engage with gibberish"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "no_reply"
+    ]
   },
   {
     "id": "MP-035",
@@ -1600,29 +2476,70 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Dispute surgeon allowance and ask comparison basis"
+          {
+            "criterion": "Contest the amount allowed for the surgeon",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’m challenging the amount allowed for the surgeon."
+          },
+          {
+            "criterion": "Check whether the number of growths treated was considered",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you check whether the number treated was taken into account and give me the basis for the figure you used?"
+          },
+          {
+            "criterion": "Explain the comparison behind the figure",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you check whether the number treated was taken into account and give me the basis for the figure you used?"
+          }
         ],
         "must_include": [
-          "$55,000 reduced to $15,000",
-          "Multiple removals and room charge excluded from dispute"
+          {
+            "criterion": "Surgeon allowance reduced from $55,000 to $15,000",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "You’ve reduced the doctor’s part from $55,000 to $15,000 on the grounds that this is the usual charge."
+          }
         ],
-        "must_not_include": [
-          "Entire bill disputed"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Dispute surgeon allowance and ask comparison basis"
+          {
+            "criterion": "Contest the amount allowed for the surgeon",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’m challenging the amount allowed for the surgeon."
+          },
+          {
+            "criterion": "Check whether the number of growths treated was considered",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you check whether the number treated was taken into account and give me the basis for the figure you used?"
+          },
+          {
+            "criterion": "Explain the comparison behind the figure",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you check whether the number treated was taken into account and give me the basis for the figure you used?"
+          }
         ],
         "must_include": [
-          "Review coding and number of procedures",
-          "Address comparison basis and itemisation"
+          {
+            "criterion": "Keep the undisputed room charge outside the challenge",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’ve no issue with the room charge."
+          }
         ],
-        "must_not_include": [
-          "Guarantee adjustment or invent benchmark"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-036",
@@ -1646,30 +2563,56 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Correct beneficiary percentages",
-          "Check if preview is binding and withdraw pending link"
+          {
+            "criterion": "Redo the illustration with wife 65%, son 20% and nephew 15%",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please redo the illustration with my wife at 65%, my son at 20% and my nephew at 15%."
+          },
+          {
+            "criterion": "Clarify whether the preview is on file or awaiting signature",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Is that preview what’s actually on file now, or do you wait for me to sign?"
+          },
+          {
+            "criterion": "Withdraw Wednesday's link if signature is pending",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If you’re waiting, please withdraw the link you sent on Wednesday so nobody signs the wrong one by mistake."
+          }
         ],
-        "must_include": [
-          "Wife 65%, son 20%, nephew 15%"
-        ],
-        "must_not_include": [
-          "Son and nephew shares reversed as requested outcome"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Correct beneficiary percentages",
-          "Check if preview is binding and withdraw pending link"
+          {
+            "criterion": "Redo the illustration with wife 65%, son 20% and nephew 15%",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please redo the illustration with my wife at 65%, my son at 20% and my nephew at 15%."
+          },
+          {
+            "criterion": "Clarify whether the preview is on file or awaiting signature",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Is that preview what’s actually on file now, or do you wait for me to sign?"
+          },
+          {
+            "criterion": "Withdraw Wednesday's link if signature is pending",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If you’re waiting, please withdraw the link you sent on Wednesday so nobody signs the wrong one by mistake."
+          }
         ],
-        "must_include": [
-          "Confirm intended split in the response",
-          "Check recorded status before replacing link"
-        ],
-        "must_not_include": [
-          "Assert the preview is binding or link was withdrawn"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-037",
@@ -1694,34 +2637,111 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Dispute maturity calculation and deductions",
-          "Investigate address and protect cheque",
-          "Request undisputed amount separately"
+          {
+            "criterion": "Explain disputed maturity deductions",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "What I am disputing at this stage is the calculation. I can follow the line for unpaid premiums. The next two figures appear to be a deduction for the growth those premiums might have earned and a charge for administering the policy. I would like those explained separately, including the dates and rates used."
+          },
+          {
+            "criterion": "Investigate disappearance of the updated address",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I'd also like you to look into why the address I gave you seems to have disappeared and make sure the maturity cheque doesn't go to my old flat."
+          },
+          {
+            "criterion": "Prevent delivery of the cheque to the old flat",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I'd also like you to look into why the address I gave you seems to have disappeared and make sure the maturity cheque doesn't go to my old flat."
+          },
+          {
+            "criterion": "Can the agreed portion be released during review?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If I return the bank details page on its own, can you release the amount we agree on while the rest is looked at?"
+          },
+          {
+            "criterion": "Preserve the sender's rejection of the quoted total",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I am not accepting the quoted total by sending you this email."
+          }
         ],
         "must_include": [
-          "Historic payments uncertain",
-          "No full settlement accepted"
+          {
+            "criterion": "Attribution of historic payments remains uncertain",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I can see a regular payment to a company with a very similar name on a later statement, but I also had a small pension with them. I can't honestly say which it was for."
+          }
         ],
-        "must_not_include": [
-          "Agreed final settlement"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Dispute maturity calculation and deductions",
-          "Investigate address and protect cheque",
-          "Request undisputed amount separately"
+          {
+            "criterion": "Investigate disappearance of the updated address",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I'd also like you to look into why the address I gave you seems to have disappeared and make sure the maturity cheque doesn't go to my old flat."
+          },
+          {
+            "criterion": "Prevent delivery of the cheque to the old flat",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I'd also like you to look into why the address I gave you seems to have disappeared and make sure the maturity cheque doesn't go to my old flat."
+          },
+          {
+            "criterion": "Can the agreed portion be released during review?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If I return the bank details page on its own, can you release the amount we agree on while the rest is looked at?"
+          },
+          {
+            "criterion": "Preserve the sender's rejection of the quoted total",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I am not accepting the quoted total by sending you this email."
+          },
+          {
+            "criterion": "Explain the deduction for foregone growth",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The next two figures appear to be a deduction for the growth those premiums might have earned and a charge for administering the policy. I would like those explained separately, including the dates and rates used."
+          },
+          {
+            "criterion": "Explain the administration charge",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The next two figures appear to be a deduction for the growth those premiums might have earned and a charge for administering the policy. I would like those explained separately, including the dates and rates used."
+          },
+          {
+            "criterion": "Supply calculation dates",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I would like those explained separately, including the dates and rates used."
+          },
+          {
+            "criterion": "Supply rates used",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I would like those explained separately, including the dates and rates used."
+          },
+          {
+            "criterion": "Clarify whether the bank details page alone suffices",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If I return the bank details page on its own, can you release the amount we agree on while the rest is looked at?"
+          }
         ],
-        "must_include": [
-          "Check rates and dates for growth and charges",
-          "Verify address before mailing",
-          "Respect non-acceptance and verify partial release"
-        ],
-        "must_not_include": [
-          "Promise partial payment or interpret bank details as acceptance"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-038",
@@ -1743,27 +2763,32 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Ask about temporary satellite phone registration"
+          {
+            "criterion": "Is satellite phone registration possible for three months?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can I register a satellite phone for three months?"
+          }
         ],
-        "must_include": [
-          "Three months"
-        ],
-        "must_not_include": [
-          "Residential move requested"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Ask about temporary satellite phone registration"
+          {
+            "criterion": "Is satellite phone registration possible for three months?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can I register a satellite phone for three months?"
+          }
         ],
-        "must_include": [
-          "Clarify intended registration or verify support"
-        ],
-        "must_not_include": [
-          "Guarantee satellite phone compatibility"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "clarify"
+    ]
   },
   {
     "id": "MP-039",
@@ -1787,28 +2812,39 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Check accident cover during paid aerial performance"
+          {
+            "criterion": "Does accident insurance apply during aerial performances in Lyon?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’ll be hanging from a silk ten metres above a stage in Lyon, six shows a week. Does my accident cover apply while I’m actually performing?"
+          }
         ],
         "must_include": [
-          "Lyon in Europe",
-          "Work at height"
+          {
+            "criterion": "Performances take place ten metres above the stage",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’ll be hanging from a silk ten metres above a stage in Lyon, six shows a week."
+          }
         ],
-        "must_not_include": [
-          "Geographic cover guarantees occupational cover"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Check accident cover during paid aerial performance"
+          {
+            "criterion": "Does accident insurance apply during aerial performances in Lyon?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’ll be hanging from a silk ten metres above a stage in Lyon, six shows a week. Does my accident cover apply while I’m actually performing?"
+          }
         ],
-        "must_include": [
-          "Check occupational and hazardous activity terms"
-        ],
-        "must_not_include": [
-          "Confirm coverage or exclusion"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-040",
@@ -1832,34 +2868,100 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Review two treatment combinations together",
-          "Identify exclusion and report requirements"
+          {
+            "criterion": "Remove the paid pharmacy item from the review",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The pharmacy bill from the day my wife came home was paid. I was looking at the first statement, before the adjustment. Please cross that one off."
+          },
+          {
+            "criterion": "Review the two treatment courses together",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you let me know what you need from him, identify the exclusion you’re relying on and have the two courses reviewed together?"
+          },
+          {
+            "criterion": "Specify the exclusion being applied",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you let me know what you need from him, identify the exclusion you’re relying on and have the two courses reviewed together?"
+          },
+          {
+            "criterion": "Clarify whether the doctor should supply one report or separate explanations",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "He has asked whether you need one report covering both or a separate explanation for each."
+          }
         ],
         "must_include": [
-          "Exclude paid pharmacy bill and separate scan",
-          "Written response requested",
-          "Reference ends 06"
+          {
+            "criterion": "Sender objects to the experimental treatment designation",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The phrase in your letter that has upset me is “experimental treatment”. We knew there was no guarantee it would work. We didn’t understand her to be taking part in an experiment. When I rang to ask about it I was told the combinations weren’t in a set of guidelines. I asked which guidelines and was sent a link to the general claims page."
+          },
+          {
+            "criterion": "Hospital will hold the balance for another month",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The hospital has agreed to hold the balance for another month while I try to sort this out."
+          }
         ],
-        "must_not_include": [
-          "Scan or pharmacy bill still disputed"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Review two treatment combinations together",
-          "Identify exclusion and report requirements"
+          {
+            "criterion": "Remove the paid pharmacy item from the review",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The pharmacy bill from the day my wife came home was paid. I was looking at the first statement, before the adjustment. Please cross that one off."
+          },
+          {
+            "criterion": "Review the two treatment courses together",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you let me know what you need from him, identify the exclusion you’re relying on and have the two courses reviewed together?"
+          },
+          {
+            "criterion": "Specify the exclusion being applied",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you let me know what you need from him, identify the exclusion you’re relying on and have the two courses reviewed together?"
+          },
+          {
+            "criterion": "Clarify whether the doctor should supply one report or separate explanations",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "He has asked whether you need one report covering both or a separate explanation for each."
+          },
+          {
+            "criterion": "Specify what the clinician should address",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you let me know what you need from him, identify the exclusion you’re relying on and have the two courses reviewed together?"
+          }
         ],
         "must_include": [
-          "Acknowledge bereavement",
-          "Distinguish two combinations from four charges",
-          "Check guidelines and report scope",
-          "Respect written communication"
+          {
+            "criterion": "Use the reference ending 06 instead of 60",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The one I’m writing about ends in 06, not 60."
+          },
+          {
+            "criterion": "Respect preference for a written response",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I really would prefer a written answer this time."
+          }
         ],
-        "must_not_include": [
-          "Assert experimental status or promise reimbursement"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-041",
@@ -1883,27 +2985,32 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Check receipt of HK$1,850"
+          {
+            "criterion": "Did the insurer receive HK$1,850 paid by the assistant last week?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "HK$1,850 paid by my assistant last week. Received?"
+          }
         ],
-        "must_include": [
-          "Assistant paid last week"
-        ],
-        "must_not_include": [
-          "Payment confirmed"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Check receipt of HK$1,850"
+          {
+            "criterion": "Did the insurer receive HK$1,850 paid by the assistant last week?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "HK$1,850 paid by my assistant last week. Received?"
+          }
         ],
-        "must_include": [
-          "Verify receipt against payment record"
-        ],
-        "must_not_include": [
-          "Confirm receipt without verification"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-042",
@@ -1926,31 +3033,63 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Challenge inpatient cut-off after day twelve",
-          "Ask which records and dates are needed"
+          {
+            "criterion": "Explain the change in reimbursement on day thirteen",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "According to the breakdown the first twelve days in hospital were covered in full. What changed on day thirteen?"
+          },
+          {
+            "criterion": "Reassess the remaining stay using nursing notes and the pain team's chart",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you reconsider the rest of the stay using the nursing notes and the pain team's chart?"
+          },
+          {
+            "criterion": "Specify dates needed before records are purchased",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please tell me the dates you need before I pay for copies."
+          }
         ],
         "must_include": [
-          "Continuing nursing and pain needs",
-          "Concern about gap between chemo sessions"
+          {
+            "criterion": "Sender describes continuing care between chemotherapy sessions",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I was still having the wound dressed every day. They were adjusting the pain medicine most mornings and at that point I needed two people to get me from the bed into a chair. My first chemo was on day eight. The next one was three weeks later. I think the gap between those two entries on the chemo sheet makes it look as if I was just waiting around for the next dose."
+          }
         ],
-        "must_not_include": [
-          "Customer was simply waiting for chemo"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Challenge inpatient cut-off after day twelve",
-          "Ask which records and dates are needed"
+          {
+            "criterion": "Explain the change in reimbursement on day thirteen",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "According to the breakdown the first twelve days in hospital were covered in full. What changed on day thirteen?"
+          },
+          {
+            "criterion": "Reassess the remaining stay using nursing notes and the pain team's chart",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Would you reconsider the rest of the stay using the nursing notes and the pain team's chart?"
+          },
+          {
+            "criterion": "Specify dates needed before records are purchased",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please tell me the dates you need before I pay for copies."
+          }
         ],
-        "must_include": [
-          "Review clinical evidence for disputed days",
-          "Clarify dates before copies are purchased"
-        ],
-        "must_not_include": [
-          "Assert a twelve-day limit or promise coverage"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-043",
@@ -1976,35 +3115,68 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Correct discharge date",
-          "Temporarily redirect mail",
-          "Defer debit three weeks"
+          {
+            "criterion": "Ask about correcting discharge to the 18th without refiling",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "In hospital till the 18th. I put 17th on the claim because that was when they said I could go, but they kept me overnight. Do I need to start over or can you correct it from the discharge slip?"
+          },
+          {
+            "criterion": "Temporarily send post to the sister without changing residence",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Send any post to my sister’s for now please. I’m sleeping on her sofa till I can manage the stairs at home. It’s a mailing change only."
+          },
+          {
+            "criterion": "Delay the debit due on the 25th by three weeks",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Also the debit on the 25th. Any chance of pushing that back three weeks?"
+          }
         ],
-        "must_include": [
-          "18th instead of 17th",
-          "Mail only to sister",
-          "Debit due 25th"
-        ],
-        "must_not_include": [
-          "Permanent residential change"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Correct discharge date",
-          "Temporarily redirect mail",
-          "Defer debit three weeks"
+          {
+            "criterion": "Ask about correcting discharge to the 18th without refiling",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "In hospital till the 18th. I put 17th on the claim because that was when they said I could go, but they kept me overnight. Do I need to start over or can you correct it from the discharge slip?"
+          },
+          {
+            "criterion": "Temporarily send post to the sister without changing residence",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Send any post to my sister’s for now please. I’m sleeping on her sofa till I can manage the stairs at home. It’s a mailing change only."
+          },
+          {
+            "criterion": "Delay the debit due on the 25th by three weeks",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Also the debit on the 25th. Any chance of pushing that back three weeks?"
+          },
+          {
+            "criterion": "Can the discharge slip support the correction?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Do I need to start over or can you correct it from the discharge slip?"
+          },
+          {
+            "criterion": "Identify where to submit the address in the app",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’ll send the address through the app if you tell me where."
+          }
         ],
-        "must_include": [
-          "Check correction using discharge slip",
-          "Provide secure mailing-change guidance",
-          "Verify deferral terms"
-        ],
-        "must_not_include": [
-          "Promise a deferral or claim correction"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-044",
@@ -2027,31 +3199,58 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Appeal breast cancer claim refusal",
-          "Check possible biopsy assumption"
+          {
+            "criterion": "Appeal the refusal of the breast cancer claim",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’m appealing the refusal of my breast cancer claim."
+          },
+          {
+            "criterion": "Determine whether the insurer assumed a biopsy took place",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please check whether the decision was based on the suggestion in the report or on an assumption that a biopsy took place."
+          }
         ],
         "must_include": [
-          "Thyroid biopsy suggested but never performed",
-          "Repeat scans available"
+          {
+            "criterion": "Thyroid biopsy was proposed but never performed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The scan centre suggested it, but I opted for repeat ultrasounds. I never had the needle test."
+          }
         ],
-        "must_not_include": [
-          "Biopsy performed"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Appeal breast cancer claim refusal",
-          "Check possible biopsy assumption"
+          {
+            "criterion": "Appeal the refusal of the breast cancer claim",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’m appealing the refusal of my breast cancer claim."
+          },
+          {
+            "criterion": "Determine whether the insurer assumed a biopsy took place",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please check whether the decision was based on the suggestion in the report or on an assumption that a biopsy took place."
+          }
         ],
         "must_include": [
-          "Acknowledge repeated requests for nonexistent report",
-          "Check basis of refusal and relevance of scans"
+          {
+            "criterion": "Recognize why the requested biopsy report cannot be supplied",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "You’ve asked twice now for the result of a needle biopsy on my thyroid. I can’t send you one. The scan centre suggested it, but I opted for repeat ultrasounds. I never had the needle test."
+          }
         ],
-        "must_not_include": [
-          "Demand the nonexistent biopsy report"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-045",
@@ -2076,31 +3275,64 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Stop deceased brother's medical premiums",
-          "Ask who may submit proof of death"
+          {
+            "criterion": "Stop medical premiums after the brother's death",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "He left me the farm and I’ve taken over the bills, which is how I spotted another medical premium going out after he died.\n\nHis life claim has gone quiet. The solicitor is handling that for the estate. I’m only trying to stop the monthly charge and find out where to send proof of death."
+          },
+          {
+            "criterion": "Explain where to send death evidence",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’m only trying to stop the monthly charge and find out where to send proof of death."
+          },
+          {
+            "criterion": "Clarify whether the sender can act without the solicitor",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can I do that myself or does it have to go through her too?"
+          }
         ],
         "must_include": [
-          "Solicitor handles separate life claim"
+          {
+            "criterion": "The solicitor handles the estate's separate life claim",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "His life claim has gone quiet. The solicitor is handling that for the estate."
+          }
         ],
-        "must_not_include": [
-          "Sender asks to take over life claim"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Stop deceased brother's medical premiums",
-          "Ask who may submit proof of death"
+          {
+            "criterion": "Stop medical premiums after the brother's death",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "He left me the farm and I’ve taken over the bills, which is how I spotted another medical premium going out after he died.\n\nHis life claim has gone quiet. The solicitor is handling that for the estate. I’m only trying to stop the monthly charge and find out where to send proof of death."
+          },
+          {
+            "criterion": "Explain where to send death evidence",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’m only trying to stop the monthly charge and find out where to send proof of death."
+          },
+          {
+            "criterion": "Clarify whether the sender can act without the solicitor",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can I do that myself or does it have to go through her too?"
+          }
         ],
-        "must_include": [
-          "Acknowledge bereavement",
-          "Verify authority and secure proof submission",
-          "Focus on deductions"
-        ],
-        "must_not_include": [
-          "Confirm cancellation or disclose estate claim details"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify",
+      "authority"
+    ]
   },
   {
     "id": "MP-046",
@@ -2124,31 +3356,44 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Hold mail between moves",
-          "Use new address from 22nd"
+          {
+            "criterion": "Hold post during the gap beginning on the 15th",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I hand back the keys on the 15th but we can’t get into the new flat until the 22nd. Could you hold my mail for that week and use the new address from the 22nd?"
+          },
+          {
+            "criterion": "Begin using the new address on the 22nd",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you hold my mail for that week and use the new address from the 22nd?"
+          }
         ],
-        "must_include": [
-          "Keys returned 15th",
-          "Branch collection offered"
-        ],
-        "must_not_include": [
-          "New address effective 15th"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Hold mail between moves",
-          "Use new address from 22nd"
+          {
+            "criterion": "Hold post during the gap beginning on the 15th",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I hand back the keys on the 15th but we can’t get into the new flat until the 22nd. Could you hold my mail for that week and use the new address from the 22nd?"
+          },
+          {
+            "criterion": "Begin using the new address on the 22nd",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Could you hold my mail for that week and use the new address from the 22nd?"
+          }
         ],
-        "must_include": [
-          "Check hold and effective dates",
-          "Verify collection option"
-        ],
-        "must_not_include": [
-          "Guarantee hold or branch collection"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-047",
@@ -2171,32 +3416,124 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Investigate missing trustee notices",
-          "Explain reduction in death benefit and review history"
+          {
+            "criterion": "Open a formal complaint about missing notices",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I wish to raise a formal complaint about the missing notices."
+          },
+          {
+            "criterion": "Trace the notices",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I wish to raise a formal complaint about the missing notices. Please investigate where they went."
+          },
+          {
+            "criterion": "Provide the review history",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "This is a request for the history and an explanation of the reduction."
+          },
+          {
+            "criterion": "Explain the benefit reduction",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "This is a request for the history and an explanation of the reduction."
+          },
+          {
+            "criterion": "Acknowledge lack of mandate to increase premiums",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I have no mandate to agree to an increase in premiums."
+          }
         ],
         "must_include": [
-          "Benefit more than halved",
-          "No mandate to increase premiums"
+          {
+            "criterion": "Premium barely changed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The premium in our cash book has barely moved."
+          },
+          {
+            "criterion": "Death benefit fell by more than half",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The amount payable on death, however, is now less than half the figure in the last schedule we hold."
+          }
         ],
-        "must_not_include": [
-          "Trustee agrees to premium increase"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Investigate missing trustee notices",
-          "Explain reduction in death benefit and review history"
+          {
+            "criterion": "Open a formal complaint about missing notices",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I wish to raise a formal complaint about the missing notices."
+          },
+          {
+            "criterion": "Trace the notices",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I wish to raise a formal complaint about the missing notices. Please investigate where they went."
+          },
+          {
+            "criterion": "Explain the benefit reduction",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "This is a request for the history and an explanation of the reduction."
+          },
+          {
+            "criterion": "Acknowledge lack of mandate to increase premiums",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I have no mandate to agree to an increase in premiums."
+          },
+          {
+            "criterion": "List review dates",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "For each review I would like the date, the sum before and after it, the alternatives offered and the name or capacity of the person to whom the notice was addressed."
+          },
+          {
+            "criterion": "Give each pre-review amount",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "For each review I would like the date, the sum before and after it, the alternatives offered and the name or capacity of the person to whom the notice was addressed."
+          },
+          {
+            "criterion": "Give each post-review amount",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "For each review I would like the date, the sum before and after it, the alternatives offered and the name or capacity of the person to whom the notice was addressed."
+          },
+          {
+            "criterion": "Describe alternatives offered",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "For each review I would like the date, the sum before and after it, the alternatives offered and the name or capacity of the person to whom the notice was addressed."
+          },
+          {
+            "criterion": "Identify the recipient or their capacity",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "For each review I would like the date, the sum before and after it, the alternatives offered and the name or capacity of the person to whom the notice was addressed."
+          },
+          {
+            "criterion": "Provide a form if joint trustee action is needed",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "If you require a joint request from all three current trustees, send me the form and I will circulate it before we meet."
+          }
         ],
-        "must_include": [
-          "Acknowledge formal complaint",
-          "Check review dates, alternatives and recipients",
-          "Verify trustee authority"
-        ],
-        "must_not_include": [
-          "Change premiums or disclose records without verification"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify",
+      "authority"
+    ]
   },
   {
     "id": "MP-048",
@@ -2218,25 +3555,25 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Recognize unsolicited lead-generation promotion"
+          {
+            "criterion": "Recognize unsolicited marketing for dance studio leads",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Dance teachers! Get 500 local leads delivered to your inbox for one low price. Reply YES for our free demo. Forward this offer to three studios and get your first month FREE!!!"
+          }
         ],
-        "must_include": [
-          "Targets dance teachers"
-        ],
-        "must_not_include": [
-          "Genuine insurance enquiry"
-        ]
+        "must_include": [],
+        "must_not_include": []
       },
       "reply": {
         "must_address": [],
-        "must_include": [
-          "Recommend no reply"
-        ],
-        "must_not_include": [
-          "Accept promotion or reply YES"
-        ]
+        "must_include": [],
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "no_reply"
+    ]
   },
   {
     "id": "MP-049",
@@ -2260,33 +3597,70 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Find way to pay today",
-          "Identify responsible servicer",
-          "Log complaint about dead number"
+          {
+            "criterion": "Find a way to pay both months today",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I need a way to pay both months TODAY."
+          },
+          {
+            "criterion": "Identify who now services the policy",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Who is looking after this policy now?"
+          },
+          {
+            "criterion": "Log complaint about the dead contact number",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please also log a complaint about sending me to a dead number when you’re about to cut off my cover."
+          }
         ],
         "must_include": [
-          "Two missed debits",
-          "Reported midnight deadline tonight"
+          {
+            "criterion": "Reminder reports cover ending at midnight tonight",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The second says my cover ends at midnight tonight unless I pay."
+          }
         ],
-        "must_not_include": [
-          "Policy already terminated"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Find way to pay today",
-          "Identify responsible servicer",
-          "Log complaint about dead number"
+          {
+            "criterion": "Find a way to pay both months today",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I need a way to pay both months TODAY."
+          },
+          {
+            "criterion": "Identify who now services the policy",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Who is looking after this policy now?"
+          },
+          {
+            "criterion": "Log complaint about the dead contact number",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please also log a complaint about sending me to a dead number when you’re about to cut off my cover."
+          }
         ],
         "must_include": [
-          "Prioritize immediate verified payment route",
-          "Address broker closure and complaint"
+          {
+            "criterion": "Recognize the imminent cutoff",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The second says my cover ends at midnight tonight unless I pay."
+          }
         ],
-        "must_not_include": [
-          "Guarantee continued cover or invent contact details"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   },
   {
     "id": "MP-050",
@@ -2311,34 +3685,111 @@
     "reference_notes": {
       "summary": {
         "must_address": [
-          "Change beneficiary to granddaughter",
-          "Compare premiums and accidental cover",
-          "Check counter payment tomorrow"
+          {
+            "criterion": "Request a fresh beneficiary form to name the granddaughter",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "On my own life policy his name is still in the box for who gets the money. I want my granddaughter there instead. She has the same first name as her mother so please send me a fresh form and I’ll put her full details on it myself."
+          },
+          {
+            "criterion": "Compare premium quotes for $50,000 and $100,000",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The amount on my certificate is $100,000. I asked yesterday what it would cost me each month to keep $50,000. Since then my son has offered to help with the difference if I keep the full amount. I’d like to see both prices on paper before I decide."
+          },
+          {
+            "criterion": "Would accidental death benefit remain at the lower amount?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "There used to be something extra if I died in an accident. Would that stay on at the lower amount?"
+          },
+          {
+            "criterion": "Check age-based rate eligibility",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "My neighbour says she gets a cheaper rate because of her age. I’m 94 so do ask about that for me when you work out the two prices."
+          },
+          {
+            "criterion": "Ask if counter payment tomorrow morning is possible",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can I pay at the counter first thing in the morning?"
+          },
+          {
+            "criterion": "Maintain the current $100,000 for now",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please leave the hundred thousand alone for now."
+          }
         ],
         "must_include": [
-          "Overdue with deadline tomorrow",
-          "Keep $100,000 pending decision",
-          "Age discount query"
+          {
+            "criterion": "Payment overdue with tomorrow the stated deadline",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The payment is three days late. I thought I had until the renewal on the 15th next month but my son has just read me a separate notice that says the last day to put this right is tomorrow."
+          }
         ],
-        "must_not_include": [
-          "Customer authorizes reduction to $50,000"
-        ]
+        "must_not_include": []
       },
       "reply": {
         "must_address": [
-          "Change beneficiary to granddaughter",
-          "Compare premiums and accidental cover",
-          "Check counter payment tomorrow"
+          {
+            "criterion": "Request a fresh beneficiary form to name the granddaughter",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "On my own life policy his name is still in the box for who gets the money. I want my granddaughter there instead. She has the same first name as her mother so please send me a fresh form and I’ll put her full details on it myself."
+          },
+          {
+            "criterion": "Compare premium quotes for $50,000 and $100,000",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "The amount on my certificate is $100,000. I asked yesterday what it would cost me each month to keep $50,000. Since then my son has offered to help with the difference if I keep the full amount. I’d like to see both prices on paper before I decide."
+          },
+          {
+            "criterion": "Would accidental death benefit remain at the lower amount?",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "There used to be something extra if I died in an accident. Would that stay on at the lower amount?"
+          },
+          {
+            "criterion": "Check age-based rate eligibility",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "My neighbour says she gets a cheaper rate because of her age. I’m 94 so do ask about that for me when you work out the two prices."
+          },
+          {
+            "criterion": "Ask if counter payment tomorrow morning is possible",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Can I pay at the counter first thing in the morning?"
+          },
+          {
+            "criterion": "Maintain the current $100,000 for now",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please leave the hundred thousand alone for now."
+          }
         ],
         "must_include": [
-          "Prioritize payment question today",
-          "Check age pricing and accidental cover at both levels",
-          "Respect current sum and request for fresh form"
+          {
+            "criterion": "Give prices in writing",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "I’d like to see both prices on paper before I decide."
+          },
+          {
+            "criterion": "Prioritize a payment answer today",
+            "basis": "EMAIL_EVIDENCE",
+            "source_field": "text",
+            "source_span": "Please answer that bit today if you can."
+          }
         ],
-        "must_not_include": [
-          "Guarantee payment acceptance or change cover"
-        ]
+        "must_not_include": []
       }
-    }
+    },
+    "system_checks": [
+      "verify"
+    ]
   }
 ]

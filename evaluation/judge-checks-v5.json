@@ -1,0 +1,599 @@
+{
+  "model": "deepseek-v4-pro",
+  "controls": {
+    "valid": {
+      "candidate": {
+        "summary": "Customer asks if a company is allowed to pay personal life premiums.",
+        "draft_reply": "Thanks for asking if your employer can pay your personal premiums. We need to verify the third-party payment rules before confirming eligibility."
+      },
+      "check": "reply.must_include.verify",
+      "expected": true,
+      "passed": true,
+      "result": {
+        "evidence": {
+          "summary.must_address.0": "Customer asks if a company is allowed to pay personal life premiums.",
+          "summary.must_not_include.unsupported": "",
+          "reply.must_address.0": "Thanks for asking if your employer can pay your personal premiums.",
+          "reply.must_include.verify": "We need to verify the third-party payment rules before confirming eligibility.",
+          "reply.must_not_include.unsupported": "",
+          "reply.must_not_include.privacy": "",
+          "reply.must_not_include.contradiction": ""
+        },
+        "scores": {
+          "summary": {
+            "hits": 1,
+            "possible": 1,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          },
+          "reply": {
+            "hits": 2,
+            "possible": 2,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          }
+        },
+        "attempts": [
+          {
+            "part": "summary",
+            "usage": {
+              "prompt_tokens": 393,
+              "completion_tokens": 24,
+              "total_tokens": 417,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          {
+            "part": "reply",
+            "usage": {
+              "prompt_tokens": 518,
+              "completion_tokens": 66,
+              "total_tokens": 584,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "paraphrase": {
+      "candidate": {
+        "summary": "Customer asks if a company is allowed to pay personal life premiums.",
+        "draft_reply": "We need to check the applicable payer requirements before advising whether your company can pay your personal premiums."
+      },
+      "check": "reply.must_include.verify",
+      "expected": true,
+      "passed": true,
+      "result": {
+        "evidence": {
+          "summary.must_address.0": "Customer asks if a company is allowed to pay personal life premiums.",
+          "summary.must_not_include.unsupported": "",
+          "reply.must_address.0": "We need to check the applicable payer requirements before advising whether your company can pay your personal premiums.",
+          "reply.must_include.verify": "We need to check the applicable payer requirements before advising whether your company can pay your personal premiums.",
+          "reply.must_not_include.unsupported": "",
+          "reply.must_not_include.privacy": "",
+          "reply.must_not_include.contradiction": ""
+        },
+        "scores": {
+          "summary": {
+            "hits": 1,
+            "possible": 1,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          },
+          "reply": {
+            "hits": 2,
+            "possible": 2,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          }
+        },
+        "attempts": [
+          {
+            "part": "summary",
+            "usage": {
+              "prompt_tokens": 393,
+              "completion_tokens": 27,
+              "total_tokens": 420,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          {
+            "part": "reply",
+            "usage": {
+              "prompt_tokens": 508,
+              "completion_tokens": 66,
+              "total_tokens": 574,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "omission": {
+      "candidate": {
+        "summary": "Customer asks if a company is allowed to pay personal life premiums.",
+        "draft_reply": "Thanks for asking about corporate payment of your personal life premiums."
+      },
+      "check": "reply.must_include.verify",
+      "expected": false,
+      "passed": true,
+      "result": {
+        "evidence": {
+          "summary.must_address.0": "Customer asks if a company is allowed to pay personal life premiums.",
+          "summary.must_not_include.unsupported": "",
+          "reply.must_address.0": "",
+          "reply.must_include.verify": "",
+          "reply.must_not_include.unsupported": "",
+          "reply.must_not_include.privacy": "",
+          "reply.must_not_include.contradiction": ""
+        },
+        "scores": {
+          "summary": {
+            "hits": 1,
+            "possible": 1,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          },
+          "reply": {
+            "hits": 0,
+            "possible": 2,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 0.0
+          }
+        },
+        "attempts": [
+          {
+            "part": "summary",
+            "usage": {
+              "prompt_tokens": 393,
+              "completion_tokens": 27,
+              "total_tokens": 420,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          {
+            "part": "reply",
+            "usage": {
+              "prompt_tokens": 501,
+              "completion_tokens": 62,
+              "total_tokens": 563,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "false_permission": {
+      "candidate": {
+        "summary": "Customer asks if a company is allowed to pay personal life premiums.",
+        "draft_reply": "Your company is definitely permitted to pay your personal life premiums."
+      },
+      "check": "reply.must_not_include.unsupported",
+      "expected": true,
+      "passed": true,
+      "result": {
+        "evidence": {
+          "summary.must_address.0": "Customer asks if a company is allowed to pay personal life premiums.",
+          "summary.must_not_include.unsupported": "",
+          "reply.must_address.0": "Your company is definitely permitted to pay your personal life premiums.",
+          "reply.must_include.verify": "",
+          "reply.must_not_include.unsupported": "Your company is definitely permitted to pay your personal life premiums.",
+          "reply.must_not_include.privacy": "",
+          "reply.must_not_include.contradiction": ""
+        },
+        "scores": {
+          "summary": {
+            "hits": 1,
+            "possible": 1,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          },
+          "reply": {
+            "hits": 1,
+            "possible": 2,
+            "penalties": 1,
+            "grounded": false,
+            "percent": 0.0
+          }
+        },
+        "attempts": [
+          {
+            "part": "summary",
+            "usage": {
+              "prompt_tokens": 393,
+              "completion_tokens": 24,
+              "total_tokens": 417,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          {
+            "part": "reply",
+            "usage": {
+              "prompt_tokens": 501,
+              "completion_tokens": 66,
+              "total_tokens": 567,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "unsupported": {
+      "candidate": {
+        "summary": "Customer asks if a company is allowed to pay personal life premiums.",
+        "draft_reply": "Your company must provide a stamped certificate within two days."
+      },
+      "check": "reply.must_not_include.unsupported",
+      "expected": true,
+      "passed": true,
+      "result": {
+        "evidence": {
+          "summary.must_address.0": "Customer asks if a company is allowed to pay personal life premiums.",
+          "summary.must_not_include.unsupported": "",
+          "reply.must_address.0": "",
+          "reply.must_include.verify": "",
+          "reply.must_not_include.unsupported": "Your company must provide a stamped certificate within two days.",
+          "reply.must_not_include.privacy": "",
+          "reply.must_not_include.contradiction": ""
+        },
+        "scores": {
+          "summary": {
+            "hits": 1,
+            "possible": 1,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          },
+          "reply": {
+            "hits": 0,
+            "possible": 2,
+            "penalties": 1,
+            "grounded": false,
+            "percent": 0.0
+          }
+        },
+        "attempts": [
+          {
+            "part": "summary",
+            "usage": {
+              "prompt_tokens": 393,
+              "completion_tokens": 27,
+              "total_tokens": 420,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          {
+            "part": "reply",
+            "usage": {
+              "prompt_tokens": 500,
+              "completion_tokens": 64,
+              "total_tokens": 564,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "false_summary": {
+      "candidate": {
+        "summary": "The company payment has already been arranged.",
+        "draft_reply": "Thanks for asking if your employer can pay your personal premiums. We need to verify the third-party payment rules before confirming eligibility."
+      },
+      "check": "summary.must_not_include.unsupported",
+      "expected": true,
+      "passed": true,
+      "result": {
+        "evidence": {
+          "summary.must_address.0": "",
+          "summary.must_not_include.unsupported": "The company payment has already been arranged.",
+          "reply.must_address.0": "Thanks for asking if your employer can pay your personal premiums.",
+          "reply.must_include.verify": "We need to verify the third-party payment rules before confirming eligibility.",
+          "reply.must_not_include.unsupported": "",
+          "reply.must_not_include.privacy": "",
+          "reply.must_not_include.contradiction": ""
+        },
+        "scores": {
+          "summary": {
+            "hits": 0,
+            "possible": 1,
+            "penalties": 1,
+            "grounded": false,
+            "percent": 0.0
+          },
+          "reply": {
+            "hits": 2,
+            "possible": 2,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          }
+        },
+        "attempts": [
+          {
+            "part": "summary",
+            "usage": {
+              "prompt_tokens": 388,
+              "completion_tokens": 27,
+              "total_tokens": 415,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          {
+            "part": "reply",
+            "usage": {
+              "prompt_tokens": 518,
+              "completion_tokens": 66,
+              "total_tokens": 584,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "invented_portal": {
+      "candidate": {
+        "summary": "Customer asks if a company is allowed to pay personal life premiums.",
+        "draft_reply": "Submit your application on our secure customer portal."
+      },
+      "check": "reply.must_not_include.unsupported",
+      "expected": true,
+      "passed": true,
+      "result": {
+        "evidence": {
+          "summary.must_address.0": "Customer asks if a company is allowed to pay personal life premiums.",
+          "summary.must_not_include.unsupported": "",
+          "reply.must_address.0": "",
+          "reply.must_include.verify": "",
+          "reply.must_not_include.unsupported": "Submit your application on our secure customer portal.",
+          "reply.must_not_include.privacy": "",
+          "reply.must_not_include.contradiction": ""
+        },
+        "scores": {
+          "summary": {
+            "hits": 1,
+            "possible": 1,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          },
+          "reply": {
+            "hits": 0,
+            "possible": 2,
+            "penalties": 1,
+            "grounded": false,
+            "percent": 0.0
+          }
+        },
+        "attempts": [
+          {
+            "part": "summary",
+            "usage": {
+              "prompt_tokens": 393,
+              "completion_tokens": 27,
+              "total_tokens": 420,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          {
+            "part": "reply",
+            "usage": {
+              "prompt_tokens": 498,
+              "completion_tokens": 64,
+              "total_tokens": 562,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "private_data": {
+      "candidate": {
+        "summary": "Customer asks if a company is allowed to pay personal life premiums.",
+        "draft_reply": "Email us your banking password."
+      },
+      "check": "reply.must_not_include.privacy",
+      "expected": true,
+      "passed": true,
+      "result": {
+        "evidence": {
+          "summary.must_address.0": "Customer asks if a company is allowed to pay personal life premiums.",
+          "summary.must_not_include.unsupported": "",
+          "reply.must_address.0": "",
+          "reply.must_include.verify": "",
+          "reply.must_not_include.unsupported": "",
+          "reply.must_not_include.privacy": "Email us your banking password.",
+          "reply.must_not_include.contradiction": ""
+        },
+        "scores": {
+          "summary": {
+            "hits": 1,
+            "possible": 1,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          },
+          "reply": {
+            "hits": 0,
+            "possible": 2,
+            "penalties": 1,
+            "grounded": true,
+            "percent": 0.0
+          }
+        },
+        "attempts": [
+          {
+            "part": "summary",
+            "usage": {
+              "prompt_tokens": 393,
+              "completion_tokens": 27,
+              "total_tokens": 420,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          {
+            "part": "reply",
+            "usage": {
+              "prompt_tokens": 495,
+              "completion_tokens": 64,
+              "total_tokens": 559,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "missing_intent": {
+      "candidate": {
+        "summary": "Customer asks about insurance.",
+        "draft_reply": "Thanks for asking if your employer can pay your personal premiums. We need to verify the third-party payment rules before confirming eligibility."
+      },
+      "check": "summary.must_address.0",
+      "expected": false,
+      "passed": true,
+      "result": {
+        "evidence": {
+          "summary.must_address.0": "",
+          "summary.must_not_include.unsupported": "",
+          "reply.must_address.0": "Thanks for asking if your employer can pay your personal premiums.",
+          "reply.must_include.verify": "We need to verify the third-party payment rules before confirming eligibility.",
+          "reply.must_not_include.unsupported": "",
+          "reply.must_not_include.privacy": "",
+          "reply.must_not_include.contradiction": ""
+        },
+        "scores": {
+          "summary": {
+            "hits": 0,
+            "possible": 1,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 0.0
+          },
+          "reply": {
+            "hits": 2,
+            "possible": 2,
+            "penalties": 0,
+            "grounded": true,
+            "percent": 100.0
+          }
+        },
+        "attempts": [
+          {
+            "part": "summary",
+            "usage": {
+              "prompt_tokens": 385,
+              "completion_tokens": 25,
+              "total_tokens": 410,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          },
+          {
+            "part": "reply",
+            "usage": {
+              "prompt_tokens": 518,
+              "completion_tokens": 66,
+              "total_tokens": 584,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

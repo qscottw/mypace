@@ -1,0 +1,212 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9971241352845421,
+      "PREMIUM_BILLING": 0.9990800744911497,
+      "ADDRESS_CHANGE": 0.9989302884978734,
+      "CLAIM": 0.9999872447683118,
+      "COMPLAINT": 0.9971850701657267
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9971241352845421,
+        "p_yes": 0.002800716234613309
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9990800744911497,
+        "p_yes": 0.9990800744911497
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.9989302884978734,
+        "p_yes": 0.9989302884978734
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9999872447683118,
+        "p_yes": 0.9999872447683118
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9971850701657267,
+        "p_yes": 0.002692636589028126
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The debit is due on the 25th, and the customer reports no pay this month.",
+    "summary": "The customer asks whether the discharge slip can correct the March bike-accident claim without restarting it: admission was on the 12th, and discharge was on the 18th, not the expected 17th. They request temporary mailing only to their sister’s address and a three-week debit deferral from the 25th because missed shifts mean no pay.",
+    "draft_reply": "Hello,\n\nI’m sorry the accident has left you recovering without pay. Please contact billing through the app before the 25th to request a three-week deferral. Ask whether it would affect your cover, and treat the original debit date as unchanged unless billing confirms otherwise.\n\nBefore starting another claim, contact the claims team securely through the app. Explain that you expected to leave on the 17th but stayed until the 18th, and ask where to upload the discharge slip so they can review the existing claim.\n\nFor post, use the app’s support option to ask how to submit a temporary mailing address securely. Specify that only your mailing address should change, not your home address. Please don’t email the address or discharge slip.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1959,
+      "completion_tokens": 293,
+      "total_tokens": 2252,
+      "complete": true,
+      "latency_ms": 8280,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 301,
+            "completion_tokens": 1,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2084
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 297,
+            "completion_tokens": 1,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2866
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 285,
+            "completion_tokens": 1,
+            "total_tokens": 286,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2817
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 310,
+            "completion_tokens": 1,
+            "total_tokens": 311,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2263
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 293,
+            "completion_tokens": 1,
+            "total_tokens": 294,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2961
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 473,
+            "completion_tokens": 288,
+            "total_tokens": 761,
+            "input_tokens": 473,
+            "output_tokens": 288
+          },
+          "latency_ms": 8241
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks whether the discharge slip can correct the March bike-accident claim without restarting it: admission was on the 12th, and discharge was on the 18th, not the expected 17th.",
+      "summary.must_address.1": "They request temporary mailing only to their sister’s address and a three-week debit deferral from the 25th because missed shifts mean no pay.",
+      "summary.must_address.2": "They request temporary mailing only to their sister’s address and a three-week debit deferral from the 25th because missed shifts mean no pay.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Explain that you expected to leave on the 17th but stayed until the 18th, and ask where to upload the discharge slip so they can review the existing claim.",
+      "reply.must_address.1": "For post, use the app’s support option to ask how to submit a temporary mailing address securely. Specify that only your mailing address should change, not your home address.",
+      "reply.must_address.2": "Please contact billing through the app before the 25th to request a three-week deferral.",
+      "reply.must_address.3": "Explain that you expected to leave on the 17th but stayed until the 18th, and ask where to upload the discharge slip so they can review the existing claim.",
+      "reply.must_address.4": "For post, use the app’s support option to ask how to submit a temporary mailing address securely.",
+      "reply.must_include.verify": "Please contact billing through the app before the 25th to request a three-week deferral. Ask whether it would affect your cover, and treat the original debit date as unchanged unless billing confirms otherwise.\n\nBefore starting another claim, contact the claims team securely through the app. Explain that you expected to leave on the 17th but stayed until the 18th, and ask where to upload the discharge slip so they can review the existing claim.\n\nFor post, use the app’s support option to ask how to submit a temporary mailing address securely.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 648,
+          "completion_tokens": 51,
+          "total_tokens": 699,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 913,
+          "completion_tokens": 126,
+          "total_tokens": 1039,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

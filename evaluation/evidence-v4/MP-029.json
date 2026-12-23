@@ -1,0 +1,212 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.7056364834898787,
+      "PREMIUM_BILLING": 0.9991608858496421,
+      "ADDRESS_CHANGE": 0.9999952316511552,
+      "CLAIM": 0.9875360278289544,
+      "COMPLAINT": 0.9447504264325622
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.7056364834898787,
+        "token_probability": 0.7056364834898787
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 0.0007095786367991898,
+        "token_probability": 0.9991608858496421
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 4.4508312771514407e-07,
+        "token_probability": 0.9999952316511552
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "p_yes": 0.9875360278289544,
+        "token_probability": 0.9875360278289544
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.053299173243756805,
+        "token_probability": 0.9447504264325622
+      }
+    },
+    "draft_reply": "Dear Customer,\n\nThank you for sending the colour pages of your son's growth record and for explaining the two lines. I understand your concern that the clinic visit at eight months and the autism diagnosis about six months after the policy started may be treated as the same event, and that you want the decision reviewed with the dates in mind.\n\nPlease send the pages through the secure channel we normally use so they reach the right team. I will make sure the review considers the timing you describe, including what you were told at the eight-month visit and the later diagnosis.\n\nOn the clinic report, I cannot confirm what will be required until the review is under way. To help you avoid paying for the wrong report, please tell us the clinic's name and the date of the visit, and we will let you know the specific question to ask before you request anything.\n\nKind regards,\nCustomer Support Team",
+    "priority": "NORMAL",
+    "priority_reason": "Routine review request of an early stage benefit decision; no stated deadline or imminent harm.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks for review of the early stage benefit decision, arguing the eight-month clinic visit and later autism diagnosis are distinct, and offers clinic clarification. They resend colour growth record pages showing weight and printed curve, and ask what specific question a paid clinic report should answer.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2907,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 419,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 420
+          }
+        },
+        {
+          "latency_ms": 2413,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 415,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 416
+          }
+        },
+        {
+          "latency_ms": 2222,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 403,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 404
+          }
+        },
+        {
+          "latency_ms": 3132,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 428,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 429
+          }
+        },
+        {
+          "latency_ms": 2619,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 411,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 412
+          }
+        },
+        {
+          "latency_ms": 4555,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 277,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 622,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 899
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 282,
+      "latency_ms": 4610,
+      "prompt_tokens": 2698,
+      "total_tokens": 2980
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks for review of the early stage benefit decision, arguing the eight-month clinic visit and later autism diagnosis are distinct, and offers clinic clarification.",
+      "summary.must_address.1": "They resend colour growth record pages showing weight and printed curve, and ask what specific question a paid clinic report should answer.",
+      "summary.must_include.0": "Customer asks for review of the early stage benefit decision, arguing the eight-month clinic visit and later autism diagnosis are distinct, and offers clinic clarification.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand your concern that the clinic visit at eight months and the autism diagnosis about six months after the policy started may be treated as the same event, and that you want the decision reviewed with the dates in mind.\n\nPlease send the pages through the secure channel we normally use so they reach the right team. I will make sure the review considers the timing you describe, including what you were told at the eight-month visit and the later diagnosis.",
+      "reply.must_address.1": "To help you avoid paying for the wrong report, please tell us the clinic's name and the date of the visit, and we will let you know the specific question to ask before you request anything.",
+      "reply.must_include.verify": "I will make sure the review considers the timing you describe, including what you were told at the eight-month visit and the later diagnosis.\n\nOn the clinic report, I cannot confirm what will be required until the review is under way. To help you avoid paying for the wrong report, please tell us the clinic's name and the date of the visit, and we will let you know the specific question to ask before you request anything.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 731,
+          "completion_tokens": 52,
+          "total_tokens": 783,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 975,
+          "completion_tokens": 84,
+          "total_tokens": 1059,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

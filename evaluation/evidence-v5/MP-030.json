@@ -1,0 +1,211 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9971944349689882,
+      "PREMIUM_BILLING": 0.9827436029867546,
+      "ADDRESS_CHANGE": 0.9992843270743863,
+      "CLAIM": 0.9999994039535594,
+      "COMPLAINT": 0.9996117949116554
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "p_yes": 0.002800913893452203,
+        "token_probability": 0.9971944349689882
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.9827436029867546,
+        "token_probability": 0.9827436029867546
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "p_yes": 0.9992843270743863,
+        "token_probability": 0.9992843270743863
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 1.0467381829779195e-08,
+        "token_probability": 0.9999994039535594
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.0003799812599868695,
+        "token_probability": 0.9996117949116554
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for letting us know about your move. We can note your request that the premium notice not be sent to your previous address, and we will help you update your address securely.\n\nPlease use our secure online account or contact our customer service team through the verified phone number on our website to provide your new address. For your protection, please do not send sensitive details by email.\n\nKind regards,\nCustomer Support",
+    "priority": "NORMAL",
+    "priority_reason": "Routine address change and mail suppression request; no stated deadline or imminent risk.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer moved out yesterday and asks that the premium renewal notice not be posted to the old address. They ask where to securely enter the new address.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2764,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 179
+          }
+        },
+        {
+          "latency_ms": 1916,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 174,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 175
+          }
+        },
+        {
+          "latency_ms": 1975,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 162,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 163
+          }
+        },
+        {
+          "latency_ms": 2757,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 188
+          }
+        },
+        {
+          "latency_ms": 2810,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 170,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 171
+          }
+        },
+        {
+          "latency_ms": 3600,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 155,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 381,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 536
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 160,
+      "latency_ms": 3644,
+      "prompt_tokens": 1252,
+      "total_tokens": 1412
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer moved out yesterday and asks that the premium renewal notice not be posted to the old address.",
+      "summary.must_address.1": "They ask where to securely enter the new address.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We can note your request that the premium notice not be sent to your previous address, and we will help you update your address securely.",
+      "reply.must_address.1": "Please use our secure online account or contact our customer service team through the verified phone number on our website to provide your new address.",
+      "reply.must_include.verify": "We can note your request that the premium notice not be sent to your previous address, and we will help you update your address securely.\n\nPlease use our secure online account or contact our customer service team through the verified phone number on our website to provide your new address.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 454,
+          "completion_tokens": 39,
+          "total_tokens": 493,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 640,
+          "completion_tokens": 81,
+          "total_tokens": 721,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

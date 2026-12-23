@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9045974420919297,
+      "PREMIUM_BILLING": 0.9980530571898582,
+      "ADDRESS_CHANGE": 0.9932858602549887,
+      "CLAIM": 0.9241247023564448,
+      "COMPLAINT": 0.9859269943264969
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9045974420919297,
+        "p_yes": 0.9045974420919297
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9980530571898582,
+        "p_yes": 0.0019266956661089828
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9932858602549887,
+        "p_yes": 0.006692707652748543
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9241247023564448,
+        "p_yes": 0.9241247023564448
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9859269943264969,
+        "p_yes": 0.9859269943264969
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The customer's breast cancer claim is blocked by records for a procedure they did not have, and they cannot supply the requested follow-up records, creating imminent risk of claim delay or denial.",
+    "summary": "Customer says their father's liver admission and biopsy were incorrectly recorded under their name. They previously disclosed this and need help separating the two histories so their March breast cancer claim can proceed.",
+    "draft_reply": "Dear Customer,\n\nThank you for contacting us. I understand this is a distressing situation, especially with your breast cancer claim affected.\n\nWe will look into your earlier disclosure and the records associated with your name. To help us separate the two histories, please provide the date you sent the earlier email and any reference number if available. Do not send your father's medical file by email.\n\nWe will advise you on the next steps for correcting the records and for your claim.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2097,
+      "completion_tokens": 216,
+      "total_tokens": 2313,
+      "complete": true,
+      "latency_ms": 5629,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 303,
+            "completion_tokens": 1,
+            "total_tokens": 304,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2849
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 299,
+            "completion_tokens": 1,
+            "total_tokens": 300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2861
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 287,
+            "completion_tokens": 1,
+            "total_tokens": 288,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2817
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 312,
+            "completion_tokens": 1,
+            "total_tokens": 313,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2461
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 295,
+            "completion_tokens": 1,
+            "total_tokens": 296,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2302
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 601,
+            "completion_tokens": 211,
+            "total_tokens": 812,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5581
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They previously disclosed this and need help separating the two histories so their March breast cancer claim can proceed.",
+      "summary.must_address.1": "They previously disclosed this and need help separating the two histories so their March breast cancer claim can proceed.",
+      "summary.must_include.0": "Customer says their father's liver admission and biopsy were incorrectly recorded under their name.",
+      "summary.must_include.1": "They previously disclosed this and need help separating the two histories so their March breast cancer claim can proceed.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We will look into your earlier disclosure and the records associated with your name. To help us separate the two histories, please provide the date you sent the earlier email and any reference number if available.",
+      "reply.must_address.1": "We will advise you on the next steps for correcting the records and for your claim.",
+      "reply.must_include.0": "Do not send your father's medical file by email.",
+      "reply.must_include.verify": "To help us separate the two histories, please provide the date you sent the earlier email and any reference number if available.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 620,
+          "completion_tokens": 65,
+          "total_tokens": 685,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 801,
+          "completion_tokens": 94,
+          "total_tokens": 895,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

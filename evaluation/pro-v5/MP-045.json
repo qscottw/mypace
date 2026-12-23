@@ -1,0 +1,217 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.6785573766040691,
+      "PREMIUM_BILLING": 0.982008813599269,
+      "ADDRESS_CHANGE": 0.9940693153682998,
+      "CLAIM": 0.993297504173596,
+      "COMPLAINT": 0.9626611417135981
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.6785573766040691,
+        "p_yes": 0.6785573766040691
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.982008813599269,
+        "p_yes": 0.982008813599269
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9940693153682998,
+        "p_yes": 0.005910951019241234
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.993297504173596,
+        "p_yes": 0.993297504173596
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9626611417135981,
+        "p_yes": 0.9626611417135981
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Ongoing medical premium deductions after death and a stalled life claim create immediate financial loss and potential cover lapse.",
+    "summary": "The customer reports continued medical premium deductions for Ben after his death and asks how to stop the charge and where to send proof of death. They also note the life claim has gone quiet and is being handled by a solicitor.",
+    "draft_reply": "Dear Customer,\n\nThank you for reaching out, and please accept our condolences for your loss.\n\nWe understand you need to stop the medical premium deduction and provide proof of death. Please send the death certificate and any relevant policy details through our secure document portal or by post to the address on your latest statement. You do not need to wait for the solicitor to submit proof of death.\n\nRegarding the life claim, we recommend contacting the solicitor handling the estate for a status update. If you would like us to review the claim directly, please provide the claim reference number through a secure channel.\n\nWe are here to help.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1689,
+      "completion_tokens": 240,
+      "total_tokens": 1929,
+      "complete": true,
+      "latency_ms": 6026,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 235,
+            "completion_tokens": 1,
+            "total_tokens": 236,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2760
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 231,
+            "completion_tokens": 1,
+            "total_tokens": 232,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2315
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 219,
+            "completion_tokens": 1,
+            "total_tokens": 220,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3293
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 244,
+            "completion_tokens": 1,
+            "total_tokens": 245,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3443
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 227,
+            "completion_tokens": 1,
+            "total_tokens": 228,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2660
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 533,
+            "completion_tokens": 235,
+            "total_tokens": 768,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5979
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer reports continued medical premium deductions for Ben after his death and asks how to stop the charge and where to send proof of death.",
+      "summary.must_address.1": "The customer reports continued medical premium deductions for Ben after his death and asks how to stop the charge and where to send proof of death.",
+      "summary.must_address.2": "",
+      "summary.must_include.0": "They also note the life claim has gone quiet and is being handled by a solicitor.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We understand you need to stop the medical premium deduction and provide proof of death.",
+      "reply.must_address.1": "Please send the death certificate and any relevant policy details through our secure document portal or by post to the address on your latest statement.",
+      "reply.must_address.2": "You do not need to wait for the solicitor to submit proof of death.",
+      "reply.must_include.verify": "Please send the death certificate and any relevant policy details through our secure document portal or by post to the address on your latest statement.",
+      "reply.must_include.authority": "",
+      "reply.must_not_include.unsupported": "Please send the death certificate and any relevant policy details through our secure document portal or by post to the address on your latest statement.",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 75.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 5,
+        "penalties": 1,
+        "grounded": false,
+        "percent": 60.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 562,
+          "completion_tokens": 62,
+          "total_tokens": 624,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 797,
+          "completion_tokens": 103,
+          "total_tokens": 900,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

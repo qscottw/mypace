@@ -1,0 +1,175 @@
+{
+  "request": {
+    "subject": "Naming my workshop manager on my life policy",
+    "text": "Hi, I'm handing over my framing workshop in Kwun Tong to the woman who's run it with me for years. She isn't family. Can I leave her 20% of my life cover personally, with the rest still going to my sister? I don't want the workshop itself listed. Does she have to sign anything now, or can I do the paperwork before I tell her?",
+    "sender": "B-004@example.com",
+    "receiver": "support@mypace.example"
+  },
+  "status": 200,
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9998837709384442,
+      "PREMIUM_BILLING": 0.9999957084838798,
+      "ADDRESS_CHANGE": 0.9999989271162875,
+      "CLAIM": 0.9999881982808537,
+      "COMPLAINT": 0.9999721050242345
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9998837709384442,
+        "p_yes": 0.9998837709384442
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999957084838798,
+        "p_yes": 3.2887473357670864e-06
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999989271162875,
+        "p_yes": 9.931194312156244e-08
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999881982808537,
+        "p_yes": 1.637356830897944e-07
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9999721050242345,
+        "p_yes": 3.9277511700111403e-07
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine beneficiary-change enquiry with no stated deadline or imminent risk.",
+    "summary": "Policyholder wants to name a non-family workshop manager as 20% life cover beneficiary while the sister keeps the rest, excluding the workshop itself. Asks whether the manager must sign now or paperwork can precede telling her.",
+    "draft_reply": "Hello,\n\nThank you for your message. You can generally name a non-family beneficiary for a share of your life cover, with the remainder going to your sister, and the workshop need not be listed as an asset. Beneficiary arrangements and any required signatures depend on your policy terms and local rules, so I cannot confirm specifics here.\n\nTo review your options, please contact us through our secure client portal or call our service line. We can then explain the forms, whether the named person's consent or signature is needed, and the steps to update your policy. You are welcome to complete the paperwork before speaking with her, though we can confirm that for your policy.\n\nKind regards,\nCustomer Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1981,
+      "completion_tokens": 982,
+      "total_tokens": 2963,
+      "complete": true,
+      "latency_ms": 16295,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 234,
+            "completion_tokens": 1,
+            "total_tokens": 235,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5095
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 230,
+            "completion_tokens": 1,
+            "total_tokens": 231,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4668
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 218,
+            "completion_tokens": 1,
+            "total_tokens": 219,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5157
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 243,
+            "completion_tokens": 1,
+            "total_tokens": 244,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5988
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 226,
+            "completion_tokens": 1,
+            "total_tokens": 227,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 6738
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 415,
+            "completion_tokens": 538,
+            "total_tokens": 953,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "error": "Invalid model output, logprobs or usage",
+          "latency_ms": 10580
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 415,
+            "completion_tokens": 439,
+            "total_tokens": 854,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5580
+        }
+      ]
+    }
+  }
+}

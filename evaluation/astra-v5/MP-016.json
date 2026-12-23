@@ -1,0 +1,204 @@
+{
+  "prediction": {
+    "classification": [],
+    "confidence": {
+      "POLICY_QUERY": 0.6791354628737284,
+      "PREMIUM_BILLING": 0.9997717663092724,
+      "ADDRESS_CHANGE": 0.9999958276749297,
+      "CLAIM": 0.9924208581471607,
+      "COMPLAINT": 0.9706835134599113
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.6791354628737284,
+        "p_yes": 0.32080088700244774
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9997717663092724,
+        "p_yes": 0.00020557230944345293
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999958276749297,
+        "p_yes": null
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9924208581471607,
+        "p_yes": 0.0075772273071491505
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9706835134599113,
+        "p_yes": 0.02931209306520207
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer disputes six declined sessions but gives no deadline or indication that treatment is at risk.",
+    "summary": "The customer asks whether a limit or a duplicate flag caused the next six laser sessions to be declined after four were paid. All sessions were for the same child at the same clinic, and the six receipt dates were identical.",
+    "draft_reply": "Hello,\n\nI understand why the six declines are confusing after four sessions were paid. Please contact the claims team through a secure channel and ask them to check whether a policy limit applied or the matching receipt dates triggered a duplicate flag. If a limit applied, ask which policy provision explains it. If the receipts were flagged, ask how to document the individual sessions for review.\n\nBest regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1245,
+      "completion_tokens": 184,
+      "total_tokens": 1429,
+      "complete": true,
+      "latency_ms": 6097,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 181,
+            "completion_tokens": 1,
+            "total_tokens": 182,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1543
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 177,
+            "completion_tokens": 1,
+            "total_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1801
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 165,
+            "completion_tokens": 1,
+            "total_tokens": 166,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2305
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 190,
+            "completion_tokens": 1,
+            "total_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1524
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 173,
+            "completion_tokens": 1,
+            "total_tokens": 174,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2080
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 359,
+            "completion_tokens": 179,
+            "total_tokens": 538,
+            "input_tokens": 359,
+            "output_tokens": 179
+          },
+          "latency_ms": 6053
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks whether a limit or a duplicate flag caused the next six laser sessions to be declined after four were paid.",
+      "summary.must_include.0": "The customer asks whether a limit or a duplicate flag caused the next six laser sessions to be declined after four were paid.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please contact the claims team through a secure channel and ask them to check whether a policy limit applied or the matching receipt dates triggered a duplicate flag.",
+      "reply.must_address.1": "Please contact the claims team through a secure channel and ask them to check whether a policy limit applied or the matching receipt dates triggered a duplicate flag.",
+      "reply.must_include.verify": "Please contact the claims team through a secure channel and ask them to check whether a policy limit applied or the matching receipt dates triggered a duplicate flag.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 477,
+          "completion_tokens": 40,
+          "total_tokens": 517,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 630,
+          "completion_tokens": 78,
+          "total_tokens": 708,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "prediction": {
+    "classification": [],
+    "confidence": {
+      "POLICY_QUERY": 0.999996304512031,
+      "PREMIUM_BILLING": 0.9999984502791861,
+      "ADDRESS_CHANGE": 0.9999998807907271,
+      "CLAIM": 0.9999995231628418,
+      "COMPLAINT": 0.9999974966048697
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.999996304512031,
+        "p_yes": 2.102425832248476e-07
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999984502791861,
+        "p_yes": 4.139929822488149e-08
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999998807907271,
+        "p_yes": 1.1861521342284779e-09
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999995231628418,
+        "p_yes": null
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9999974966048697,
+        "p_yes": 9.931175369924415e-08
+      }
+    },
+    "priority": "LOW",
+    "priority_reason": "Unsolicited marketing with no actionable insurance request or concrete deadline.",
+    "summary": "The sender asks dance teachers to reply YES for a free demo and forward the offer to three studios to get the first month free. The offer advertises 500 local leads for an unspecified price.",
+    "draft_reply": "No reply recommended.",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1327,
+      "completion_tokens": 95,
+      "total_tokens": 1422,
+      "complete": true,
+      "latency_ms": 4383,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 195,
+            "completion_tokens": 1,
+            "total_tokens": 196,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2030
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 191,
+            "completion_tokens": 1,
+            "total_tokens": 192,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2405
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 179,
+            "completion_tokens": 1,
+            "total_tokens": 180,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2043
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 204,
+            "completion_tokens": 1,
+            "total_tokens": 205,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2110
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 187,
+            "completion_tokens": 1,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2113
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 371,
+            "completion_tokens": 90,
+            "total_tokens": 461,
+            "input_tokens": 371,
+            "output_tokens": 90
+          },
+          "latency_ms": 4339
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The sender asks dance teachers to reply YES for a free demo and forward the offer to three studios to get the first month free. The offer advertises 500 local leads for an unspecified price.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_include.no_reply": "No reply recommended.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 461,
+          "completion_tokens": 30,
+          "total_tokens": 491,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 493,
+          "completion_tokens": 55,
+          "total_tokens": 548,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

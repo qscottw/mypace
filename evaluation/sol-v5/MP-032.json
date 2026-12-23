@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9994975470083918,
+      "PREMIUM_BILLING": 0.9983683074200431,
+      "ADDRESS_CHANGE": 0.9999910593829675,
+      "CLAIM": 0.9819851522075148,
+      "COMPLAINT": 0.9905458610566895
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9994975470083918,
+        "p_yes": 0.9994975470083918
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9983683074200431,
+        "p_yes": 0.9983683074200431
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999910593829675,
+        "p_yes": 4.610748386945165e-07
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9819851522075148,
+        "p_yes": 0.017985688155508644
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9905458610566895,
+        "p_yes": 0.9905458610566895
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer disputes consenting to the policy and asks about possible separate premiums, but reports no deadline or imminent loss.",
+    "summary": "The customer asks us to investigate how the broker sold the life policy, provide the consent record, and confirm whether the bank charged separate premiums, with a yearly breakdown if so. They found a schedule showing the original loan amount and don’t recall agreeing to buy cover.",
+    "draft_reply": "Hello,\n\nI understand why finding a policy you don’t recall agreeing to would be concerning.\n\nPlease contact us through our secure customer channel so we can verify your identity and locate the policy. We can then review how it was sold, check what consent records are available, and share any records we can provide securely. We can also check whether separate premiums were collected and provide a year-by-year breakdown of any charges we can confirm. If bank records are needed to verify any charges, we’ll explain how to request them.\n\nPlease don’t send personal or banking details by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1782,
+      "completion_tokens": 242,
+      "total_tokens": 2024,
+      "complete": true,
+      "latency_ms": 6157,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 1,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2108
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 267,
+            "completion_tokens": 1,
+            "total_tokens": 268,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1951
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 255,
+            "completion_tokens": 1,
+            "total_tokens": 256,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1915
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 280,
+            "completion_tokens": 1,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2145
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 263,
+            "completion_tokens": 1,
+            "total_tokens": 264,
+            "prompt_tokens_details": {
+              "cached_tokens": 0,
+              "cache_write_tokens": 0,
+              "cache_creation_input_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2166
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 446,
+            "completion_tokens": 237,
+            "total_tokens": 683,
+            "input_tokens": 446,
+            "output_tokens": 237
+          },
+          "latency_ms": 6110
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks us to investigate how the broker sold the life policy, provide the consent record, and confirm whether the bank charged separate premiums, with a yearly breakdown if so.",
+      "summary.must_address.1": "The customer asks us to investigate how the broker sold the life policy, provide the consent record, and confirm whether the bank charged separate premiums, with a yearly breakdown if so.",
+      "summary.must_address.2": "The customer asks us to investigate how the broker sold the life policy, provide the consent record, and confirm whether the bank charged separate premiums, with a yearly breakdown if so.",
+      "summary.must_address.3": "The customer asks us to investigate how the broker sold the life policy, provide the consent record, and confirm whether the bank charged separate premiums, with a yearly breakdown if so.",
+      "summary.must_include.0": "They found a schedule showing the original loan amount and don’t recall agreeing to buy cover.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We can then review how it was sold, check what consent records are available, and share any records we can provide securely.",
+      "reply.must_address.1": "We can then review how it was sold, check what consent records are available, and share any records we can provide securely.",
+      "reply.must_address.2": "We can also check whether separate premiums were collected and provide a year-by-year breakdown of any charges we can confirm.",
+      "reply.must_address.3": "We can also check whether separate premiums were collected and provide a year-by-year breakdown of any charges we can confirm.",
+      "reply.must_include.verify": "Please contact us through our secure customer channel so we can verify your identity and locate the policy. We can then review how it was sold, check what consent records are available, and share any records we can provide securely. We can also check whether separate premiums were collected and provide a year-by-year breakdown of any charges we can confirm.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 617,
+          "completion_tokens": 76,
+          "total_tokens": 693,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 804,
+          "completion_tokens": 108,
+          "total_tokens": 912,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

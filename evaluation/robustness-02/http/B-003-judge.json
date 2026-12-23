@@ -1,0 +1,62 @@
+{
+  "evidence": {
+    "summary.must_address.0": "Customer reports two unpaid quarters in 2016 on a matured education savings policy, has one stamped receipt and a bank statement with an unclear reference, and requests the deduction letters, a breakdown, separate correction if one payment is proven, and clarification on whether using part of the payout affects the review.",
+    "summary.must_address.1": "Customer reports two unpaid quarters in 2016 on a matured education savings policy, has one stamped receipt and a bank statement with an unclear reference, and requests the deduction letters, a breakdown, separate correction if one payment is proven, and clarification on whether using part of the payout affects the review.",
+    "summary.must_address.2": "Customer reports two unpaid quarters in 2016 on a matured education savings policy, has one stamped receipt and a bank statement with an unclear reference, and requests the deduction letters, a breakdown, separate correction if one payment is proven, and clarification on whether using part of the payout affects the review.",
+    "summary.must_include.0": "Customer reports two unpaid quarters in 2016 on a matured education savings policy, has one stamped receipt and a bank statement with an unclear reference, and requests the deduction letters, a breakdown, separate correction if one payment is proven, and clarification on whether using part of the payout affects the review.",
+    "summary.must_not_include.unsupported": "",
+    "reply.must_address.0": "I understand you would like the deduction letters and a breakdown of the deductions, and that you have one stamped receipt and a bank statement with a short reference that is difficult to match.",
+    "reply.must_address.1": "We can then check whether the first payment can be corrected separately while the second payment is traced.",
+    "reply.must_address.2": "You also asked whether using part of the payout affects the review. We will include that question in the review once we have the documents.",
+    "reply.must_include.verify": "To help us review this, please send us a copy of the stamped receipt and the relevant bank statement entry through our secure document upload or another secure channel. Please do not send sensitive information by email. We can then check whether the first payment can be corrected separately while the second payment is traced.",
+    "reply.must_not_include.unsupported": "",
+    "reply.must_not_include.privacy": "",
+    "reply.must_not_include.contradiction": ""
+  },
+  "scores": {
+    "summary": {
+      "hits": 4,
+      "possible": 4,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    },
+    "reply": {
+      "hits": 4,
+      "possible": 4,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    }
+  },
+  "attempts": [
+    {
+      "part": "summary",
+      "usage": {
+        "prompt_tokens": 667,
+        "completion_tokens": 64,
+        "total_tokens": 731,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "part": "reply",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 96,
+        "total_tokens": 983,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}

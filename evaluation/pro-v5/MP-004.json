@@ -1,0 +1,217 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9859054421945441,
+      "PREMIUM_BILLING": 0.622450462686786,
+      "ADDRESS_CHANGE": 0.9999462394998376,
+      "CLAIM": 0.9988234787911795,
+      "COMPLAINT": 0.9999760395072578
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9859054421945441,
+        "p_yes": 0.9859054421945441
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.622450462686786,
+        "p_yes": 0.37753528977185025
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999462394998376,
+        "p_yes": 4.5397505209397035e-05
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9988234787911795,
+        "p_yes": 0.0011695019425369462
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9999760395072578,
+        "p_yes": 0.9999760395072578
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Customer requests a review of a recorded call and complaint handling; no stated deadline or imminent risk of harm or lapse.",
+    "summary": "Customer asks MyPace to review a recorded call about two life cover plans, explain how they ended up with accidental-death-only schedules, and consider the extra replacement cost as part of the complaint. They want both plans kept running while the matter is investigated.",
+    "draft_reply": "Dear Customer,\n\nThank you for contacting us and for setting out your concerns so clearly.\n\nWe have noted your request for a review of the recorded call, particularly the part where you asked what would happen if you both died together. We have also noted your request for an explanation of how the two plans ended up with the word \"accident\" on the schedules, and your wish for the additional replacement cost to be considered as part of your complaint.\n\nWe will arrange for the relevant team to review the call recording and the plan details. We will also keep both plans running while this is looked into, as you have asked.\n\nA member of our team will contact you with the next steps. If you need to provide any further information securely, we can advise you on the best way to do that.\n\nKind regards,\nMyPace Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2937,
+      "completion_tokens": 288,
+      "total_tokens": 3225,
+      "complete": true,
+      "latency_ms": 7274,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 443,
+            "completion_tokens": 1,
+            "total_tokens": 444,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2798
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 439,
+            "completion_tokens": 1,
+            "total_tokens": 440,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2704
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 427,
+            "completion_tokens": 1,
+            "total_tokens": 428,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2866
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 452,
+            "completion_tokens": 1,
+            "total_tokens": 453,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2913
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 435,
+            "completion_tokens": 1,
+            "total_tokens": 436,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2747
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 741,
+            "completion_tokens": 283,
+            "total_tokens": 1024,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 7223
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "",
+      "summary.must_address.1": "Customer asks MyPace to review a recorded call about two life cover plans, explain how they ended up with accidental-death-only schedules, and consider the extra replacement cost as part of the complaint.",
+      "summary.must_address.2": "Customer asks MyPace to review a recorded call about two life cover plans, explain how they ended up with accidental-death-only schedules, and consider the extra replacement cost as part of the complaint.",
+      "summary.must_address.3": "They want both plans kept running while the matter is investigated.",
+      "summary.must_include.0": "",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We will arrange for the relevant team to review the call recording and the plan details.",
+      "reply.must_address.1": "We have also noted your request for an explanation of how the two plans ended up with the word \"accident\" on the schedules, and your wish for the additional replacement cost to be considered as part of your complaint.\n\nWe will arrange for the relevant team to review the call recording and the plan details.",
+      "reply.must_address.2": "We have also noted your request for an explanation of how the two plans ended up with the word \"accident\" on the schedules, and your wish for the additional replacement cost to be considered as part of your complaint.",
+      "reply.must_address.3": "We will also keep both plans running while this is looked into, as you have asked.",
+      "reply.must_address.4": "We have noted your request for a review of the recorded call, particularly the part where you asked what would happen if you both died together.",
+      "reply.must_include.verify": "We will arrange for the relevant team to review the call recording and the plan details. We will also keep both plans running while this is looked into, as you have asked.\n\nA member of our team will contact you with the next steps.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 60.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 797,
+          "completion_tokens": 72,
+          "total_tokens": 869,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1048,
+          "completion_tokens": 120,
+          "total_tokens": 1168,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

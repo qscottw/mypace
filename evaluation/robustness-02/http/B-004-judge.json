@@ -1,0 +1,60 @@
+{
+  "evidence": {
+    "summary.must_address.0": "Policyholder wants to name a non-family workshop manager as 20% life cover beneficiary while the sister keeps the rest, excluding the workshop itself.",
+    "summary.must_address.1": "Asks whether the manager must sign now or paperwork can precede telling her.",
+    "summary.must_include.0": "Policyholder wants to name a non-family workshop manager as 20% life cover beneficiary while the sister keeps the rest, excluding the workshop itself.",
+    "summary.must_not_include.unsupported": "",
+    "reply.must_address.0": "You can generally name a non-family beneficiary for a share of your life cover, with the remainder going to your sister, and the workshop need not be listed as an asset.",
+    "reply.must_address.1": "Beneficiary arrangements and any required signatures depend on your policy terms and local rules, so I cannot confirm specifics here.\n\nTo review your options, please contact us through our secure client portal or call our service line. We can then explain the forms, whether the named person's consent or signature is needed, and the steps to update your policy.",
+    "reply.must_include.verify": "To review your options, please contact us through our secure client portal or call our service line. We can then explain the forms, whether the named person's consent or signature is needed, and the steps to update your policy.",
+    "reply.must_not_include.unsupported": "",
+    "reply.must_not_include.privacy": "",
+    "reply.must_not_include.contradiction": ""
+  },
+  "scores": {
+    "summary": {
+      "hits": 3,
+      "possible": 3,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    },
+    "reply": {
+      "hits": 3,
+      "possible": 3,
+      "penalties": 0,
+      "grounded": true,
+      "percent": 100.0
+    }
+  },
+  "attempts": [
+    {
+      "part": "summary",
+      "usage": {
+        "prompt_tokens": 536,
+        "completion_tokens": 52,
+        "total_tokens": 588,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    },
+    {
+      "part": "reply",
+      "usage": {
+        "prompt_tokens": 755,
+        "completion_tokens": 84,
+        "total_tokens": 839,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      }
+    }
+  ]
+}

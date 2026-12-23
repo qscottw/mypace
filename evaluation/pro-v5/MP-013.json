@@ -1,0 +1,212 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9858760107794329,
+      "PREMIUM_BILLING": 0.9770077395963686,
+      "ADDRESS_CHANGE": 0.9046321728251325,
+      "CLAIM": 0.9859113517216772,
+      "COMPLAINT": 0.9974899275290796
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9858760107794329,
+        "p_yes": 0.9858760107794329
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9770077395963686,
+        "p_yes": 0.9770077395963686
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9046321728251325,
+        "p_yes": 0.09534752739830007
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9859113517216772,
+        "p_yes": 0.014063271103706303
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9974899275290796,
+        "p_yes": 0.9974899275290796
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The sender indicates a beneficiary designation error that could result in the wrong person receiving the full amount, and asks to catch the form before it goes through.",
+    "summary": "The customer says they ticked ADD instead of REPLACE, so their brother would receive the whole amount instead of their ex-wife, and asks support to catch the form before it is processed.",
+    "draft_reply": "Thank you for contacting us. I understand you need to correct a beneficiary designation from ADD to REPLACE before the form is processed.\n\nPlease reply with your policy number and the date the form was submitted, and we will look into whether it can still be intercepted. Do not send sensitive personal details by email; we can direct you to a secure channel if verification is needed.\n\nWe will treat this as time-sensitive.\n\nKind regards,\nLife Insurance Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1389,
+      "completion_tokens": 203,
+      "total_tokens": 1592,
+      "complete": true,
+      "latency_ms": 5981,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 185,
+            "completion_tokens": 1,
+            "total_tokens": 186,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3583
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 181,
+            "completion_tokens": 1,
+            "total_tokens": 182,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3600
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 169,
+            "completion_tokens": 1,
+            "total_tokens": 170,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3367
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 194,
+            "completion_tokens": 1,
+            "total_tokens": 195,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3529
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 177,
+            "completion_tokens": 1,
+            "total_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2366
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 483,
+            "completion_tokens": 198,
+            "total_tokens": 681,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5931
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer says they ticked ADD instead of REPLACE, so their brother would receive the whole amount instead of their ex-wife, and asks support to catch the form before it is processed.",
+      "summary.must_address.1": "The customer says they ticked ADD instead of REPLACE, so their brother would receive the whole amount instead of their ex-wife, and asks support to catch the form before it is processed.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you need to correct a beneficiary designation from ADD to REPLACE before the form is processed.\n\nPlease reply with your policy number and the date the form was submitted, and we will look into whether it can still be intercepted.",
+      "reply.must_address.1": "I understand you need to correct a beneficiary designation from ADD to REPLACE before the form is processed.",
+      "reply.must_include.verify": "Please reply with your policy number and the date the form was submitted, and we will look into whether it can still be intercepted.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 467,
+          "completion_tokens": 39,
+          "total_tokens": 506,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 651,
+          "completion_tokens": 81,
+          "total_tokens": 732,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

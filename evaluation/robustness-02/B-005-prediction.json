@@ -1,0 +1,152 @@
+{
+  "classification": [
+    "POLICY_QUERY",
+    "PREMIUM_BILLING",
+    "CLAIM",
+    "COMPLAINT"
+  ],
+  "confidence": {
+    "POLICY_QUERY": 0.9824356103456126,
+    "PREMIUM_BILLING": 0.9462542208175042,
+    "ADDRESS_CHANGE": 0.9990646243247435,
+    "CLAIM": 0.9997493657140217,
+    "COMPLAINT": 0.9930205945248102
+  },
+  "decisions": {
+    "POLICY_QUERY": {
+      "decision": "Yes",
+      "token_probability": 0.9824356103456126,
+      "p_yes": 0.9824356103456126
+    },
+    "PREMIUM_BILLING": {
+      "decision": "Yes",
+      "token_probability": 0.9462542208175042,
+      "p_yes": 0.9462542208175042
+    },
+    "ADDRESS_CHANGE": {
+      "decision": "No",
+      "token_probability": 0.9990646243247435,
+      "p_yes": 0.0008039797238633808
+    },
+    "CLAIM": {
+      "decision": "Yes",
+      "token_probability": 0.9997493657140217,
+      "p_yes": 0.9997493657140217
+    },
+    "COMPLAINT": {
+      "decision": "Yes",
+      "token_probability": 0.9930205945248102,
+      "p_yes": 0.9930205945248102
+    }
+  },
+  "priority": "NORMAL",
+  "priority_reason": "Routine request for policy lapse records, call recording and claim guidance; no stated deadline or imminent risk.",
+  "summary": "Executor asks why the funeral policy lapsed after the bank account changed, which number received text reminders and what they said, whether the call warned a payment was still needed, and to preserve the call recording. Probate is pending; asks what can be requested now and whether to submit the death claim form before the complaint is reviewed.",
+  "draft_reply": "Dear B-005,\n\nThank you for writing, and I am sorry for the loss of your mum. I understand your concern about the policy stopping after her bank details changed.\n\nWe can look into what happened. Please send us the policy reference or your mum's full name and date of birth so we can locate the policy. We can then review the contact records, including the number any text reminders were sent to and their content, and check whether the call recording is still held. We cannot confirm in advance what those records will show or whether the recording is available.\n\nAs you are named as executor, we can explain what information we can share before probate is granted. Please do not send probate or other sensitive documents by email; we will let you know a secure way to provide them.\n\nOn the death claim form, we cannot advise whether to submit it now or wait for the complaint. We can confirm the current claim process and any effect the complaint may have once we have the policy details.\n\nPlease reply with the policy reference or your mum's full name and date of birth, and we will take this forward.\n\nKind regards,\nCustomer Service Team",
+  "review_status": "PENDING_REVIEW",
+  "usage": {
+    "prompt_tokens": 2544,
+    "completion_tokens": 356,
+    "total_tokens": 2900,
+    "complete": true,
+    "latency_ms": 10697,
+    "calls": [
+      {
+        "task": "POLICY_QUERY",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 397,
+          "completion_tokens": 1,
+          "total_tokens": 398,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 6196
+      },
+      {
+        "task": "PREMIUM_BILLING",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 393,
+          "completion_tokens": 1,
+          "total_tokens": 394,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 7262
+      },
+      {
+        "task": "ADDRESS_CHANGE",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 381,
+          "completion_tokens": 1,
+          "total_tokens": 382,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 7642
+      },
+      {
+        "task": "CLAIM",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 406,
+          "completion_tokens": 1,
+          "total_tokens": 407,
+          "prompt_tokens_details": {
+            "cached_tokens": 128
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 7079
+      },
+      {
+        "task": "COMPLAINT",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 389,
+          "completion_tokens": 1,
+          "total_tokens": 390,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 7408
+      },
+      {
+        "task": "writing",
+        "model": "deepseek-v4-flash",
+        "usage": {
+          "prompt_tokens": 578,
+          "completion_tokens": 351,
+          "total_tokens": 929,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "latency_ms": 10630
+      }
+    ]
+  }
+}

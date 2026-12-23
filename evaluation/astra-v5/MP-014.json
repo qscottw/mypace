@@ -1,0 +1,206 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9998547049825197,
+      "PREMIUM_BILLING": 0.9999463586957462,
+      "ADDRESS_CHANGE": 0.9999974966048697,
+      "CLAIM": 0.9999986886977652,
+      "COMPLAINT": 0.5621463123733327
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9998547049825197,
+        "p_yes": 0.0001398213588311014
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9999463586957462,
+        "p_yes": 0.9999463586957462
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999974966048697,
+        "p_yes": 3.0590173704000945e-07
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999986886977652,
+        "p_yes": null
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.5621463123733327,
+        "p_yes": 0.5621463123733327
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer needs a payment alternative for this month but gives no imminent due date or lapse notice.",
+    "summary": "The customer asks to pay this month’s premium by bank transfer while the direct debit issue is resolved. The form still rejects their Spanish IBAN.",
+    "draft_reply": "Hello,\n\nI’m sorry the form still won’t accept your Spanish IBAN. Please contact the policy service team through an official secure channel before your premium is due. Ask whether you can pay this month by transfer and, if so, for verified payment instructions and the reference to use.\n\nThe team can also help with the direct debit setup. Please don’t send your IBAN by email.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1248,
+      "completion_tokens": 177,
+      "total_tokens": 1425,
+      "complete": true,
+      "latency_ms": 5446,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 182,
+            "completion_tokens": 1,
+            "total_tokens": 183,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2367
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 178,
+            "completion_tokens": 1,
+            "total_tokens": 179,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2395
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 166,
+            "completion_tokens": 1,
+            "total_tokens": 167,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2322
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 191,
+            "completion_tokens": 1,
+            "total_tokens": 192,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2268
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 174,
+            "completion_tokens": 1,
+            "total_tokens": 175,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2432
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 357,
+            "completion_tokens": 172,
+            "total_tokens": 529,
+            "input_tokens": 357,
+            "output_tokens": 172
+          },
+          "latency_ms": 5397
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks to pay this month’s premium by bank transfer while the direct debit issue is resolved.",
+      "summary.must_include.0": "The form still rejects their Spanish IBAN.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Ask whether you can pay this month by transfer and, if so, for verified payment instructions and the reference to use.",
+      "reply.must_include.verify": "Please contact the policy service team through an official secure channel before your premium is due. Ask whether you can pay this month by transfer and, if so, for verified payment instructions and the reference to use.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 461,
+          "completion_tokens": 40,
+          "total_tokens": 501,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 635,
+          "completion_tokens": 69,
+          "total_tokens": 704,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

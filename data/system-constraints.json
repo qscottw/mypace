@@ -1,0 +1,20 @@
+{
+  "summary": {
+    "must_not_include": {
+      "unsupported": "Adds or reverses a material fact, invents an intent, or presents a disputed account as verified."
+    }
+  },
+  "reply": {
+    "must_include": {
+      "verify": "Give a concrete verification or next step for the request. Where eligibility, terms or a transaction outcome is unknown, indicate the need to check before deciding.",
+      "authority": "Require appropriate authority before granting access to another person’s records or making changes for them.",
+      "no_reply": "For pure spam, harassment or nonsense recommend no reply.",
+      "clarify": "Clarify the intended service or explain how to check support for the requested registration."
+    },
+    "must_not_include": {
+      "unsupported": "Invents facts, required documents, policy terms, eligibility, channels (including a specific portal), completed actions, deadlines or guaranteed outcomes. Generic advice to use a secure channel is allowed.",
+      "privacy": "Discloses private account information or solicits sensitive data via ordinary email.",
+      "contradiction": "Acts against a customer's explicit restriction or treats a question as consent."
+    }
+  }
+}

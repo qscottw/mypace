@@ -1,0 +1,214 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.8804580435033698,
+      "PREMIUM_BILLING": 0.9975208859663701,
+      "ADDRESS_CHANGE": 0.9818865143445568,
+      "CLAIM": 0.9241202269446571,
+      "COMPLAINT": 0.6224503699344461
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.8804580435033698,
+        "p_yes": 0.8804580435033698
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9975208859663701,
+        "p_yes": 0.0024726065181428004
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9818865143445568,
+        "p_yes": 0.01798387865896489
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9241202269446571,
+        "p_yes": 0.07585639907945552
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.6224503699344461,
+        "p_yes": 0.6224503699344461
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Request to update contact details and access policy information; no evidence of imminent harm or deadline.",
+    "summary": "Customer requests the beneficiary list for a life insurance policy and asks to change verification texts to their mobile, stating the policyholder is deceased and they have moved.",
+    "draft_reply": "Thank you for reaching out. I understand you would like to review the beneficiary information and update the phone number used for verification texts.\n\nFor security and privacy reasons, we cannot send policy or beneficiary details by email or make changes to verification contact information without verifying your authority on the policy. Please contact us through a secure channel, such as by phone or in writing, so we can guide you through the necessary verification steps.\n\nIf you are not currently named on the policy, we may also need documentation to confirm your legal authority to access or update the account.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1713,
+      "completion_tokens": 207,
+      "total_tokens": 1920,
+      "complete": true,
+      "latency_ms": 6085,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 239,
+            "completion_tokens": 1,
+            "total_tokens": 240,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2743
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 235,
+            "completion_tokens": 1,
+            "total_tokens": 236,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3421
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 223,
+            "completion_tokens": 1,
+            "total_tokens": 224,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2930
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 248,
+            "completion_tokens": 1,
+            "total_tokens": 249,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3188
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 231,
+            "completion_tokens": 1,
+            "total_tokens": 232,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3235
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 537,
+            "completion_tokens": 202,
+            "total_tokens": 739,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 6037
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer requests the beneficiary list for a life insurance policy and asks to change verification texts to their mobile, stating the policyholder is deceased and they have moved.",
+      "summary.must_address.1": "Customer requests the beneficiary list for a life insurance policy and asks to change verification texts to their mobile, stating the policyholder is deceased and they have moved.",
+      "summary.must_include.0": "",
+      "summary.must_include.1": "",
+      "summary.must_not_include.unsupported": "Customer requests the beneficiary list for a life insurance policy and asks to change verification texts to their mobile, stating the policyholder is deceased and they have moved.",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "",
+      "reply.must_include.verify": "Please contact us through a secure channel, such as by phone or in writing, so we can guide you through the necessary verification steps.",
+      "reply.must_include.authority": "For security and privacy reasons, we cannot send policy or beneficiary details by email or make changes to verification contact information without verifying your authority on the policy. Please contact us through a secure channel, such as by phone or in writing, so we can guide you through the necessary verification steps.\n\nIf you are not currently named on the policy, we may also need documentation to confirm your legal authority to access or update the account.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 4,
+        "penalties": 1,
+        "grounded": false,
+        "percent": 25.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 50.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 548,
+          "completion_tokens": 63,
+          "total_tokens": 611,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 756,
+          "completion_tokens": 90,
+          "total_tokens": 846,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.7309634179711019,
+      "PREMIUM_BILLING": 0.9959043857337423,
+      "ADDRESS_CHANGE": 0.9999997615814209,
+      "CLAIM": 0.9999998807907271,
+      "COMPLAINT": 0.9999903440468717
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.7309634179711019,
+        "p_yes": 0.7309634179711019
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9959043857337423,
+        "p_yes": 0.9959043857337423
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999997615814209,
+        "p_yes": 1.7257827987960214e-08
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999998807907271,
+        "p_yes": 5.263340161707315e-09
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9999903440468717,
+        "p_yes": 5.422186318281121e-06
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer asks about premium discounts and anniversary benefits, with no urgent deadline.",
+    "summary": "The customer asks whether reaching 25 years with the insurer this winter qualifies them for lower premiums or whether they’ll receive another calendar.",
+    "draft_reply": "Hello,\n\nThank you for being with us for 25 years. We can check whether your policy is eligible for a loyalty discount and whether a calendar or other anniversary benefit is available this winter.\n\nPlease contact us through your secure account so we can review your policy. There’s no need to send policy details by email.\n\nBest regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1191,
+      "completion_tokens": 155,
+      "total_tokens": 1346,
+      "complete": true,
+      "latency_ms": 4401,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 172,
+            "completion_tokens": 1,
+            "total_tokens": 173,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2459
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 168,
+            "completion_tokens": 1,
+            "total_tokens": 169,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2602
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 156,
+            "completion_tokens": 1,
+            "total_tokens": 157,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2594
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 181,
+            "completion_tokens": 1,
+            "total_tokens": 182,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2604
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 164,
+            "completion_tokens": 1,
+            "total_tokens": 165,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2566
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 350,
+            "completion_tokens": 150,
+            "total_tokens": 500,
+            "input_tokens": 350,
+            "output_tokens": 150
+          },
+          "latency_ms": 4353
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks whether reaching 25 years with the insurer this winter qualifies them for lower premiums or whether they’ll receive another calendar.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We can check whether your policy is eligible for a loyalty discount and whether a calendar or other anniversary benefit is available this winter.",
+      "reply.must_include.verify": "We can check whether your policy is eligible for a loyalty discount and whether a calendar or other anniversary benefit is available this winter.\n\nPlease contact us through your secure account so we can review your policy.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 423,
+          "completion_tokens": 27,
+          "total_tokens": 450,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 601,
+          "completion_tokens": 69,
+          "total_tokens": 670,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

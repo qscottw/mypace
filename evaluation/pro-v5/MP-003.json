@@ -1,0 +1,212 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9770030754121047,
+      "PREMIUM_BILLING": 0.9988230030965354,
+      "ADDRESS_CHANGE": 0.9959255257258361,
+      "CLAIM": 0.9914111110202526,
+      "COMPLAINT": 0.8175625527209628
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9770030754121047,
+        "p_yes": 0.9770030754121047
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9988230030965354,
+        "p_yes": 0.9988230030965354
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9959255257258361,
+        "p_yes": 0.0040701204728839065
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9914111110202526,
+        "p_yes": 0.008577386769511046
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.8175625527209628,
+        "p_yes": 0.8175625527209628
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Missed premium payment with no stated deadline or imminent lapse risk.",
+    "summary": "Customer missed yesterday's premium due to an extended offshore shift and asks whether the account will be retried or if they should pay it themselves.",
+    "draft_reply": "Hello,\n\nThank you for reaching out. We understand your shift was extended and you missed yesterday's premium.\n\nWe cannot confirm whether a retry will occur. Please contact our billing team through your secure online account or by phone to check the payment status and arrange the next step.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1341,
+      "completion_tokens": 144,
+      "total_tokens": 1485,
+      "complete": true,
+      "latency_ms": 5101,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 177,
+            "completion_tokens": 1,
+            "total_tokens": 178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3360
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 173,
+            "completion_tokens": 1,
+            "total_tokens": 174,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3349
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 161,
+            "completion_tokens": 1,
+            "total_tokens": 162,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3568
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 186,
+            "completion_tokens": 1,
+            "total_tokens": 187,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3567
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 169,
+            "completion_tokens": 1,
+            "total_tokens": 170,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2212
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 475,
+            "completion_tokens": 139,
+            "total_tokens": 614,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5055
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer missed yesterday's premium due to an extended offshore shift and asks whether the account will be retried or if they should pay it themselves.",
+      "summary.must_include.0": "Customer missed yesterday's premium due to an extended offshore shift and asks whether the account will be retried or if they should pay it themselves.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We cannot confirm whether a retry will occur.",
+      "reply.must_address.1": "Please contact our billing team through your secure online account or by phone to check the payment status and arrange the next step.",
+      "reply.must_include.verify": "Please contact our billing team through your secure online account or by phone to check the payment status and arrange the next step.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 446,
+          "completion_tokens": 40,
+          "total_tokens": 486,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 611,
+          "completion_tokens": 78,
+          "total_tokens": 689,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

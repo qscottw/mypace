@@ -1,0 +1,208 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9980682730252197,
+      "PREMIUM_BILLING": 0.9999986886994705,
+      "ADDRESS_CHANGE": 0.9999997615814777,
+      "CLAIM": 0.99999332428024,
+      "COMPLAINT": 0.9999991655356482
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.9980682730252197,
+        "token_probability": 0.9980682730252197
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "p_yes": 5.715002286213223e-07,
+        "token_probability": 0.9999986886994705
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 8.152020714470167e-09,
+        "token_probability": 0.9999997615814777
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 6.144165476886902e-06,
+        "token_probability": 0.99999332428024
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 2.447568602202199e-07,
+        "token_probability": 0.9999991655356482
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for your message. It sounds like you want to understand which part of your family plan applies to wisdom teeth, particularly when sedation is involved.\n\nAs a starting point, please review the sections of your plan documents covering dental benefits and hospital treatment, including any exclusions or conditions around sedation. The exact wording in your policy will determine how this is treated.\n\nIf you'd like help interpreting those sections, please reply and we can point you to the relevant parts. Please don't send medical or policy details by email; we can arrange a secure way to review them if needed.\n\nKind regards,\nCustomer Support Team",
+    "priority": "LOW",
+    "priority_reason": "General coverage question with no deadline or imminent risk.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "Customer asks which part of the family plan to read about wisdom teeth, noting a disagreement: their father says dental covers it, while the dentist says hospital applies if sedation is used.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2177,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 176,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 177
+          }
+        },
+        {
+          "latency_ms": 2683,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 172,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 173
+          }
+        },
+        {
+          "latency_ms": 2736,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 161
+          }
+        },
+        {
+          "latency_ms": 2275,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 186
+          }
+        },
+        {
+          "latency_ms": 2279,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 168,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 169
+          }
+        },
+        {
+          "latency_ms": 2915,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 200,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 357,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 557
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 205,
+      "latency_ms": 2960,
+      "prompt_tokens": 1218,
+      "total_tokens": 1423
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer asks which part of the family plan to read about wisdom teeth, noting a disagreement: their father says dental covers it, while the dentist says hospital applies if sedation is used.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "It sounds like you want to understand which part of your family plan applies to wisdom teeth, particularly when sedation is involved.\n\nAs a starting point, please review the sections of your plan documents covering dental benefits and hospital treatment, including any exclusions or conditions around sedation.",
+      "reply.must_include.verify": "The exact wording in your policy will determine how this is treated.\n\nIf you'd like help interpreting those sections, please reply and we can point you to the relevant parts.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 440,
+          "completion_tokens": 27,
+          "total_tokens": 467,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 672,
+          "completion_tokens": 72,
+          "total_tokens": 744,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

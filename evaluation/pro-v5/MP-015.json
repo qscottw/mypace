@@ -1,0 +1,208 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9523932138702108,
+      "PREMIUM_BILLING": 0.9770128605796868,
+      "ADDRESS_CHANGE": 0.9995668619237283,
+      "CLAIM": 0.9398991095759242,
+      "COMPLAINT": 0.9959113369684806
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9523932138702108,
+        "p_yes": 0.9523932138702108
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9770128605796868,
+        "p_yes": 0.022977142806657726
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9995668619237283,
+        "p_yes": 0.00043055587784211264
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9398991095759242,
+        "p_yes": 0.060085746316545945
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9959113369684806,
+        "p_yes": 0.004070062249759957
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine coverage question with no stated deadline or imminent risk.",
+    "summary": "The sender asks which part of the family plan covers wisdom tooth removal, noting a dentist said hospital if sedation is used and a parent said dental.",
+    "draft_reply": "Hi,\n\nThank you for reaching out. To check how wisdom tooth removal may be covered under your family plan, please review the dental and hospital sections of your policy documents.\n\nIf the procedure involves sedation in a hospital setting, the hospital benefit may apply, but coverage depends on your plan terms. For a definitive answer, please contact our support team through a secure channel with your policy details.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1329,
+      "completion_tokens": 166,
+      "total_tokens": 1495,
+      "complete": true,
+      "latency_ms": 5080,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 175,
+            "completion_tokens": 1,
+            "total_tokens": 176,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3393
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 171,
+            "completion_tokens": 1,
+            "total_tokens": 172,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3362
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 159,
+            "completion_tokens": 1,
+            "total_tokens": 160,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3326
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 184,
+            "completion_tokens": 1,
+            "total_tokens": 185,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3892
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 167,
+            "completion_tokens": 1,
+            "total_tokens": 168,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2900
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 473,
+            "completion_tokens": 161,
+            "total_tokens": 634,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5032
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The sender asks which part of the family plan covers wisdom tooth removal, noting a dentist said hospital if sedation is used and a parent said dental.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "To check how wisdom tooth removal may be covered under your family plan, please review the dental and hospital sections of your policy documents.\n\nIf the procedure involves sedation in a hospital setting, the hospital benefit may apply, but coverage depends on your plan terms.",
+      "reply.must_include.verify": "For a definitive answer, please contact our support team through a secure channel with your policy details.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 1,
+        "possible": 1,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 433,
+          "completion_tokens": 27,
+          "total_tokens": 460,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 622,
+          "completion_tokens": 69,
+          "total_tokens": 691,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

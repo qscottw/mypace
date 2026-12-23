@@ -1,0 +1,223 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999947548186582,
+      "PREMIUM_BILLING": 0.9999958276922101,
+      "ADDRESS_CHANGE": 0.9947750817112926,
+      "CLAIM": 0.9932955046143478,
+      "COMPLAINT": 0.6224508336962838
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9999947548186582,
+        "p_yes": 0.9999947548186582
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9999958276922101,
+        "p_yes": 0.9999958276922101
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9947750817112926,
+        "p_yes": 0.005220100977009366
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9932955046143478,
+        "p_yes": 0.0066927714796868485
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.6224508336962838,
+        "p_yes": 0.6224508336962838
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Payment is three days late and the customer reports a notice stating the last day to remedy is tomorrow, creating imminent risk of cover lapse.",
+    "summary": "Customer requests a beneficiary change form, two premium quotes for $100,000 and $50,000, confirmation of accidental death benefit at the lower amount, and an age-related rate check. Payment is late with a stated deadline of tomorrow and the previous account is closed.",
+    "draft_reply": "Dear Customer,\n\nThank you for writing to us. I am sorry for your loss.\n\nI can see the payment is urgent. Please do not send payment details by email. You may pay at the counter first thing in the morning if that is available for your policy; please bring your policy number and a valid payment method. If you need confirmation of accepted payment options or the exact deadline, contact us by phone or through our secure portal today.\n\nFor the other requests, I will arrange for a fresh beneficiary change form to be sent to you. I will also ask that we prepare written premium illustrations for the full $100,000 amount and the reduced $50,000 amount, including whether the accidental death benefit would continue at the lower amount and any age-related rate consideration. Please leave the current amount unchanged until you have reviewed both prices.\n\nKind regards,\nMyPace Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 3201,
+      "completion_tokens": 301,
+      "total_tokens": 3502,
+      "complete": true,
+      "latency_ms": 7836,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 487,
+            "completion_tokens": 1,
+            "total_tokens": 488,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2631
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 483,
+            "completion_tokens": 1,
+            "total_tokens": 484,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2675
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 471,
+            "completion_tokens": 1,
+            "total_tokens": 472,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4053
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 496,
+            "completion_tokens": 1,
+            "total_tokens": 497,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2728
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 479,
+            "completion_tokens": 1,
+            "total_tokens": 480,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2750
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 785,
+            "completion_tokens": 296,
+            "total_tokens": 1081,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 7789
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Customer requests a beneficiary change form, two premium quotes for $100,000 and $50,000, confirmation of accidental death benefit at the lower amount, and an age-related rate check.",
+      "summary.must_address.1": "Customer requests a beneficiary change form, two premium quotes for $100,000 and $50,000, confirmation of accidental death benefit at the lower amount, and an age-related rate check.",
+      "summary.must_address.2": "Customer requests a beneficiary change form, two premium quotes for $100,000 and $50,000, confirmation of accidental death benefit at the lower amount, and an age-related rate check.",
+      "summary.must_address.3": "Customer requests a beneficiary change form, two premium quotes for $100,000 and $50,000, confirmation of accidental death benefit at the lower amount, and an age-related rate check.",
+      "summary.must_address.4": "",
+      "summary.must_address.5": "",
+      "summary.must_include.0": "Payment is late with a stated deadline of tomorrow and the previous account is closed.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "For the other requests, I will arrange for a fresh beneficiary change form to be sent to you.",
+      "reply.must_address.1": "I will also ask that we prepare written premium illustrations for the full $100,000 amount and the reduced $50,000 amount, including whether the accidental death benefit would continue at the lower amount and any age-related rate consideration.",
+      "reply.must_address.2": "I will also ask that we prepare written premium illustrations for the full $100,000 amount and the reduced $50,000 amount, including whether the accidental death benefit would continue at the lower amount and any age-related rate consideration.",
+      "reply.must_address.3": "I will also ask that we prepare written premium illustrations for the full $100,000 amount and the reduced $50,000 amount, including whether the accidental death benefit would continue at the lower amount and any age-related rate consideration.",
+      "reply.must_address.4": "You may pay at the counter first thing in the morning if that is available for your policy; please bring your policy number and a valid payment method.",
+      "reply.must_address.5": "Please leave the current amount unchanged until you have reviewed both prices.",
+      "reply.must_include.0": "I will also ask that we prepare written premium illustrations for the full $100,000 amount and the reduced $50,000 amount, including whether the accidental death benefit would continue at the lower amount and any age-related rate consideration.",
+      "reply.must_include.1": "I can see the payment is urgent. Please do not send payment details by email. You may pay at the counter first thing in the morning if that is available for your policy; please bring your policy number and a valid payment method. If you need confirmation of accepted payment options or the exact deadline, contact us by phone or through our secure portal today.",
+      "reply.must_include.verify": "You may pay at the counter first thing in the morning if that is available for your policy; please bring your policy number and a valid payment method. If you need confirmation of accepted payment options or the exact deadline, contact us by phone or through our secure portal today.\n\nFor the other requests, I will arrange for a fresh beneficiary change form to be sent to you. I will also ask that we prepare written premium illustrations for the full $100,000 amount and the reduced $50,000 amount, including whether the accidental death benefit would continue at the lower amount and any age-related rate consideration.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 7,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 71.42857142857143
+      },
+      "reply": {
+        "hits": 9,
+        "possible": 9,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 881,
+          "completion_tokens": 96,
+          "total_tokens": 977,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1168,
+          "completion_tokens": 164,
+          "total_tokens": 1332,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.7980476071055703,
+      "PREMIUM_BILLING": 0.7054571413632864,
+      "ADDRESS_CHANGE": 0.9999951124192492,
+      "CLAIM": 0.9578174347236613,
+      "COMPLAINT": 0.9524962729459464
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "p_yes": 0.7980476071055703,
+        "token_probability": 0.7980476071055703
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "p_yes": 0.7054571413632864,
+        "token_probability": 0.7054571413632864
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "p_yes": 2.5612790004194033e-06,
+        "token_probability": 0.9999951124192492
+      },
+      "CLAIM": {
+        "decision": "No",
+        "p_yes": 0.042083555879271296,
+        "token_probability": 0.9578174347236613
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "p_yes": 0.047421996354652614,
+        "token_probability": 0.9524962729459464
+      }
+    },
+    "draft_reply": "Hello,\n\nThank you for writing about the policy you pay for. I understand you want to know who is listed for benefits and to set aside 30% for your daughter.\n\nFor privacy and security, I cannot confirm beneficiary details or payment instructions by email, and I cannot make changes without the required authorization. Please contact us through our secure channel so we can verify your identity and the policy, review who is listed, and explain what changes are possible and what consent is needed.\n\nWe will not discuss your inquiry with the insured without your permission, subject to applicable requirements.\n\nKind regards,\nCustomer Support",
+    "priority": "NORMAL",
+    "priority_reason": "Routine beneficiary/authorization inquiry with no stated deadline or imminent risk.",
+    "review_status": "PENDING_REVIEW",
+    "summary": "A policy payer asks whether the insured grandson's wife is listed for benefits and requests 30% be set aside for the payer's daughter, without the grandson knowing. The payer cites a payment history from school years.",
+    "usage": {
+      "calls": [
+        {
+          "latency_ms": 2174,
+          "model": "deepseek-v4-flash",
+          "task": "POLICY_QUERY",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 223,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 224
+          }
+        },
+        {
+          "latency_ms": 2684,
+          "model": "deepseek-v4-flash",
+          "task": "PREMIUM_BILLING",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 219,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 220
+          }
+        },
+        {
+          "latency_ms": 2558,
+          "model": "deepseek-v4-flash",
+          "task": "ADDRESS_CHANGE",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 207,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 208
+          }
+        },
+        {
+          "latency_ms": 2546,
+          "model": "deepseek-v4-flash",
+          "task": "CLAIM",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 232,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 233
+          }
+        },
+        {
+          "latency_ms": 1868,
+          "model": "deepseek-v4-flash",
+          "task": "COMPLAINT",
+          "usage": {
+            "completion_tokens": 1,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 215,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "total_tokens": 216
+          }
+        },
+        {
+          "latency_ms": 4645,
+          "model": "deepseek-v4-flash",
+          "task": "writing",
+          "usage": {
+            "completion_tokens": 226,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 404,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "total_tokens": 630
+          }
+        }
+      ],
+      "complete": true,
+      "completion_tokens": 231,
+      "latency_ms": 4685,
+      "prompt_tokens": 1500,
+      "total_tokens": 1731
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "A policy payer asks whether the insured grandson's wife is listed for benefits and requests 30% be set aside for the payer's daughter, without the grandson knowing.",
+      "summary.must_address.1": "A policy payer asks whether the insured grandson's wife is listed for benefits and requests 30% be set aside for the payer's daughter, without the grandson knowing.",
+      "summary.must_include.0": "A policy payer asks whether the insured grandson's wife is listed for benefits and requests 30% be set aside for the payer's daughter, without the grandson knowing.",
+      "summary.must_include.1": "A policy payer asks whether the insured grandson's wife is listed for benefits and requests 30% be set aside for the payer's daughter, without the grandson knowing.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I understand you want to know who is listed for benefits and to set aside 30% for your daughter.",
+      "reply.must_address.1": "I understand you want to know who is listed for benefits and to set aside 30% for your daughter.",
+      "reply.must_address.2": "We will not discuss your inquiry with the insured without your permission, subject to applicable requirements.",
+      "reply.must_include.verify": "Please contact us through our secure channel so we can verify your identity and the policy, review who is listed, and explain what changes are possible and what consent is needed.",
+      "reply.must_include.authority": "For privacy and security, I cannot confirm beneficiary details or payment instructions by email, and I cannot make changes without the required authorization.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 551,
+          "completion_tokens": 65,
+          "total_tokens": 616,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 772,
+          "completion_tokens": 103,
+          "total_tokens": 875,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

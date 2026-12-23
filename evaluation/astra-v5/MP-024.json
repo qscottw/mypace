@@ -1,0 +1,210 @@
+{
+  "prediction": {
+    "classification": [
+      "CLAIM",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.4999731776769867,
+      "PREMIUM_BILLING": 0.999889862750156,
+      "ADDRESS_CHANGE": 0.999929790659791,
+      "CLAIM": 0.997789263727352,
+      "COMPLAINT": 0.9952937958279913
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.4999731776769867,
+        "p_yes": 0.4999731776769867
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.999889862750156,
+        "p_yes": 2.1443056473019476e-05
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.999929790659791,
+        "p_yes": 4.615297580056062e-05
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.997789263727352,
+        "p_yes": 0.997789263727352
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9952937958279913,
+        "p_yes": 0.9952937958279913
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The disputed liver records affect a claim, but no claim deadline or imminent medical need is stated.",
+    "summary": "Check the disclosure reportedly emailed the week cover began and explain how to separate the histories. The customer says their father used their medical card for a ten-day liver admission and biopsy, so they cannot supply the follow-up records requested for their March breast cancer claim.",
+    "draft_reply": "I’m sorry you’ve been asked for records for a procedure you say you didn’t have. Please don’t email your father’s medical file.\n\nPlease contact your claims team through a secure channel and give them the date and subject of your earlier email so they can look for it. Let them know you still have a copy. Ask them to note that you dispute the liver history and clarify what they need for your breast cancer claim instead of those follow-up records.\n\nTo correct the source record, contact the hospital’s medical records team and ask how to have the admission reviewed and the histories separated. If the hospital provides confirmation of a correction, ask the claims team how to share it securely and update your insurance record.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1975,
+      "completion_tokens": 263,
+      "total_tokens": 2238,
+      "complete": true,
+      "latency_ms": 6503,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 304,
+            "completion_tokens": 1,
+            "total_tokens": 305,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1554
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 300,
+            "completion_tokens": 1,
+            "total_tokens": 301,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1916
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 288,
+            "completion_tokens": 1,
+            "total_tokens": 289,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1845
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 313,
+            "completion_tokens": 1,
+            "total_tokens": 314,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1988
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 296,
+            "completion_tokens": 1,
+            "total_tokens": 297,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2086
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 474,
+            "completion_tokens": 258,
+            "total_tokens": 732,
+            "input_tokens": 474,
+            "output_tokens": 258
+          },
+          "latency_ms": 6459
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Check the disclosure reportedly emailed the week cover began and explain how to separate the histories.",
+      "summary.must_address.1": "Check the disclosure reportedly emailed the week cover began and explain how to separate the histories.",
+      "summary.must_include.0": "The customer says their father used their medical card for a ten-day liver admission and biopsy, so they cannot supply the follow-up records requested for their March breast cancer claim.",
+      "summary.must_include.1": "The customer says their father used their medical card for a ten-day liver admission and biopsy, so they cannot supply the follow-up records requested for their March breast cancer claim.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please contact your claims team through a secure channel and give them the date and subject of your earlier email so they can look for it.",
+      "reply.must_address.1": "To correct the source record, contact the hospital’s medical records team and ask how to have the admission reviewed and the histories separated.",
+      "reply.must_include.0": "Please don’t email your father’s medical file.",
+      "reply.must_include.verify": "Please contact your claims team through a secure channel and give them the date and subject of your earlier email so they can look for it. Let them know you still have a copy. Ask them to note that you dispute the liver history and clarify what they need for your breast cancer claim instead of those follow-up records.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 635,
+          "completion_tokens": 65,
+          "total_tokens": 700,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 856,
+          "completion_tokens": 94,
+          "total_tokens": 950,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "prediction": {
+    "classification": [
+      "ADDRESS_CHANGE"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9999964237340948,
+      "PREMIUM_BILLING": 0.9999967813491324,
+      "ADDRESS_CHANGE": 0.9998708963212145,
+      "CLAIM": 0.9999992847447459,
+      "COMPLAINT": 0.9999986886995598
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9999964237340948,
+        "p_yes": 1.7508799381787349e-06
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9999967813491324,
+        "p_yes": 2.902309337197794e-06
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.9998708963212145,
+        "p_yes": 0.9998708963212145
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999992847447459,
+        "p_yes": null
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9999986886995598,
+        "p_yes": 7.862783808076437e-07
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "Mail needs to be held by the 15th to avoid delivery to the old address after the customer hands back the keys.",
+    "summary": "The customer asks to hold their mail from the 15th and use their new address from the 22nd, when they can access the new flat. They can collect time-sensitive items from the branch.",
+    "draft_reply": "Hello,\n\nThanks for letting us know before your move. Please contact us through a secure channel before the 15th to request a mail hold from the 15th through the 21st and provide your new address for use from the 22nd. Please don’t send your address by email.\n\nWhen you get in touch, ask whether any time-sensitive mail can be made available for branch collection. We can confirm what arrangements are possible then.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1394,
+      "completion_tokens": 207,
+      "total_tokens": 1601,
+      "complete": true,
+      "latency_ms": 5599,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 206,
+            "completion_tokens": 1,
+            "total_tokens": 207,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2072
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 202,
+            "completion_tokens": 1,
+            "total_tokens": 203,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2149
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 190,
+            "completion_tokens": 1,
+            "total_tokens": 191,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2137
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 215,
+            "completion_tokens": 1,
+            "total_tokens": 216,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2280
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 198,
+            "completion_tokens": 1,
+            "total_tokens": 199,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1978
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 383,
+            "completion_tokens": 202,
+            "total_tokens": 585,
+            "input_tokens": 383,
+            "output_tokens": 202
+          },
+          "latency_ms": 5556
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks to hold their mail from the 15th and use their new address from the 22nd, when they can access the new flat.",
+      "summary.must_address.1": "The customer asks to hold their mail from the 15th and use their new address from the 22nd, when they can access the new flat.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Please contact us through a secure channel before the 15th to request a mail hold from the 15th through the 21st and provide your new address for use from the 22nd.",
+      "reply.must_address.1": "Please contact us through a secure channel before the 15th to request a mail hold from the 15th through the 21st and provide your new address for use from the 22nd.",
+      "reply.must_include.verify": "Please contact us through a secure channel before the 15th to request a mail hold from the 15th through the 21st and provide your new address for use from the 22nd. Please don’t send your address by email.\n\nWhen you get in touch, ask whether any time-sensitive mail can be made available for branch collection. We can confirm what arrangements are possible then.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 495,
+          "completion_tokens": 39,
+          "total_tokens": 534,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 685,
+          "completion_tokens": 81,
+          "total_tokens": 766,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

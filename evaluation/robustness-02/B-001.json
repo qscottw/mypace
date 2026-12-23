@@ -1,0 +1,212 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9840287558668851,
+      "PREMIUM_BILLING": 0.9996910095094961,
+      "ADDRESS_CHANGE": 0.9999996423722521,
+      "CLAIM": 0.9999990463265948,
+      "COMPLAINT": 0.9999967813593642
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9840287558668851,
+        "p_yes": 0.9840287558668851
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9996910095094961,
+        "p_yes": 0.9996910095094961
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999996423722521,
+        "p_yes": 6.023573837886479e-08
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999990463265948,
+        "p_yes": 2.535905641482501e-07
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9999967813593642,
+        "p_yes": 1.5534957233607605e-06
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine billing setup question with no deadline or risk of harm.",
+    "summary": "A key-cutting shop owner in Tai Po asks whether premiums for their personal life policy can be paid by autopay from a shop account held in the trading name, without changing policy ownership, and whether the online form works given the account requires two paper signatures.",
+    "draft_reply": "Thank you for reaching out. We can help you look into paying your life policy premiums from a shop account held in a trading name, and we will confirm whether this can be arranged without changing who owns the policy.\n\nRegarding the account's two-signature requirement, please let us know the account type and the names of the signatories so we can advise whether the online form is suitable or whether you should visit a branch with the relevant documents. Please do not send account numbers or signatures by email; we can arrange a secure way to share those details.\n\nKind regards,\nCustomer Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1560,
+      "completion_tokens": 212,
+      "total_tokens": 1772,
+      "complete": true,
+      "latency_ms": 4773,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 233,
+            "completion_tokens": 1,
+            "total_tokens": 234,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2856
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 229,
+            "completion_tokens": 1,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2796
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 217,
+            "completion_tokens": 1,
+            "total_tokens": 218,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2550
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 242,
+            "completion_tokens": 1,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2878
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 225,
+            "completion_tokens": 1,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2757
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 414,
+            "completion_tokens": 207,
+            "total_tokens": 621,
+            "prompt_tokens_details": {
+              "cached_tokens": 256
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4553
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "A key-cutting shop owner in Tai Po asks whether premiums for their personal life policy can be paid by autopay from a shop account held in the trading name, without changing policy ownership, and whether the online form works given the account requires two paper signatures.",
+      "summary.must_address.1": "A key-cutting shop owner in Tai Po asks whether premiums for their personal life policy can be paid by autopay from a shop account held in the trading name, without changing policy ownership, and whether the online form works given the account requires two paper signatures.",
+      "summary.must_include.0": "A key-cutting shop owner in Tai Po asks whether premiums for their personal life policy can be paid by autopay from a shop account held in the trading name, without changing policy ownership, and whether the online form works given the account requires two paper signatures.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "We can help you look into paying your life policy premiums from a shop account held in a trading name, and we will confirm whether this can be arranged without changing who owns the policy.",
+      "reply.must_address.1": "Regarding the account's two-signature requirement, please let us know the account type and the names of the signatories so we can advise whether the online form is suitable or whether you should visit a branch with the relevant documents.",
+      "reply.must_include.verify": "We can help you look into paying your life policy premiums from a shop account held in a trading name, and we will confirm whether this can be arranged without changing who owns the policy.\n\nRegarding the account's two-signature requirement, please let us know the account type and the names of the signatories so we can advise whether the online form is suitable or whether you should visit a branch with the relevant documents.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 540,
+          "completion_tokens": 52,
+          "total_tokens": 592,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 720,
+          "completion_tokens": 81,
+          "total_tokens": 801,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

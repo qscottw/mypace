@@ -1,0 +1,213 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9923151728059753,
+      "PREMIUM_BILLING": 0.9994871616336106,
+      "ADDRESS_CHANGE": 0.9999861717216172,
+      "CLAIM": 0.9740015857466449,
+      "COMPLAINT": 0.9935164448730144
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9923151728059753,
+        "p_yes": 0.9923151728059753
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9994871616336106,
+        "p_yes": 0.9994871616336106
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999861717216172,
+        "p_yes": 6.825499226687326e-08
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9740015857466449,
+        "p_yes": 0.025956261903991577
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9935164448730144,
+        "p_yes": 0.9935164448730144
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The customer disputes consenting to the policy and asks about past premiums, with no deadline or imminent loss reported.",
+    "summary": "Investigate the sale, provide the consent record and confirm whether the bank collected separate premiums, with a yearly breakdown if so. The customer thought the broker’s question was part of the loan interview and does not recall agreeing to buy insurance.",
+    "draft_reply": "Hello,\n\nI understand why finding a separate policy you don’t remember buying is concerning. The schedule alone doesn’t show what you agreed to or whether the bank collected a separate premium.\n\nPlease contact us through a verified secure service channel and reference this email so we can verify your identity and review the sale. The review should cover how the broker presented the policy and what record, if any, shows your agreement. Please request a copy through that channel, or written confirmation if no consent record can be found.\n\nPlease also ask for the premium history, including who collected any separate payments and the total for each year. If the insurer’s records don’t show how the bank charged you, the bank can help check the entries against your loan records. Please don’t email policy or bank documents.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1782,
+      "completion_tokens": 277,
+      "total_tokens": 2059,
+      "complete": true,
+      "latency_ms": 7439,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 271,
+            "completion_tokens": 1,
+            "total_tokens": 272,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2081
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 267,
+            "completion_tokens": 1,
+            "total_tokens": 268,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1840
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 255,
+            "completion_tokens": 1,
+            "total_tokens": 256,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1765
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 280,
+            "completion_tokens": 1,
+            "total_tokens": 281,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1858
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 263,
+            "completion_tokens": 1,
+            "total_tokens": 264,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1892
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-astra",
+          "usage": {
+            "prompt_tokens": 446,
+            "completion_tokens": 272,
+            "total_tokens": 718,
+            "input_tokens": 446,
+            "output_tokens": 272
+          },
+          "latency_ms": 7399
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Investigate the sale, provide the consent record and confirm whether the bank collected separate premiums, with a yearly breakdown if so.",
+      "summary.must_address.1": "Investigate the sale, provide the consent record and confirm whether the bank collected separate premiums, with a yearly breakdown if so.",
+      "summary.must_address.2": "Investigate the sale, provide the consent record and confirm whether the bank collected separate premiums, with a yearly breakdown if so.",
+      "summary.must_address.3": "Investigate the sale, provide the consent record and confirm whether the bank collected separate premiums, with a yearly breakdown if so.",
+      "summary.must_include.0": "The customer thought the broker’s question was part of the loan interview and does not recall agreeing to buy insurance.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "The review should cover how the broker presented the policy and what record, if any, shows your agreement.",
+      "reply.must_address.1": "Please request a copy through that channel, or written confirmation if no consent record can be found.",
+      "reply.must_address.2": "Please also ask for the premium history, including who collected any separate payments and the total for each year.",
+      "reply.must_address.3": "Please also ask for the premium history, including who collected any separate payments and the total for each year.",
+      "reply.must_include.verify": "Please contact us through a verified secure service channel and reference this email so we can verify your identity and review the sale.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 5,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 611,
+          "completion_tokens": 76,
+          "total_tokens": 687,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 856,
+          "completion_tokens": 102,
+          "total_tokens": 958,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

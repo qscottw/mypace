@@ -1,0 +1,159 @@
+{
+  "request": {
+    "subject": "Can my shop pay the premiums by autopay?",
+    "text": "Hi, I run a key-cutting shop in Tai Po and want the premium for my own life plan to come out of the shop account. The account is in the trading name, not my name. Can I set this up without changing who owns the policy? Also the shop account needs two signatures on paper. Is the online form still OK or do I bring something to your branch?",
+    "sender": "B-001@example.com",
+    "receiver": "support@mypace.example"
+  },
+  "status": 200,
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9991920589971224,
+      "PREMIUM_BILLING": 0.9999125003826309,
+      "ADDRESS_CHANGE": 0.9999967813491324,
+      "CLAIM": 0.9999997615814784,
+      "COMPLAINT": 0.9999897480009
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9991920589971224,
+        "p_yes": 0.9991920589971224
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9999125003826309,
+        "p_yes": 0.9999125003826309
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999967813491324,
+        "p_yes": 1.1253474543245463e-07
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999997615814784,
+        "p_yes": 4.52244158107637e-08
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9999897480009,
+        "p_yes": 2.2603056953063047e-06
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Routine payment-method and process question; no deadline or risk of lapse stated.",
+    "summary": "A key-cutting shop owner in Tai Po asks whether premiums for their personal life policy can be paid by autopay from a shop account held in the trading name without changing policy ownership, and whether the online form works given the account requires two paper signatures.",
+    "draft_reply": "Hello,\n\nThank you for your message. You can ask about paying premiums for your own life policy from a business account held in a trading name without changing who owns the policy; ownership and payment source are separate matters, and we can review the arrangement with you.\n\nBecause the account requires two signatures on paper, the online form may not be suitable. Please contact us through your secure account portal or visit your nearest branch so we can confirm the correct form and signing requirements for your situation. Please do not send account numbers or signatures by email.\n\nKind regards,\nCustomer Support Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1560,
+      "completion_tokens": 214,
+      "total_tokens": 1774,
+      "complete": true,
+      "latency_ms": 5154,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 233,
+            "completion_tokens": 1,
+            "total_tokens": 234,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3498
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 229,
+            "completion_tokens": 1,
+            "total_tokens": 230,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2847
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 217,
+            "completion_tokens": 1,
+            "total_tokens": 218,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2699
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 242,
+            "completion_tokens": 1,
+            "total_tokens": 243,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2676
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 225,
+            "completion_tokens": 1,
+            "total_tokens": 226,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2911
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 414,
+            "completion_tokens": 209,
+            "total_tokens": 623,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4961
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.8519496373592031,
+      "PREMIUM_BILLING": 0.9980686131146932,
+      "ADDRESS_CHANGE": 0.9975240887463106,
+      "CLAIM": 0.999444912230328,
+      "COMPLAINT": 0.817569326292072
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.8519496373592031,
+        "p_yes": 0.8519496373592031
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.9980686131146932,
+        "p_yes": 0.0019267259841103614
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9975240887463106,
+        "p_yes": 0.0024726147713712327
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.999444912230328,
+        "p_yes": 0.999444912230328
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.817569326292072,
+        "p_yes": 0.1824243719896589
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The sender is responding to a claim decision and requesting review of documents; no imminent harm or deadline is stated.",
+    "summary": "The sender is providing a 2012 scan report, translation, and a kidney specialist's opinion for review by the person who declined the claim. She asks what would have been done differently in 2018 and to see the wording of any question her husband may have answered incorrectly.",
+    "draft_reply": "Dear May,\n\nThank you for sending the scan report, translation, and the kidney specialist's opinion. I understand you would like these documents reviewed by the person who made the claim decision.\n\nI have noted your request to understand what might have been done differently in 2018 if the report had been available, and to see the wording of any question that may have been answered incorrectly. I will pass your documents and questions to the relevant team for review.\n\nPlease note that for privacy and security reasons, we cannot discuss certain details by email. If any further verification is needed, we will advise you on the appropriate secure channel.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 2919,
+      "completion_tokens": 252,
+      "total_tokens": 3171,
+      "complete": true,
+      "latency_ms": 6316,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 440,
+            "completion_tokens": 1,
+            "total_tokens": 441,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2878
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 436,
+            "completion_tokens": 1,
+            "total_tokens": 437,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3105
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 424,
+            "completion_tokens": 1,
+            "total_tokens": 425,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3024
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 449,
+            "completion_tokens": 1,
+            "total_tokens": 450,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 4117
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 432,
+            "completion_tokens": 1,
+            "total_tokens": 433,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2778
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 738,
+            "completion_tokens": 247,
+            "total_tokens": 985,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 6266
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The sender is providing a 2012 scan report, translation, and a kidney specialist's opinion for review by the person who declined the claim.",
+      "summary.must_address.1": "She asks what would have been done differently in 2018 and to see the wording of any question her husband may have answered incorrectly.",
+      "summary.must_address.2": "She asks what would have been done differently in 2018 and to see the wording of any question her husband may have answered incorrectly.",
+      "summary.must_include.0": "The sender is providing a 2012 scan report, translation, and a kidney specialist's opinion for review by the person who declined the claim.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I will pass your documents and questions to the relevant team for review.",
+      "reply.must_address.1": "",
+      "reply.must_address.2": "",
+      "reply.must_include.0": "",
+      "reply.must_include.1": "Thank you for sending the scan report, translation, and the kidney specialist's opinion.",
+      "reply.must_include.verify": "I will pass your documents and questions to the relevant team for review.\n\nPlease note that for privacy and security reasons, we cannot discuss certain details by email. If any further verification is needed, we will advise you on the appropriate secure channel.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 50.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 790,
+          "completion_tokens": 64,
+          "total_tokens": 854,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1028,
+          "completion_tokens": 113,
+          "total_tokens": 1141,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

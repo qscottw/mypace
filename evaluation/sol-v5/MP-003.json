@@ -1,0 +1,206 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9996163845018867,
+      "PREMIUM_BILLING": 0.9999631643276768,
+      "ADDRESS_CHANGE": 0.9999997615814784,
+      "CLAIM": 0.9999998807907271,
+      "COMPLAINT": 0.9987179042046131
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9996163845018867,
+        "p_yes": 0.0003799830718830312
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9999631643276768,
+        "p_yes": 0.9999631643276768
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9999997615814784,
+        "p_yes": 1.0049965965487419e-07
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9999998807907271,
+        "p_yes": 5.156935236377021e-08
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9987179042046131,
+        "p_yes": 0.0011693781481291869
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The premium was missed yesterday, but no payment deadline or imminent lapse is stated.",
+    "summary": "The customer wants to know whether the missed premium will be retried or whether they should pay it manually. They missed yesterday’s payment after their offshore shift was extended and are now back on land.",
+    "draft_reply": "Hi,\n\nI’m sorry your extended shift made it hard to make yesterday’s payment. I can’t confirm by email whether the payment will be retried. Please check your secure policy portal or contact us through your usual secure support channel to confirm whether a retry is scheduled and when payment is due. If no retry is scheduled, use the secure payment option to pay manually. Checking first helps avoid a duplicate payment.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1227,
+      "completion_tokens": 186,
+      "total_tokens": 1413,
+      "complete": true,
+      "latency_ms": 5585,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 178,
+            "completion_tokens": 1,
+            "total_tokens": 179,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2537
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 174,
+            "completion_tokens": 1,
+            "total_tokens": 175,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2804
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 162,
+            "completion_tokens": 1,
+            "total_tokens": 163,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2408
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 187,
+            "completion_tokens": 1,
+            "total_tokens": 188,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2720
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 170,
+            "completion_tokens": 1,
+            "total_tokens": 171,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2741
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 356,
+            "completion_tokens": 181,
+            "total_tokens": 537,
+            "input_tokens": 356,
+            "output_tokens": 181
+          },
+          "latency_ms": 5534
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer wants to know whether the missed premium will be retried or whether they should pay it manually.",
+      "summary.must_include.0": "They missed yesterday’s payment after their offshore shift was extended and are now back on land.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "I can’t confirm by email whether the payment will be retried. Please check your secure policy portal or contact us through your usual secure support channel to confirm whether a retry is scheduled and when payment is due.",
+      "reply.must_address.1": "If no retry is scheduled, use the secure payment option to pay manually.",
+      "reply.must_include.verify": "Please check your secure policy portal or contact us through your usual secure support channel to confirm whether a retry is scheduled and when payment is due.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 2,
+        "possible": 2,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 462,
+          "completion_tokens": 40,
+          "total_tokens": 502,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 647,
+          "completion_tokens": 81,
+          "total_tokens": 728,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

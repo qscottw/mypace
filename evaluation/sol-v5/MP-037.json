@@ -1,0 +1,221 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9918214941420197,
+      "PREMIUM_BILLING": 0.9850763767188627,
+      "ADDRESS_CHANGE": 0.995953312994198,
+      "CLAIM": 0.9532060640465856,
+      "COMPLAINT": 0.9963196516397177
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9918214941420197,
+        "p_yes": 0.9918214941420197
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9850763767188627,
+        "p_yes": 0.9850763767188627
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.995953312994198,
+        "p_yes": 0.995953312994198
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9532060640465856,
+        "p_yes": 0.04664980166907139
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9963196516397177,
+        "p_yes": 0.9963196516397177
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "The maturity calculation and mailing address are disputed, but no cheque dispatch date or response deadline is stated.",
+    "summary": "C. Lau wants the maturity calculation reviewed, the two apparent deductions explained separately with dates and rates, and the address history checked to prevent the cheque going to the old address. The calculation shows no contributions from September 2010; a later payment may relate to a pension, and C. Lau asks whether the undisputed amount can be paid without signing the full and final settlement or accepting the quoted total.",
+    "draft_reply": "Dear C. Lau,\n\nI’m sorry the calculation is unclear and that your old address was read back to you despite the previous insurer acknowledging your move. You’ve made clear that your email does not accept the quoted amount.\n\nPlease use our secure customer channel to verify your current address and share copies of the address acknowledgment and any relevant statements. Ask the team to check why the missed-payment letters went to the old address, confirm whether the cheque has been issued, and, if it hasn’t, check whether dispatch can be held until your address is verified. Please don’t send bank details or statements by email.\n\nAsk the team to review the contribution record from September 2010 and explain the apparent deduction for lost growth and the administration charge separately, including the dates and rates used for each. Before signing the full and final settlement or returning the bank details page on its own, ask for written confirmation of whether the undisputed amount can be paid while the rest remains under review, and how to submit your bank details securely if that’s possible.\n\nKind regards,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 3073,
+      "completion_tokens": 394,
+      "total_tokens": 3467,
+      "complete": true,
+      "latency_ms": 9105,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 486,
+            "completion_tokens": 1,
+            "total_tokens": 487,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3103
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 482,
+            "completion_tokens": 1,
+            "total_tokens": 483,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3375
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 470,
+            "completion_tokens": 1,
+            "total_tokens": 471,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2168
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 495,
+            "completion_tokens": 1,
+            "total_tokens": 496,
+            "prompt_tokens_details": {
+              "cached_tokens": 128
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1820
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 478,
+            "completion_tokens": 1,
+            "total_tokens": 479,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2255
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 662,
+            "completion_tokens": 389,
+            "total_tokens": 1051,
+            "input_tokens": 662,
+            "output_tokens": 389,
+            "reasoning_tokens": 31
+          },
+          "latency_ms": 9055
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "Lau wants the maturity calculation reviewed, the two apparent deductions explained separately with dates and rates, and the address history checked to prevent the cheque going to the old address.",
+      "summary.must_address.1": "Lau wants the maturity calculation reviewed, the two apparent deductions explained separately with dates and rates, and the address history checked to prevent the cheque going to the old address.",
+      "summary.must_address.2": "Lau wants the maturity calculation reviewed, the two apparent deductions explained separately with dates and rates, and the address history checked to prevent the cheque going to the old address.",
+      "summary.must_address.3": "Lau asks whether the undisputed amount can be paid without signing the full and final settlement or accepting the quoted total.",
+      "summary.must_address.4": "Lau asks whether the undisputed amount can be paid without signing the full and final settlement or accepting the quoted total.",
+      "summary.must_include.0": "The calculation shows no contributions from September 2010; a later payment may relate to a pension, and C.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "Ask the team to check why the missed-payment letters went to the old address, confirm whether the cheque has been issued, and, if it hasn’t, check whether dispatch can be held until your address is verified.",
+      "reply.must_address.1": "Ask the team to check why the missed-payment letters went to the old address, confirm whether the cheque has been issued, and, if it hasn’t, check whether dispatch can be held until your address is verified.",
+      "reply.must_address.2": "Before signing the full and final settlement or returning the bank details page on its own, ask for written confirmation of whether the undisputed amount can be paid while the rest remains under review, and how to submit your bank details securely if that’s possible.",
+      "reply.must_address.3": "You’ve made clear that your email does not accept the quoted amount.",
+      "reply.must_address.4": "Ask the team to review the contribution record from September 2010 and explain the apparent deduction for lost growth and the administration charge separately, including the dates and rates used for each.",
+      "reply.must_address.5": "Ask the team to review the contribution record from September 2010 and explain the apparent deduction for lost growth and the administration charge separately, including the dates and rates used for each.",
+      "reply.must_address.6": "Ask the team to review the contribution record from September 2010 and explain the apparent deduction for lost growth and the administration charge separately, including the dates and rates used for each.",
+      "reply.must_address.7": "Ask the team to review the contribution record from September 2010 and explain the apparent deduction for lost growth and the administration charge separately, including the dates and rates used for each.",
+      "reply.must_address.8": "Before signing the full and final settlement or returning the bank details page on its own, ask for written confirmation of whether the undisputed amount can be paid while the rest remains under review, and how to submit your bank details securely if that’s possible.",
+      "reply.must_include.verify": "Please use our secure customer channel to verify your current address and share copies of the address acknowledgment and any relevant statements. Ask the team to check why the missed-payment letters went to the old address, confirm whether the cheque has been issued, and, if it hasn’t, check whether dispatch can be held until your address is verified. Please don’t send bank details or statements by email.\n\nAsk the team to review the contribution record from September 2010 and explain the apparent deduction for lost growth and the administration charge separately, including the dates and rates used for each. Before signing the full and final settlement or returning the bank details page on its own, ask for written confirmation of whether the undisputed amount can be paid while the rest remains under review, and how to submit your bank details securely if that’s possible.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 10,
+        "possible": 10,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 892,
+          "completion_tokens": 88,
+          "total_tokens": 980,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 1214,
+          "completion_tokens": 171,
+          "total_tokens": 1385,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

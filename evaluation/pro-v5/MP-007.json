@@ -1,0 +1,214 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9889823935594699,
+      "PREMIUM_BILLING": 0.6224468639061338,
+      "ADDRESS_CHANGE": 0.9990790035665923,
+      "CLAIM": 0.9984942730974516,
+      "COMPLAINT": 0.8175545853188602
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9889823935594699,
+        "p_yes": 0.9889823935594699
+      },
+      "PREMIUM_BILLING": {
+        "decision": "No",
+        "token_probability": 0.6224468639061338,
+        "p_yes": 0.3775331070010471
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9990790035665923,
+        "p_yes": 0.0009110422816888288
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9984942730974516,
+        "p_yes": 0.001501175508547356
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.8175545853188602,
+        "p_yes": 0.18242108827056644
+      }
+    },
+    "priority": "NORMAL",
+    "priority_reason": "Request for beneficiary information and a change instruction, but no evidence of imminent harm or deadline.",
+    "summary": "The sender, who pays for a grandson's policy, asks whether the grandson's wife is listed as a beneficiary and requests that 30% be set aside for the sender's daughter. The sender wants the inquiry kept confidential from the grandson.",
+    "draft_reply": "Dear Customer,\n\nThank you for contacting us about the policy.\n\nWe cannot confirm beneficiary details or make changes to beneficiary instructions by email, as this information is sensitive and subject to verification. Please contact us through our secure customer portal or by phone so we can verify the necessary details.\n\nWe also note your request for confidentiality. We will handle this in line with our privacy and data protection procedures once your authority over the policy is confirmed.\n\nKind regards,\nMyPace Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1611,
+      "completion_tokens": 203,
+      "total_tokens": 1814,
+      "complete": true,
+      "latency_ms": 5589,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 222,
+            "completion_tokens": 1,
+            "total_tokens": 223,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3374
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 218,
+            "completion_tokens": 1,
+            "total_tokens": 219,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2743
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 206,
+            "completion_tokens": 1,
+            "total_tokens": 207,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2793
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 231,
+            "completion_tokens": 1,
+            "total_tokens": 232,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2517
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 214,
+            "completion_tokens": 1,
+            "total_tokens": 215,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2748
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 520,
+            "completion_tokens": 198,
+            "total_tokens": 718,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5539
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The sender, who pays for a grandson's policy, asks whether the grandson's wife is listed as a beneficiary and requests that 30% be set aside for the sender's daughter.",
+      "summary.must_address.1": "The sender, who pays for a grandson's policy, asks whether the grandson's wife is listed as a beneficiary and requests that 30% be set aside for the sender's daughter.",
+      "summary.must_include.0": "The sender, who pays for a grandson's policy, asks whether the grandson's wife is listed as a beneficiary and requests that 30% be set aside for the sender's daughter.",
+      "summary.must_include.1": "The sender wants the inquiry kept confidential from the grandson.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "",
+      "reply.must_address.2": "We also note your request for confidentiality.",
+      "reply.must_include.verify": "We cannot confirm beneficiary details or make changes to beneficiary instructions by email, as this information is sensitive and subject to verification. Please contact us through our secure customer portal or by phone so we can verify the necessary details.",
+      "reply.must_include.authority": "We will handle this in line with our privacy and data protection procedures once your authority over the policy is confirmed.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 4,
+        "possible": 4,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 5,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 60.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 556,
+          "completion_tokens": 65,
+          "total_tokens": 621,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 746,
+          "completion_tokens": 102,
+          "total_tokens": 848,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

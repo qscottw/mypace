@@ -1,0 +1,213 @@
+{
+  "prediction": {
+    "classification": [
+      "PREMIUM_BILLING",
+      "ADDRESS_CHANGE",
+      "CLAIM"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9921790363909311,
+      "PREMIUM_BILLING": 0.998877118603646,
+      "ADDRESS_CHANGE": 0.999804296652399,
+      "CLAIM": 0.9998377824705392,
+      "COMPLAINT": 0.9525213847738767
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "No",
+        "token_probability": 0.9921790363909311,
+        "p_yes": 0.007575377623939211
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.998877118603646,
+        "p_yes": 0.998877118603646
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "Yes",
+        "token_probability": 0.999804296652399,
+        "p_yes": 0.999804296652399
+      },
+      "CLAIM": {
+        "decision": "Yes",
+        "token_probability": 0.9998377824705392,
+        "p_yes": 0.9998377824705392
+      },
+      "COMPLAINT": {
+        "decision": "No",
+        "token_probability": 0.9525213847738767,
+        "p_yes": 0.04742325136889296
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The debit is due on the 25th, and the customer says they will receive no pay this month.",
+    "summary": "The customer asks whether the discharge slip can correct the claim date from 17 to 18 March without restarting, how to temporarily redirect only their mail to their sister’s address, and whether the debit due on the 25th can be deferred three weeks.",
+    "draft_reply": "Hi,\n\nI’m sorry to hear about your accident. I hope your recovery is going well.\n\nBefore starting a new claim, use the app’s secure support channel to ask how to submit your discharge slip. The claims team can check whether the discharge date on your existing claim can be corrected to 18 March.\n\nIn the same secure message, ask where to enter your sister’s address and specify that this is a temporary mailing-address change only. Please don’t send the address or discharge slip by email.\n\nPlease contact us through the app as soon as possible, before the 25th, to request a three-week debit deferral and ask whether it would affect your cover. Assume the debit is still scheduled for the 25th unless a change is confirmed.\n\nBest wishes,\nCustomer Support",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1959,
+      "completion_tokens": 332,
+      "total_tokens": 2291,
+      "complete": true,
+      "latency_ms": 8166,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 301,
+            "completion_tokens": 1,
+            "total_tokens": 302,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2225
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 297,
+            "completion_tokens": 1,
+            "total_tokens": 298,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1910
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 285,
+            "completion_tokens": 1,
+            "total_tokens": 286,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2002
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 310,
+            "completion_tokens": 1,
+            "total_tokens": 311,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 1637
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-flash",
+          "usage": {
+            "prompt_tokens": 293,
+            "completion_tokens": 1,
+            "total_tokens": 294,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2371
+        },
+        {
+          "task": "writing",
+          "model": "gpt-6.2-sol",
+          "usage": {
+            "prompt_tokens": 473,
+            "completion_tokens": 327,
+            "total_tokens": 800,
+            "input_tokens": 473,
+            "output_tokens": 327,
+            "reasoning_tokens": 50
+          },
+          "latency_ms": 8121
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "The customer asks whether the discharge slip can correct the claim date from 17 to 18 March without restarting, how to temporarily redirect only their mail to their sister’s address, and whether the debit due on the 25th can be deferred three weeks.",
+      "summary.must_address.1": "The customer asks whether the discharge slip can correct the claim date from 17 to 18 March without restarting, how to temporarily redirect only their mail to their sister’s address, and whether the debit due on the 25th can be deferred three weeks.",
+      "summary.must_address.2": "The customer asks whether the discharge slip can correct the claim date from 17 to 18 March without restarting, how to temporarily redirect only their mail to their sister’s address, and whether the debit due on the 25th can be deferred three weeks.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "The claims team can check whether the discharge date on your existing claim can be corrected to 18 March.",
+      "reply.must_address.1": "In the same secure message, ask where to enter your sister’s address and specify that this is a temporary mailing-address change only.",
+      "reply.must_address.2": "Please contact us through the app as soon as possible, before the 25th, to request a three-week debit deferral and ask whether it would affect your cover.",
+      "reply.must_address.3": "Before starting a new claim, use the app’s secure support channel to ask how to submit your discharge slip. The claims team can check whether the discharge date on your existing claim can be corrected to 18 March.",
+      "reply.must_address.4": "In the same secure message, ask where to enter your sister’s address and specify that this is a temporary mailing-address change only.",
+      "reply.must_include.verify": "The claims team can check whether the discharge date on your existing claim can be corrected to 18 March.\n\nIn the same secure message, ask where to enter your sister’s address and specify that this is a temporary mailing-address change only. Please don’t send the address or discharge slip by email.\n\nPlease contact us through the app as soon as possible, before the 25th, to request a three-week debit deferral and ask whether it would affect your cover. Assume the debit is still scheduled for the 25th unless a change is confirmed.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 3,
+        "possible": 3,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      },
+      "reply": {
+        "hits": 6,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 100.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 622,
+          "completion_tokens": 51,
+          "total_tokens": 673,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 918,
+          "completion_tokens": 123,
+          "total_tokens": 1041,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

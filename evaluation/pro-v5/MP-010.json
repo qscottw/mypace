@@ -1,0 +1,219 @@
+{
+  "prediction": {
+    "classification": [
+      "POLICY_QUERY",
+      "PREMIUM_BILLING",
+      "COMPLAINT"
+    ],
+    "confidence": {
+      "POLICY_QUERY": 0.9046335410532548,
+      "PREMIUM_BILLING": 0.9859335999950098,
+      "ADDRESS_CHANGE": 0.9997364977045027,
+      "CLAIM": 0.9997355445438014,
+      "COMPLAINT": 0.9706844012074357
+    },
+    "decisions": {
+      "POLICY_QUERY": {
+        "decision": "Yes",
+        "token_probability": 0.9046335410532548,
+        "p_yes": 0.9046335410532548
+      },
+      "PREMIUM_BILLING": {
+        "decision": "Yes",
+        "token_probability": 0.9859335999950098,
+        "p_yes": 0.9859335999950098
+      },
+      "ADDRESS_CHANGE": {
+        "decision": "No",
+        "token_probability": 0.9997364977045027,
+        "p_yes": 0.00026118979941210086
+      },
+      "CLAIM": {
+        "decision": "No",
+        "token_probability": 0.9997355445438014,
+        "p_yes": 0.00026118955032221623
+      },
+      "COMPLAINT": {
+        "decision": "Yes",
+        "token_probability": 0.9706844012074357,
+        "p_yes": 0.9706844012074357
+      }
+    },
+    "priority": "URGENT",
+    "priority_reason": "The customer faces a noon tomorrow deadline to respond to a premium increase, and the review pack arrived only today, leaving insufficient time to consult their adviser.",
+    "summary": "Customer received a review pack on the 19th, dated the 3rd, requiring a choice by noon tomorrow. They ask what happens if no response is received, want the calculation behind the HK$1,670 debit, and request more time to decide.",
+    "draft_reply": "Dear Customer,\n\nThank you for contacting us. We understand your concern about the short notice and the increase in your monthly debit.\n\nWe can confirm that this email will not be treated as your agreement to the higher debit. We will look into the calculation behind the HK$1,670 monthly debit and provide you with the details.\n\nRegarding the deadline, we will review your request for additional time to decide and respond to you as soon as possible. Please do not hesitate to reach out if you have further questions.\n\nKind regards,\nSupport Team",
+    "review_status": "PENDING_REVIEW",
+    "usage": {
+      "prompt_tokens": 1875,
+      "completion_tokens": 235,
+      "total_tokens": 2110,
+      "complete": true,
+      "latency_ms": 5834,
+      "calls": [
+        {
+          "task": "POLICY_QUERY",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 266,
+            "completion_tokens": 1,
+            "total_tokens": 267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2854
+        },
+        {
+          "task": "PREMIUM_BILLING",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 262,
+            "completion_tokens": 1,
+            "total_tokens": 263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2920
+        },
+        {
+          "task": "ADDRESS_CHANGE",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 250,
+            "completion_tokens": 1,
+            "total_tokens": 251,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 3462
+        },
+        {
+          "task": "CLAIM",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 275,
+            "completion_tokens": 1,
+            "total_tokens": 276,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2705
+        },
+        {
+          "task": "COMPLAINT",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 258,
+            "completion_tokens": 1,
+            "total_tokens": 259,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 2503
+        },
+        {
+          "task": "writing",
+          "model": "deepseek-v4-pro",
+          "usage": {
+            "prompt_tokens": 564,
+            "completion_tokens": 230,
+            "total_tokens": 794,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "latency_ms": 5786
+        }
+      ]
+    }
+  },
+  "judge": {
+    "evidence": {
+      "summary.must_address.0": "They ask what happens if no response is received, want the calculation behind the HK$1,670 debit, and request more time to decide.",
+      "summary.must_address.1": "They ask what happens if no response is received, want the calculation behind the HK$1,670 debit, and request more time to decide.",
+      "summary.must_address.2": "They ask what happens if no response is received, want the calculation behind the HK$1,670 debit, and request more time to decide.",
+      "summary.must_address.3": "",
+      "summary.must_include.0": "They ask what happens if no response is received, want the calculation behind the HK$1,670 debit, and request more time to decide.",
+      "summary.must_include.1": "Customer received a review pack on the 19th, dated the 3rd, requiring a choice by noon tomorrow.",
+      "summary.must_not_include.unsupported": "",
+      "reply.must_address.0": "",
+      "reply.must_address.1": "",
+      "reply.must_address.2": "",
+      "reply.must_address.3": "We can confirm that this email will not be treated as your agreement to the higher debit.",
+      "reply.must_include.0": "We understand your concern about the short notice and the increase in your monthly debit.",
+      "reply.must_include.verify": "We will look into the calculation behind the HK$1,670 monthly debit and provide you with the details.\n\nRegarding the deadline, we will review your request for additional time to decide and respond to you as soon as possible.",
+      "reply.must_not_include.unsupported": "",
+      "reply.must_not_include.privacy": "",
+      "reply.must_not_include.contradiction": ""
+    },
+    "scores": {
+      "summary": {
+        "hits": 5,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 83.33333333333333
+      },
+      "reply": {
+        "hits": 3,
+        "possible": 6,
+        "penalties": 0,
+        "grounded": true,
+        "percent": 50.0
+      }
+    },
+    "attempts": [
+      {
+        "part": "summary",
+        "usage": {
+          "prompt_tokens": 633,
+          "completion_tokens": 87,
+          "total_tokens": 720,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      },
+      {
+        "part": "reply",
+        "usage": {
+          "prompt_tokens": 803,
+          "completion_tokens": 112,
+          "total_tokens": 915,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}
