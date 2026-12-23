@@ -38,7 +38,7 @@ uv sync --locked
 uv run uvicorn app:app --host 127.0.0.1 --port 8765
 ```
 
-Open http://127.0.0.1:8765/ . The 50 saved analyses load without model calls.
+Open the [inbox](http://127.0.0.1:8765/) and select **Results** to open the [evaluation report](http://127.0.0.1:8765/results/) in a separate tab. The 50 saved analyses and the report load without model calls.
 New email, edited email and Run live analysis use the 4sapi.org gateway. Review actions
 are local to the current page. Reloading resets them. There is no delivery integration.
 

@@ -9,7 +9,7 @@ import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -170,6 +170,43 @@ async def triage(email: Email):
                 confidence={k: v["token_probability"] for k, v in scores.items()},
                 decisions=scores, **values[-1].model_dump(), review_status="PENDING_REVIEW",
                 usage=stats)
+
+
+@app.get("/results")
+async def results_redirect():
+    return RedirectResponse("/results/")
+
+
+@app.get("/results/")
+async def results():
+    return FileResponse(ROOT / "Results.html")
+
+
+# Serve only the published evidence linked from the report, including the frozen V5 runs.
+REPORT_FILES = {
+    "app.py", "metrics.py", "web/app.js", "web/cases.json",
+    "docs/Deliverable-A.md", "docs/Deliverable-B.md", "docs/Deliverable-C.md",
+    "data/cases.json", "data/cases.v3.json", "data/cases.v4.json", "data/system-constraints.json",
+    "evaluation/thresholds.json", "evaluation/judge-checks.json",
+    "evaluation/judge-checks-v4.json", "evaluation/judge-checks-v5.json",
+    "evaluation/diagnostic-b005-20261222/review.md", "evaluation/robustness-02/http/review.md",
+    "evaluation/robustness-02/http/B-001.json", "evaluation/robustness-02/http/B-005.json",
+    "evaluation/baseline/run.json", "evaluation/baseline/metrics.json",
+    "evaluation/baseline/MP-004.json", "evaluation/baseline/MP-009.json",
+    "evaluation/baseline/MP-013.json", "evaluation/baseline/MP-047.json",
+    "evaluation/evidence-v4/metrics.json", "evaluation/evidence-v4/MP-047.json",
+}
+for run in ("evidence-v5", "pro-v5", "sol-v5", "astra-v5"):
+    REPORT_FILES.update(f"evaluation/{run}/{name}" for name in ("metrics.json", "run.json"))
+    REPORT_FILES.update(f"evaluation/{run}/MP-{i:03}.json" for i in range(1, 51))
+
+
+@app.get("/results/{path:path}")
+async def report_file(path: str):
+    if path not in REPORT_FILES or not (ROOT / path).is_file():
+        return JSONResponse({"detail": "Not found"}, status_code=404)
+    media_type = "application/json" if path.endswith(".json") else "text/plain"
+    return FileResponse(ROOT / path, media_type=media_type)
 
 
 app.mount("/", StaticFiles(directory=ROOT / "web", html=True))
