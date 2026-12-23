@@ -9,11 +9,18 @@ header{height:68px;background:#112d3e;color:#e2ecf0;padding:0 26px;gap:20px}
 .mark i{background:#65dcc2;border-radius:3px;width:6px;height:17px}
 .mark i:nth-child(2){height:29px}
 .mark i:last-child{height:21px}
-.divider{height:22px;border-right:1px solid #486170}
+
 .spacer{flex:1}
-.results{color:#91ead6;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
-.results:hover,.results:focus-visible{text-decoration:underline;text-underline-offset:4px}
-.demo{font-size:13px;color:#b9cdd5}
+.pages{display:flex;height:100%;align-items:stretch;gap:clamp(16px,2vw,32px);overflow-x:auto;scrollbar-width:thin}
+.pages a{display:flex;align-items:center;white-space:nowrap;border-bottom:3px solid transparent;padding-top:3px;color:#c9dbe4;text-decoration:none;font-weight:600}
+.pages a[aria-current],.pages a:hover{color:#97f1da;border-color:#65dcc2}
+#report{border:none;width:100%;height:calc(100dvh - 68px);display:block}
+#liveTools label{display:block;font-size:13px;font-weight:600;margin:12px 0}
+#liveTools select{font-weight:400}
+#liveTools p{color:var(--muted);font-size:13px}
+#new{width:100%;margin:16px 0;color:var(--accent);border-color:#96c5be}
+aside:has(#liveTools:not([hidden])){overflow:auto}
+#liveTools:not([hidden])+nav{overflow:visible}
 main{display:grid;grid-template-columns:clamp(240px,22vw,340px) minmax(350px,1fr) minmax(445px,1.12fr);height:calc(100dvh - 68px)}
 aside,article{background:white;border-right:1px solid var(--line)}
 aside{display:flex;flex-direction:column;min-height:0}
@@ -27,7 +34,7 @@ button,summary,select{cursor:pointer}
 button{font-weight:600;font-size:13px}
 button:hover{background:#f0f7f6}
 button:disabled{opacity:.55;cursor:wait}
-header button{color:#143344;border:none}
+
 .primary{background:var(--accent);color:white;border-color:transparent;padding-inline:17px}
 .primary:hover{background:#04544d}
 nav,article,#review{overflow:auto}
@@ -45,7 +52,7 @@ h1{font-size:25px;line-height:1.25;letter-spacing:-.65px;margin:22px 0 16px}
 .run{margin:26px 0 20px;flex-wrap:wrap}
 #reference{margin-top:16px;font-size:13px;color:#2e5b91;font-weight:600}
 #editor label{display:block;margin-top:16px}
-#editor textarea{resize:vertical}
+#editor textarea{resize:vertical;height:clamp(155px,28vh,350px)}
 .card,details{padding:18px 20px;background:white;border:1px solid var(--line);border-radius:12px;margin-top:15px}
 h3{font-size:16px;letter-spacing:-.25px}
 #summary,#reason,#notice:not(:empty){margin-top:10px}
@@ -66,7 +73,7 @@ tr:last-child td{border:0}
 details{font-size:13px}
 pre{overflow:auto;font-size:12px}
 @media(max-width:1050px){main{grid-template-columns:235px 1fr;height:auto}aside{grid-row:span 2;position:sticky;top:0;height:100dvh}article,#review{overflow:visible}}
-@media(max-width:680px){header{padding:0 14px;gap:10px;font-size:12px}.demo,.divider,.section-name{display:none}.brand{font-size:18px}main{display:block}aside{position:static;height:290px}.top{padding:12px 16px}article,#review{padding:18px 14px}.card{padding:14px}th,td{font-size:11px}}
+@media(max-width:680px){header{padding:0 14px;gap:10px;font-size:12px}header{height:auto;flex-wrap:wrap;gap:0}.brand{height:44px}.pages{width:100%;height:42px}#report{height:calc(100dvh - 86px)}aside:has(#liveTools:not([hidden])){height:auto}#liveTools:not([hidden])+nav{display:flex;overflow:auto;max-height:135px}#liveTools:not([hidden])+nav button{min-width:210px}.brand{font-size:18px}main{display:block}aside{position:static;height:290px}.top{padding:12px 16px}article,#review{padding:18px 14px}.card{padding:14px}th,td{font-size:11px}}
 
 .tags strong{font-size:12px;color:var(--muted);width:65px}
 #tags{margin:0;flex:1}

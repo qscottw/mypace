@@ -8,6 +8,7 @@ from pathlib import Path
 
 import httpx
 
+from gateway import options
 from annotate import segments
 from provider import Email, ROOT, URL, Tokens
 
@@ -88,12 +89,12 @@ def invalid_quotes(evidence, result):
             if quote and (not quote.strip() or quote not in result[PARTS[key.split(".")[0]]])]
 
 
-async def judge_part(client, case, result, part, items, *, max_attempts=4):
+async def judge_part(client, case, result, part, items, *, max_attempts=4, url=URL, model=JUDGE):
     sentences = dict(enumerate(segments(result[PARTS[part]]), 1))
     required = {k: v for k, v in items.items() if k.startswith(part + ".")}
     payload = dict(subject=case["subject"], email=case["generated_text"],
                    task=part, checks=required, candidate=sentences)
-    body = dict(model=JUDGE, temperature=0, thinking={"type": "disabled"},
+    body = dict(model=model, **options(model),
                 response_format={"type": "json_object"}, max_tokens=1200,
                 messages=[dict(role="system", content=PROMPT),
                           dict(role="user", content=json.dumps(payload, ensure_ascii=False))])
@@ -103,7 +104,7 @@ async def judge_part(client, case, result, part, items, *, max_attempts=4):
         record = dict(part=part, usage=None)
         attempts.append(record)
         try:
-            response = await client.post(URL, json=body)
+            response = await client.post(url, json=body)
             response.raise_for_status()
             data = response.json()
             record["usage"] = Tokens.model_validate(data["usage"]).model_dump()

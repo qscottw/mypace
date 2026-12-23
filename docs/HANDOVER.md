@@ -1,6 +1,6 @@
 # MyPace project handover
 
-Updated 22 December 2026 · WSL Ubuntu · /home/scott/projects/mypace
+Updated 23 December 2026 · WSL Ubuntu · /home/scott/projects/mypace
 
 **Supervised pilot on hold.** The demo supports human review of life insurance enquiries. The current V5 benchmark misses the reply quality and groundedness thresholds. The judge also awarded full credit to drafts with errors found during manual review. Start with the [V5 results](../evaluation/evidence-v5/metrics.json) and [five fresh emails](../evaluation/robustness-02/http/review.md).
 
@@ -15,8 +15,8 @@ uv run uvicorn app:app --host 127.0.0.1 --port 8765
 ~~~
 
 - Open the inbox and select one of the 50 saved emails. Compare the reference labels with the predictions. Expand a Summary or Draft reply criterion to inspect the original evidence and judge citation. This uses local files.
-- Use **Evaluate live** for 2 email-only rubric calls followed by 2 isolated judge calls. Saved V5 scores describe the original candidate. Review actions reset on reload. Sending mail is outside the demo.
-- Live analysis uses the 4sapi.org gateway. Set `FOURSAPI_API_KEY` in the process environment, project `.env` or `~/.config/mypace/env`, in that order of precedence. Restart after changing settings. See [.env.example](../.env.example) for model overrides. StormAI was used separately to generate test emails.
+- Press Enter at either startup prompt for offline mode. For Live Inference, enter an OpenAI-compatible API base URL followed by its key. Startup sends 1 short probability probe per listed model. Only compatible models can classify.
+- Select an example or enter a new email and click **Run inference**. The 6 triage calls and 2 independent rubric calls start together. The 2 judges then score the outputs. See the [README](../README.md) for benchmark CLI credentials and the distinction between saved and live data.
 
 ## Live service
 
@@ -28,7 +28,7 @@ curl -sS http://127.0.0.1:8765/api/triage \
   -d '{"subject":"Post","sender":"alex@example.com","receiver":"support@mypace.example","text":"Can I change my mailing address next month?"}'
 ~~~
 
-[app.py](../app.py) defines the triage endpoint, `POST /api/triage`. The candidate receives only subject, sender, receiver and text. Five independent binary classifiers and one writer run concurrently, defaulting to DeepSeek V4 Flash.
+[app.py](../app.py) defines the triage endpoint, `POST /api/triage`. The candidate receives only subject, sender, receiver and text. Five independent binary classifiers and one writer run concurrently, using the selected models.
 
 | Response | How to interpret it |
 |---|---|

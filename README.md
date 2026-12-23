@@ -1,18 +1,60 @@
-# MyPace Life · Enquiry triage and reply drafting
+# MyPace Life · Enquiry review
 
-A customer service reviewer can inspect a synthetic email, compare the suggested labels with the reference, read the priority reason and summary, and accept, edit or discard a draft. The review is local. Sending email is outside the demo.
+Review a customer email, check the proposed labels and priority, and review a draft reply before accepting, editing or discarding it. All 50 examples are synthetic. Review actions stay in the current browser session. The demo sends no email.
 
-## Start here
+## Choose a starting point
 
-After cloning the repository, open [Results.html](Results.html) in a browser. The report runs offline with embedded data. It includes the three write-ups, four model configurations, 200 predictions and 400 separate summary and draft judgments on 50 synthetic emails.
+| I want to… | Open in the demo | What I can inspect |
+|---|---|---|
+| Review previous runs | [Offline Run Results](http://127.0.0.1:8765/#offline) | Search 50 saved emails. Compare reference and predicted labels, then expand the summary and reply scores to see the evidence. |
+| Try a new email | [Live Inference](http://127.0.0.1:8765/#live) | Supply provider details at startup. Choose models, edit a sample or compose a new enquiry, then run the full pipeline. |
+| See the recommendation | [Overview](http://127.0.0.1:8765/#overview) | Compare 4 configurations by quality, latency, cost and fitness. |
+| Check the numbers | [Scorecard](http://127.0.0.1:8765/#metrics) | Review 12 pass/fail thresholds, per-intent F1 and confidence calibration. |
+| Compare answers side by side | [Case comparison](http://127.0.0.1:8765/#cases/MP-009/sol) | Inspect 4 answers to the same email, with rubrics, citations and raw predictions. |
+| Investigate scoring errors | [Judge audit](http://127.0.0.1:8765/#judge) | Review controlled tests and a full-score error involving a request to preserve a call recording. |
+| Read the case study | [Write-ups](http://127.0.0.1:8765/#docs/C) | Read the 3 deliverables and this guide. |
 
-| Review question | Where to look |
-|---|---|
-| How does the system work and what would I ship? | [Deliverable C · Design and recommendation](docs/Deliverable-C.md) |
-| Which configuration performed best? | [Deliverable B · Model selection](docs/Deliverable-B.md) |
-| How were the labels, calibration and writing scores measured? | [Deliverable A · Metrics](docs/Deliverable-A.md#v5-source-review) and the [frozen V5 emails](data/cases.json) |
-| What evidence supports each score? | Use **Case review** in Results.html. Select MP-009 to compare the payment advice, or MP-047 to check the missing size of the benefit cut. |
-| How reliable is the evaluator? | Read **Judge audit** in Results.html, the [five new email reviews](evaluation/robustness-02/http/review.md) and the [B-005 controlled experiments](evaluation/diagnostic-b005-20261222/review.md). |
+**Without starting the server**, open [Results.html](Results.html) locally after cloning. It includes 200 saved predictions, 400 summary and reply judgments, and the write-ups. The localhost links above use the running demo.
+
+## Start the demo
+
+From the repository root, with Python 3.12 and [uv](https://docs.astral.sh/uv/), run
+
+```sh
+uv sync --locked
+uv run uvicorn app:app --host 127.0.0.1 --port 8765
+```
+
+1. **API base URL** — Press Enter for offline review, or enter the OpenAI-compatible base URL supplied by your provider, such as `https://provider.example/v1`.
+2. **API key** — Enter the key at the hidden terminal prompt. Press Enter to skip live inference. The server keeps the key in memory for this session.
+3. **Open [MyPace](http://127.0.0.1:8765/)** when startup finishes. The inbox starts on Offline Run Results. Restart the server to change providers.
+
+Leaving either prompt empty skips provider calls. With both values present, the server requests `GET /models` and sends 1 short, potentially billable Yes/No probe per listed model to `POST /chat/completions`. If discovery fails or no model returns usable log probabilities and usage, the terminal explains the issue and the demo stays offline. Offline review, the evaluation report and the write-ups always work without a key.
+
+## Run live inference
+
+Select **Live Inference**, then choose 2 models in the upper left. The same model can fill both roles.
+
+| Selector | Available choices | Responsibilities |
+|---|---|---|
+| Classification | Models that passed the Yes/No probability probe | 5 independent intent decisions and per-intent confidence |
+| Writing & evaluation | All models listed by the provider | Priority and reason, summary, draft, 2 rubrics and 2 judges |
+
+Select 1 of 6 editable examples or **New email**. Choose **Run inference** once. A normal run makes 10 calls.
+
+1. The 5 classifiers, 1 writer and 2 rubric generators start in parallel. Each generator receives the original email alone.
+2. Once both rubrics and the candidate outputs are ready, 2 judges run in parallel. Each receives the email, its own criteria and its own candidate.
+3. Review the draft, scores, supporting quotes and usage. Editing the draft invalidates the live scores. **Re-evaluate draft** runs only the 4 evaluation calls.
+
+The full pipeline requires chat completions with structured JSON and usage. Some listed models may lack these capabilities. Failed steps show an error and available usage. Live results stay separate from the saved V5 benchmark.
+
+## Write-ups and evaluation evidence
+
+| Document | Main question | Supporting files |
+|---|---|---|
+| [A · Performance metrics](docs/Deliverable-A.md#v5-source-review) | How do we measure accuracy, calibration and groundedness? | [50 frozen cases](data/cases.json) · [Global constraints](data/system-constraints.json) · [Thresholds](evaluation/thresholds.json) |
+| [B · Model selection](docs/Deliverable-B.md) | Which configuration would we take forward, and why? | [Saved evaluation runs](evaluation/) |
+| [C · Design and trade-offs](docs/Deliverable-C.md) | What failed, what are the risks and what comes next? | [New email reviews](evaluation/robustness-02/http/review.md) · [B-005 diagnostics](evaluation/diagnostic-b005-20261222/review.md) |
 
 ## Decision and saved results
 
@@ -25,27 +67,17 @@ After cloning the repository, open [Results.html](Results.html) in a browser. Th
 | [Flash + Sol](evaluation/sol-v5/metrics.json) | 86.48% | 54.55% | 98.50% | 97.00% | 98% | 8.97 s | 5.13 | 90.66 |
 | [Flash + Astra](evaluation/astra-v5/metrics.json) | 85.80% | 37.50% | 97.77% | 98.83% | 100% | 11.39 s | 10.42 | 86.93 |
 
-Flash and Pro are DeepSeek V4 models. Both GPT-6.2 endpoints omitted classification log probabilities, so Sol and Astra handled priority, summary and reply with Flash providing the five classification decisions. The hybrid runs used isolated services with a separate writer endpoint. The included live service defaults to Flash on 4sapi. All four saved configurations can be rescored locally.
+Flash and Pro are DeepSeek V4 models. Both GPT-6.2 endpoints omitted classification log probabilities, so Sol and Astra handled priority, summary and reply with Flash providing the five classification decisions. The hybrid runs used isolated services with a separate writer endpoint. All four saved configurations can be rescored locally.
 
 These are development results. Pro judged every summary and draft, including its own. Grounding is the percentage of drafts with no unsupported claim flagged by the judge. Manual review found missed errors even at full marks.
 
-## Run the inbox
+## API and reproducibility
 
-From the extracted project root in WSL or Linux, use Python 3.12 and [uv](https://docs.astral.sh/uv/).
+### Live API
 
-```sh
-uv sync --locked
-uv run uvicorn app:app --host 127.0.0.1 --port 8765
-```
+`GET /api/models` lists the available `models` and compatible `classifiers`. The classification selector sets the `classifier` query parameter on triage. The other selector sets `model` on all 3 POST endpoints. Omitted choices default to the first compatible classifier. Live POST endpoints return HTTP 503 in offline mode.
 
-Open the [inbox](http://127.0.0.1:8765/) and select **Results** to open the [evaluation report](http://127.0.0.1:8765/results/) in a separate tab. The 50 saved analyses and the report load without model calls.
-New email, edited email and Run live analysis use the 4sapi.org gateway. Review actions
-are local to the current page. Reloading resets them. There is no delivery integration.
-
-For live runs set FOURSAPI_API_KEY in the environment, .env or ~/.config/mypace/env
-(in precedence order). See .env.example for model overrides. Restart after changing settings.
-
-## REST
+#### Triage
 
 ```sh
 curl -sS http://127.0.0.1:8765/api/triage -H 'Content-Type: application/json' \
@@ -65,7 +97,16 @@ The totals include an extra writing attempt if the first returns usage but inval
 Latency is wall time. HTTP 422 indicates invalid input, 503 missing credentials, 502 missing
 or invalid provider results. Partial totals have complete=false. Unknown usage is null.
 
-## Demo regression
+#### Evaluation
+
+1. `POST /api/rubrics` accepts the same 4 email fields as triage. Extra fields, including proposed answers, receive HTTP 422. Two independent calls see only the numbered subject and body. Each builds criteria for its own task. The service validates the cited sentence IDs, with 0 indicating the subject.
+2. `POST /api/evaluate` accepts `email`, the returned `rubrics`, `summary` and `draft_reply`. Each judge sees the subject, body, its own checks and its own candidate sentences. The service excludes generator instructions, conversation history, model identity and the other candidate. Python resolves citations, applies global checks and calculates scores.
+
+Both endpoints return per-call usage. Each uses 2 parallel requests with fresh messages. Incomplete results return HTTP 502 with available usage. Rubric and judge calls have no automatic retries. The caller supplies the rubric to the second endpoint, so treat this as a reviewer tool. For a production audit, persist approved rubric versions and bind each to its source email on the server.
+
+Run `uv run python -m unittest test_live_evaluation` to check request isolation with a simulated provider.
+
+### Refresh the saved inbox
 
 data/cases.json preserves the annotated source. web/cases.json is the display copy with
 synthetic contact fields. web/results.json contains the saved responses keyed by case ID.
@@ -75,10 +116,10 @@ results file aside first. A full run makes at least 300 model calls. Run one bat
 The saved examples are development data. Their scores include prompt iteration on examples
 and successful retries. They are unsuitable for estimating independent test performance.
 
-## Deliverable A
+### Reproduce the benchmark
 
 See [Deliverable A](docs/Deliverable-A.md) for scoring, costs and provisional gates.
-Run from the repository root with the same provider credentials as the API.
+The standalone benchmark CLI uses the original 4sapi configuration. For fresh paid runs set `FOURSAPI_API_KEY` in the environment, `.env` or `~/.config/mypace/env`. These credentials do not enable the interactive demo.
 
 ```sh
 uv run python evaluate.py --out evaluation/run-002
@@ -115,15 +156,3 @@ criterion for its original email evidence or global rule and the judge's citatio
 The Saved V5 label identifies historical scores. Live evaluation uses the current summary and draft. Editing the draft invalidates its live evaluation.
 Use `uv run python export_review.py` to regenerate web/judgments.json from the
 recorded V5 evaluation. No model calls are made during export or display.
-
-
-### Evaluate a new or edited reply
-
-Select **Evaluate live** below a draft. For a new email, run **Analyze email** first. Evaluation is optional and adds 4 model calls to the usual 6 triage calls. The inbox displays the score, source text, judge citations and separate evaluation usage. Live rubrics are provisional and kept outside the frozen benchmark.
-
-1. `POST /api/rubrics` accepts the same 4 email fields as triage. Extra fields, including proposed answers, receive HTTP 422. Two independent calls see only the numbered subject and body. Each builds criteria for its own task. The service validates the cited sentence IDs, with 0 indicating the subject.
-2. `POST /api/evaluate` accepts `email`, the returned `rubrics`, `summary` and `draft_reply`. Each judge sees the subject, body, its own checks and its own candidate sentences. The service excludes generator instructions, conversation history, model identity and the other candidate. Python resolves citations, applies global checks and calculates scores.
-
-Both endpoints return per-call usage. Each uses 2 parallel requests with fresh messages. Incomplete results return HTTP 502 with available usage. The live path makes no automatic retries. The default rubric model and judge are DeepSeek V4 Pro. Set `RUBRIC_MODEL` to select a different generator. The caller supplies the rubric to the second endpoint, so treat this as a reviewer tool. For a production audit, persist approved rubric versions and bind each to its source email on the server.
-
-Run `uv run python -m unittest test_live_evaluation` to check request isolation with a simulated provider.

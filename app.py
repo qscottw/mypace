@@ -1,21 +1,21 @@
 import asyncio
-import math
 import os
 import time
 from typing import Literal
 
 import httpx
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from provider import ROOT, URL, Email, Strict, Tokens, slots, usage
 from live_evaluation import router
+from gateway import BINARY_OPTIONS, Gateway, gateway, lifespan, options, score
 
 MBC = os.getenv("MBC_MODEL", "deepseek-v4-flash")
 WRITER = os.getenv("WRITER_MODEL", "deepseek-v4-flash")
-app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(router)
 
 RULES = {
@@ -57,29 +57,10 @@ class Draft(Strict):
     draft_reply: str
 
 
-def score(choice):
-    token = choice["logprobs"]["content"][0]
-    answer = token["token"].strip()
-    if answer not in ("Yes", "No") or choice["message"]["content"].strip() != answer:
-        raise ValueError("Invalid decision")
-    logprob = token["logprob"]
-    if not math.isfinite(logprob) or logprob > 0 or logprob <= -9999:
-        raise ValueError("Invalid token probability")
-    probability = math.exp(logprob)
-    # The opposite answer may be absent from top-k. Never substitute 1 - P(No).
-    yes = next((item["logprob"] for item in token["top_logprobs"]
-                if item["token"] == "Yes"), None)
-    p_yes = probability if answer == "Yes" else None
-    if answer == "No" and yes is not None and -9999 < yes <= 0:
-        p_yes = math.exp(yes)
-    return dict(decision=answer, token_probability=probability, p_yes=p_yes)
-
-
-async def invoke(client, task, email):
+async def invoke(client, url, task, model, email):
     binary = task in RULES
-    model = MBC if binary else WRITER
     prompt = BINARY.format(label=task, rule=RULES[task]) if binary else WRITE
-    options = (dict(logprobs=True, top_logprobs=20, max_tokens=1) if binary else
+    params = (BINARY_OPTIONS if binary else
                dict(response_format={"type": "json_object"}, max_tokens=1000))
     messages = [{"role": "system", "content": prompt}, {"role": "user", "content": email}]
     record = dict(task=task, model=model, usage=None)
@@ -87,9 +68,8 @@ async def invoke(client, task, email):
     value = None
     try:
         async with slots:
-            response = await client.post(URL, json=dict(
-                model=model, messages=messages, temperature=0, thinking={"type": "disabled"},
-                **options))
+            response = await client.post(url, json=dict(
+                model=model, messages=messages, **options(model), **params))
         response.raise_for_status()
         data = response.json()
         record["usage"] = Tokens.model_validate(data["usage"]).model_dump()
@@ -115,23 +95,45 @@ async def invalid(request, exc):
                              usage=usage([])), status_code=422)
 
 
+@app.exception_handler(HTTPException)
+async def api_error(request, exc):
+    return JSONResponse(dict(error=exc.detail, usage=usage([])), status_code=exc.status_code)
+
+
+@app.get("/api/models")
+async def available_models():
+    config = getattr(app.state, "gateway", None)
+    if not config:
+        return dict(models=[], classifiers=[])
+    return dict(models=config.models, classifiers=config.classifiers)
+
+
 @app.post("/api/triage")
+async def live_triage(email: Email, classifier: str | None = None, model: str | None = None,
+                      config: Gateway = Depends(gateway)):
+    return await analyze(email, config, config.choose(classifier, classification=True), config.choose(model))
+
+
 async def triage(email: Email):
+    """Preserve the offline benchmark CLI's explicit environment configuration."""
     key = os.getenv("FOURSAPI_API_KEY")
     if not key:
         return JSONResponse(dict(error="Missing provider key", usage=usage([])), status_code=503)
+    return await analyze(email, Gateway(URL, key, (MBC, WRITER), (MBC,)), MBC, WRITER)
+
+
+async def analyze(email, config, classifier, writer):
     started = time.monotonic()
-    headers = {"Authorization": f"Bearer {key}"}
-    async with httpx.AsyncClient(headers=headers, timeout=50) as client:
-        results = await asyncio.gather(*(invoke(client, task, email.model_dump_json())
-                                         for task in [*RULES, "writing"]))
-    calls = [record for record, _ in results]
-    values = [value for _, value in results]
-    # Retry only the failed writer once. Retain usage for both attempts.
-    if values[-1] is None and calls[-1]["usage"] is not None:
-        async with httpx.AsyncClient(headers=headers, timeout=50) as client:
-            record, values[-1] = await invoke(client, "writing", email.model_dump_json())
-        calls.append(record)
+    payload = email.model_dump_json()
+    async with config.client(timeout=50) as client:
+        tasks = [invoke(client, config.url, task, classifier, payload) for task in RULES]
+        tasks.append(invoke(client, config.url, "writing", writer, payload))
+        results = await asyncio.gather(*tasks)
+        calls = [record for record, _ in results]
+        values = [value for _, value in results]
+        if values[-1] is None and calls[-1]["usage"] is not None:
+            record, values[-1] = await invoke(client, config.url, "writing", writer, payload)
+            calls.append(record)
     stats = usage(calls, round((time.monotonic() - started) * 1000))
     if any(v is None for v in values):
         return JSONResponse(dict(error="Analysis incomplete. Review the call details.",

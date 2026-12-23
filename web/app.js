@@ -87,7 +87,7 @@ function resizeDraft() {
 for (const name of ['analysis','summary','reply']) {
   el(name + 'View').onclick = () => displayView(name)
 }
-let cases, saved, selected, current, revision = 0
+let cases, saved, selected, current
 
 function add(parent, tag, text) {
   const child = document.createElement(tag)
@@ -96,11 +96,20 @@ function add(parent, tag, text) {
   return child
 }
 
+const sampleIds = ['MP-009','MP-002','MP-049','MP-021','MP-047','MP-048']
+let liveMode = false
+let offlineSelection
+let sample
+let liveItem
+let running = false
+let editorData
+
 function inbox() {
   const q = el('search').value.trim().toLowerCase()
   const label = el('filter').value
-  const rows = cases.filter(c => [c.id, c.subject, c.text, c.sender].join(' ').toLowerCase().includes(q)
-    && (!label || (label === 'OTHER' ? !c.label.length : c.label.includes(label))))
+  const rows = liveMode ? sampleIds.map(id => cases.find(c => c.id === id)) :
+    cases.filter(c => [c.id, c.subject, c.text, c.sender].join(' ').toLowerCase().includes(q)
+      && (!label || (label === 'OTHER' ? !c.label.length : c.label.includes(label))))
   el('count').textContent = rows.length
   el('list').replaceChildren()
   for (const c of rows) {
@@ -114,28 +123,34 @@ function inbox() {
 }
 
 function reset(message) {
-  revision++
+  current = null
   el('output').hidden = el('usage').hidden = true
   el('notice').textContent = message
-  el('status').textContent = el('mode').textContent = ''
-  el('analyze').disabled = false
-  el('analyze').textContent = 'Analyze email'
+  el('status').textContent = ''
+  el('review').scrollTop = 0
 }
 
-function select(c) {
+function select(c, restore = false) {
   selected = c
   inbox()
-  reset('Run analysis to see the classification, summary and draft.')
+  document.querySelector('article').scrollTop = 0
   el('number').textContent = c?.id || 'NEW EMAIL'
-  el('message').hidden = !c
-  el('editor').hidden = !!c
-  el('edit').hidden = !c
-  el('edit').textContent = 'Edit email'
-  el('reference').textContent = ''
-  for (const field of fields) el('editor').elements[field].value = c?.[field] ?? ''
-  if (!c) el('editor').elements.receiver.value = 'support@mypace.example'
-  document.querySelector('article').scrollTop = el('review').scrollTop = 0
-  if (!c) return displayView('analysis')
+  if (liveMode) {
+    sample = c
+    if (!restore) {
+      editorData = null
+      liveItem = null
+    }
+    const source = editorData || c || {receiver:'support@mypace.example'}
+    for (const field of fields) el('editor').elements[field].value = source[field] || ''
+    reset('Run inference to see the analysis, rubrics and judge scores.')
+    if (liveItem) show(liveItem)
+    updateRun()
+    displayView('analysis')
+    return
+  }
+  offlineSelection = c
+  reset('Saved analysis unavailable.')
   el('title').textContent = c.subject
   el('from').textContent = c.sender
   el('to').textContent = c.receiver
@@ -170,11 +185,16 @@ function show(item) {
       (u.latency_ms / 1000).toFixed(1) + ' s', u.complete ? '' : 'Partial usage'].filter(Boolean).join(' · ')
     el('calls').textContent = JSON.stringify(u, null, 2)
   }
-  if (r.error) return
+  if (r.error) {
+    if (item.evaluationUsage?.length) {
+      el('usage').hidden = false
+      el('total').textContent = 'Partial run usage'
+      el('calls').textContent = JSON.stringify({triage:r.usage, evaluation:item.evaluationUsage}, null, 2)
+    }
+    return
+  }
   el('output').hidden = false
   el('status').textContent = item.source
-  el('mode').textContent = r.usage.calls[0].model
-  el('analyze').textContent = 'Run live analysis'
   el('priority').className = el('priority').textContent = r.priority
   el('summary').textContent = r.summary
   el('reason').textContent = r.priority_reason
@@ -204,16 +224,16 @@ function show(item) {
   draft(item.state || (r.draft_reply === 'No reply recommended.' ? 'No reply recommended' : 'Pending review'))
 }
 
-el('edit').onclick = () => {
-  if (!el('editor').hidden) return select(selected)
-  reset('Analyze the edited email to update the results.')
-  el('editor').hidden = false
-  el('message').hidden = true
-  el('reference').textContent = ''
-  el('edit').textContent = 'Cancel'
+function invalidate() {
+  editorData = Object.fromEntries(new FormData(el('editor')))
+  liveItem = null
+  reset('Run inference to update the analysis and evaluation.')
   displayView('analysis')
 }
-el('editor').oninput = () => reset('Analyze the edited email to update the results.')
+
+el('editor').oninput = invalidate
+el('editor').onsubmit = event => event.preventDefault()
+el('model').onchange = el('classifier').onchange = invalidate
 el('new').onclick = () => select(null)
 el('accept').onclick = () => { if (el('draft').value.trim()) draft('Accepted') }
 el('discard').onclick = () => draft('Discarded')
@@ -232,11 +252,9 @@ el('draft').oninput = () => {
 }
 
 function updateEvaluation() {
-  const running = current?.evaluating
+  el('reevaluate').hidden = !liveMode || current?.state === 'Discarded'
   el('evaluate').disabled = running || !el('draft').value.trim()
-  el('evaluate').hidden = current?.state === 'Discarded'
-  el('evaluate').textContent = running ? 'Evaluating…' : 'Evaluate live'
-  el('evalStatus').textContent = current?.evaluationStatus || '4 calls · 2 rubrics, then 2 judges'
+  el('evalStatus').textContent = current?.evaluationStatus || ''
   const stats = current?.evaluationUsage || []
   el('evalUsage').hidden = !stats.length
   el('evalTotal').textContent = 'Evaluation · ' + stats.reduce((total, u) => total + u.calls.length, 0) +
@@ -244,78 +262,128 @@ function updateEvaluation() {
   el('evalCalls').textContent = JSON.stringify(stats, null, 2)
 }
 
-async function evaluationStep(path, payload, item) {
-  const response = await fetch('/api/' + path, {
-    method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)
+let progress = ''
+function updateRun() {
+  if (!liveMode) return
+  for (const field of el('editor').elements) field.readOnly = running
+  for (const control of document.querySelectorAll('#liveTools select, #new, #list button, #analyze, #actions button')) {
+    control.disabled = running
+  }
+  el('analyze').textContent = running ? 'Running…' : 'Run inference'
+  el('mode').textContent = running ? progress : '5 classifiers · 1 writer · 2 rubrics · 2 judges'
+  if (current && !current.result.error) {
+    el('draft').readOnly = running || current.state !== 'Editing'
+    updateEvaluation()
+  }
+}
+
+async function post(path, payload, models) {
+  const response = await fetch('/api/' + path + '?' + new URLSearchParams(models), {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
   })
   const data = await response.json()
-  if (data.usage) item.evaluationUsage.push(data.usage)
-  if (!response.ok) throw new Error(data.error || 'Evaluation failed')
+  if (!response.ok && !data.error) data.error = 'Request failed (' + response.status + ')'
   return data
 }
 
-el('evaluate').onclick = async () => {
-  const item = current
-  const request = revision
+async function run(full) {
+  if (running || !liveMode || !el('editor').reportValidity()) return
   const email = Object.fromEntries(new FormData(el('editor')))
-  const draft = el('draft').value
-  item.evaluating = true
-  delete item.liveReview
+  const model = el('model').value
+  const classifier = el('classifier').value
+  running = true
+  progress = full ? 'Classifying, drafting and creating rubrics…' : 'Creating rubrics…'
+  if (full) {
+    reset(progress)
+    liveItem = null
+  } else {
+    delete liveItem.liveReview
+    liveItem.evaluationStatus = ''
+  }
   displayView('analysis')
-  item.evaluationUsage = []
-  item.evaluationStatus = 'Creating separate rubrics from the email…'
-  updateEvaluation()
+  updateRun()
+  const evaluationUsage = []
   try {
-    const {rubrics} = await evaluationStep('rubrics', email, item)
-    if (revision !== request || current !== item || item.text !== draft || item.state === 'Discarded') {
-      item.evaluationStatus = 'Evaluation stopped before judging. Run again to score the current draft.'
+    const [result, generated] = await Promise.all([
+      full ? post('triage', email, {classifier, model}) : liveItem.result,
+      post('rubrics', email, {model})
+    ])
+    if (full) liveItem = {result, source:'Live run', text:result.draft_reply}
+    liveItem.evaluationUsage = evaluationUsage
+    if (generated.usage) evaluationUsage.push(generated.usage)
+    if (result.error || generated.error) {
+      liveItem.evaluationStatus = generated.error || 'Judging skipped because analysis failed.'
       return
     }
-    item.evaluationStatus = 'Checking summary and reply independently…'
-    updateEvaluation()
-    const data = await evaluationStep('evaluate', {
-      email, rubrics, summary: item.result.summary, draft_reply: draft
-    }, item)
-    if (item.text !== draft || item.state === 'Discarded') {
-      item.evaluationStatus = 'Draft changed. Run again to score this version.'
-      return
+    progress = 'Judging summary and reply…'
+    if (liveMode) {
+      show(liveItem)
+      updateRun()
     }
-    item.liveJudge = data.usage.calls[0].model
-    item.liveReview = data.review
-    item.evaluationStatus = 'Live evaluation complete'
+    const judged = await post('evaluate', {
+      email, rubrics:generated.rubrics, summary:result.summary, draft_reply:liveItem.text
+    }, {model})
+    if (judged.usage) evaluationUsage.push(judged.usage)
+    if (judged.error) throw new Error(judged.error)
+    liveItem.liveJudge = model
+    liveItem.liveReview = judged.review
+    liveItem.evaluationStatus = 'Live evaluation complete'
   } catch (error) {
-    item.evaluationStatus = error.message + '. Please retry.'
+    const message = error.message + '. Please retry.'
+    if (liveItem) liveItem.evaluationStatus = message
+    else liveItem = {result:{error:message}, source:'Live run'}
   } finally {
-    item.evaluating = false
-    if (current === item && !el('output').hidden) {
-      updateEvaluation()
-      displayView(view)
+    running = false
+    if (liveMode) {
+      show(liveItem)
+      updateRun()
+      displayView('analysis')
     }
   }
 }
+el('analyze').onclick = () => run(true)
+el('evaluate').onclick = () => run(false)
 
-el('analyze').onclick = async () => {
-  if (!el('editor').reportValidity()) return
-  const email = Object.fromEntries(new FormData(el('editor')))
-  reset('Analyzing five intents and preparing a reply…')
-  displayView('analysis')
-  const request = revision
-  el('analyze').disabled = true
-  try {
-    const response = await fetch('/api/triage', {method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(email)})
-    const result = await response.json()
-    if (request === revision) {
-      show({result, source:'Live run'})
-      displayView(view)
-    }
-  } catch {
-    if (request === revision) el('notice').textContent = 'Unable to load analysis. Please retry.'
-  } finally {
-    if (request === revision) el('analyze').disabled = false
+const reportPages = ['overview','metrics','cases','judge','docs']
+function navigate() {
+  const page = location.hash.slice(1).split('/')[0]
+  const report = reportPages.includes(page)
+  const live = page === 'live' && !el('liveLink').hidden
+  const tab = report ? page : live ? 'live' : 'offline'
+  for (const link of document.querySelectorAll('.pages a')) {
+    if (link.hash === '#' + tab) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
   }
+  document.querySelector('main').hidden = report
+  el('report').hidden = !report
+  if (report) {
+    const frame = el('report')
+    if (!frame.src) frame.src = '/results/?embed' + location.hash
+    else if (frame.contentWindow.location.hash !== location.hash) {
+      frame.contentWindow.location.replace('/results/?embed' + location.hash)
+    }
+    return
+  }
+  const changed = liveMode !== live
+  liveMode = live
+  if (!live) {
+    for (const button of document.querySelectorAll('#actions button')) button.disabled = false
+  }
+  el('liveTools').hidden = el('liveRun').hidden = el('editor').hidden = !live
+  el('offlineTools').hidden = el('message').hidden = live
+  if (changed) view = 'analysis'
+  if (changed || (!selected && !live)) select(live ? sample : offlineSelection, true)
+  else if (current && !el('output').hidden) resizeDraft()
 }
 
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin || event.source !== el('report').contentWindow || el('report').hidden) return
+  const hash = event.data?.reportHash
+  if (typeof hash === 'string' && reportPages.includes(hash.slice(1).split('/')[0])) {
+    history.replaceState(null, '', hash)
+    navigate()
+  }
+})
 async function start() {
   cases = await (await fetch('cases.json')).json()
   const response = await fetch('results.json', {cache:'no-store'})
@@ -334,7 +402,21 @@ async function start() {
   }
   const params = new URLSearchParams(location.search)
   if (['summary', 'reply'].includes(params.get('view'))) view = params.get('view')
-  select(cases.find(c => c.id === params.get('case')) || cases[0])
+  offlineSelection = cases.find(c => c.id === params.get('case')) || cases[0]
+  sample = cases.find(c => c.id === sampleIds[0])
+  const models = await fetch('/api/models', {cache:'no-store'})
+    .then(r => r.json()).catch(() => ({classifiers:[]}))
+
+  if (models.classifiers.length) {
+    for (const id of models.classifiers) el('classifier').add(new Option(id, id))
+    for (const id of models.models) el('model').add(new Option(id, id))
+    const preferred = 'deepseek-v4-flash'
+    if (models.classifiers.includes(preferred)) el('classifier').value = preferred
+    el('model').value = el('classifier').value
+    el('liveLink').hidden = false
+  }
+  window.addEventListener('hashchange', navigate)
+  navigate()
   const activeCase = el('list').querySelector('.active')
   if (activeCase) el('list').scrollTop = activeCase.offsetTop - el('list').offsetTop
 }

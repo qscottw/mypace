@@ -6,6 +6,7 @@ from unittest.mock import patch
 import httpx
 
 from app import app
+from gateway import Gateway
 from evaluate import PROMPT
 from provider import URL
 
@@ -43,7 +44,8 @@ class IsolationTest(unittest.IsolatedAsyncioTestCase):
                 "choices": [{"message": {"content": json.dumps(value)}}]})
 
         original = httpx.AsyncClient.post
-        with patch.dict("os.environ", FOURSAPI_API_KEY="test"), patch.object(httpx.AsyncClient, "post", provider):
+        config = Gateway(URL, "test", ("example",), ("example",))
+        with patch.object(app.state, "gateway", config, create=True), patch.object(httpx.AsyncClient, "post", provider):
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as api:
                 invalid = await api.post("/api/rubrics", json=email | outputs)
                 self.assertEqual(invalid.status_code, 422)

@@ -10,21 +10,35 @@
 <body>
 <header>
   <div class="brand"><span class="mark"><i></i><i></i><i></i></span>MyPace</div>
-  <span class="divider"></span><span class="section-name">Enquiry review</span>
-  <span class="spacer"></span><span class="demo">Synthetic inbox</span>
-  <a class="results" href="/results/" target="_blank" rel="noopener">Results &#8599;</a>
-  <button id="new">＋ New email</button>
+  <div class="pages" role="navigation" aria-label="Workspace">
+    <a href="#offline" aria-current="page">Offline Run Results</a>
+    <a href="#live" id="liveLink" hidden>Live Inference</a>
+    <a href="#overview">Overview</a>
+    <a href="#metrics">Scorecard</a>
+    <a href="#cases">Case comparison</a>
+    <a href="#judge">Judge audit</a>
+    <a href="#docs">Write-ups</a>
+  </div>
 </header>
+<iframe id="report" title="Evaluation report" hidden></iframe>
 <main>
   <aside>
-    <div class="top"><h2>Inbox <small id="count"></small></h2>
-    <input id="search" type="search" placeholder="Search cases…" aria-label="Search cases">
+    <div class="top" id="offlineTools"><h2>Inbox <small id="count"></small></h2>
+    <input id="search" type="search" placeholder="Search cases..." aria-label="Search cases">
     <select id="filter" aria-label="Filter by reference label"><option value="">All reference labels</option></select></div>
+    <div class="top" id="liveTools" hidden>
+      <h2>Models</h2>
+      <label>Classification<select id="classifier"></select></label>
+      <label>Writing &amp; evaluation<select id="model"></select></label>
+      <p>Classification needs token probabilities for confidence scores. Any listed model can be tried for priority, summary, draft, rubrics and judging.</p>
+      <button id="new">+ New email</button>
+      <h3>Sample emails</h3>
+    </div>
     <nav id="list"></nav>
   </aside>
   <article>
     <div class="row"><span class="eyebrow" id="number"></span><span class="spacer"></span>
-    <button id="edit">Edit email</button></div>
+    </div>
     <section id="message"><h1 id="title"></h1>
     <div class="address"><span>From</span><b id="from"></b><span>To</span><b id="to"></b></div>
     <div id="reference"></div>
@@ -35,7 +49,7 @@
       <label>To<input name="receiver" required></label>
       <label>Message<textarea name="text" required rows="15"></textarea></label>
     </form>
-    <div class="run"><button class="primary" id="analyze">Analyze email</button>
+    <div class="run" id="liveRun" hidden><button class="primary" id="analyze">Run inference</button>
     <span id="mode"></span></div>
   </article>
   <section id="review">
@@ -68,7 +82,7 @@
         <div class="row" id="actions"><button id="accept" class="primary">Accept</button>
         <button id="revise">Edit</button><button id="discard">Discard</button></div>
       </div>
-      <div class="run"><button id="evaluate">Evaluate live</button>
+      <div class="run" id="reevaluate" hidden><button id="evaluate">Re-evaluate draft</button>
         <small role="status" id="evalStatus"></small>
       </div>
       <details hidden id="evalUsage"><summary id="evalTotal"></summary><pre id="evalCalls"></pre></details>
