@@ -387,7 +387,7 @@ window.addEventListener('message', event => {
   }
 })
 async function start() {
-  const cases = await (await fetch('cases.json')).json()
+  const cases = await (await fetch('cases.json?v=gs-sd-1', {cache:'no-store'})).json()
   goldenCases = cases.filter(c => c.display_id.startsWith('GS-'))
   syntheticCases = cases.filter(c => c.display_id.startsWith('SD-'))
   el('sampleCount').textContent = syntheticCases.length
