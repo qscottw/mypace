@@ -34,14 +34,14 @@ class IsolationTest(unittest.IsolatedAsyncioTestCase):
                 expected = outputs["summary" if part == "summary" else "draft_reply"]
                 self.assertEqual(payload["candidate"], {"1": expected})
                 expected_check = "The customer asks whether their company can pay" if part == "summary" else "reply request"
-                self.assertEqual(payload["checks"][part + ".must_address.0"], expected_check)
+                self.assertEqual(payload["checks"][part + ".must_include.0"], expected_check)
                 self.assertTrue(all(k.startswith(part + ".") for k in payload["checks"]))
                 value = {k: [] if "must_not_include" in k else [1] for k in payload["checks"]}
             else:
                 self.assertEqual(payload, {"0": email["subject"], "1": email["text"]})
                 part = "summary" if "internal summary" in system else "reply"
                 criterion = "Answer whether their company can pay" if part == "summary" else "reply request"
-                value = dict(criteria=[dict(group="must_address", criterion=criterion, source=1)],
+                value = dict(criteria=[dict(group="must_include", criterion=criterion, source=1)],
                              rules=[] if part == "summary" else ["verify"])
             return httpx.Response(200, request=httpx.Request("POST", URL), json={
                 "usage": {"prompt_tokens": 12, "completion_tokens": 3, "total_tokens": 15},

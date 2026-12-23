@@ -10,7 +10,7 @@ const reviews = new Map()
 let judgments = {}
 let view = 'analysis'
 let savedJudge = ''
-const groups = {must_address:'Must address', must_include:'Must include', must_not_include:'Must not include'}
+const groups = {must_include:'Must include', must_not_include:'Must not include'}
 
 function displayView(next) {
   const live = !el('output').hidden && current?.liveReview
@@ -53,8 +53,7 @@ function displayView(next) {
     if (!rows.length) continue
     const section = add(panel, 'section', '')
     section.className = 'card rubric'
-    const heading = view === 'summary' && key === 'must_address' ? 'Requests to capture' : title
-    add(section, 'h3', heading)
+    add(section, 'h3', title)
     for (const check of rows) {
       const negative = key === 'must_not_include'
       const problem = negative === Boolean(check.quote)

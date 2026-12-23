@@ -50,9 +50,10 @@ form. The model interpreted that mistake as dissatisfaction with the insurer.
 
 ### Summary and draft reply quality
 
-DeepSeek V4 Pro checks each note for semantic agreement. Each **must_address** hit
-earns one point for covering a request. Each **must_include** hit earns one for a
-required fact, safeguard or next step. Each **must_not_include** violation costs one.
+DeepSeek V4 Pro checks each note for semantic agreement. Each **must_include** hit earns 1 point.
+A summary captures the customer's requests and material facts. A reply addresses those
+requests and includes any required safeguards or next steps.
+Each **must_not_include** violation costs 1 point.
 A combined note requires all its parts. Empty groups carry no weight.
 
 **Score = 100 × max(0, hits − violations) / number of positive notes.**
@@ -219,7 +220,7 @@ is 1 until a new run clears the gates.
 
 ## V5 source review
 
-For [V5](../data/cases.json), the coding assistant wrote new criteria directly
+For [V5](../data/cases.v5.json), the coding assistant wrote new criteria directly
 from the subject and body of each email. DeepSeek first entered this revision
 after the references were frozen, as the evaluator. The author had seen earlier
 experiments, so the review was not blind. Each of the 318 email-specific criteria

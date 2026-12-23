@@ -20,7 +20,7 @@
     "word_count": 197,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Send post to the office from Monday through August",
             "basis": "EMAIL_EVIDENCE",
@@ -32,9 +32,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "I don’t have a permanent place lined up for when we get back, so please don’t set it to switch back to the flat automatically."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Residence declaration blocks a mail-only change",
             "basis": "EMAIL_EVIDENCE",
@@ -45,7 +43,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Send post to the office from Monday through August",
             "basis": "EMAIL_EVIDENCE",
@@ -65,7 +63,6 @@
             "source_span": "Is there another form for a temporary mailing address?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -93,7 +90,7 @@
     "word_count": 121,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Is the lens reimbursement a general ceiling or dependent on the lens chosen?",
             "basis": "EMAIL_EVIDENCE",
@@ -105,9 +102,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Is that the most you pay for any lens or is it because I picked the ones you can read with as well?\n\nIf it's the latter, please send me the wording that says so."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Both cataract settlements fell short by $3,000 each",
             "basis": "EMAIL_EVIDENCE",
@@ -124,7 +119,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Is the lens reimbursement a general ceiling or dependent on the lens chosen?",
             "basis": "EMAIL_EVIDENCE",
@@ -136,9 +131,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Is that the most you pay for any lens or is it because I picked the ones you can read with as well?\n\nIf it's the latter, please send me the wording that says so."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Recognize the need for clarification before the wife's appointment next month",
             "basis": "EMAIL_EVIDENCE",
@@ -174,15 +167,13 @@
     "word_count": 26,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Resolve whether to wait for another debit or pay manually",
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "do you try the account again or shall i pay it myself?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Yesterday's premium was missed",
             "basis": "EMAIL_EVIDENCE",
@@ -193,7 +184,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Will the insurer try the account again?",
             "basis": "EMAIL_EVIDENCE",
@@ -207,7 +198,6 @@
             "source_span": "do you try the account again or shall i pay it myself?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -235,7 +225,7 @@
     "word_count": 248,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Retain the call recording",
             "basis": "EMAIL_EVIDENCE",
@@ -259,9 +249,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please leave both plans running while you look into it."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Customer recalls equal benefits for natural and accidental death but received conflicting information",
             "basis": "EMAIL_EVIDENCE",
@@ -272,7 +260,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Retain the call recording",
             "basis": "EMAIL_EVIDENCE",
@@ -304,7 +292,6 @@
             "source_span": "There’s a bit near the end of the call where I asked what would happen if we both died together. That’s the bit I particularly want you to listen to."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -333,7 +320,7 @@
     "word_count": 25,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Can the newborn be added before her name is registered?",
             "basis": "EMAIL_EVIDENCE",
@@ -341,11 +328,10 @@
             "source_span": "We had her on Sunday! Can I put her on my life policy now or do I need to wait till we’ve registered her name?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Can the newborn be added before her name is registered?",
             "basis": "EMAIL_EVIDENCE",
@@ -353,7 +339,6 @@
             "source_span": "We had her on Sunday! Can I put her on my life policy now or do I need to wait till we’ve registered her name?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -381,7 +366,7 @@
     "word_count": 109,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Remove 9C today",
             "basis": "EMAIL_EVIDENCE",
@@ -405,9 +390,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "I’m also worried that the life cover on my mortgage might be tied to a flat I never bought."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "A second item is reportedly scheduled for this afternoon",
             "basis": "EMAIL_EVIDENCE",
@@ -418,7 +401,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Remove 9C today",
             "basis": "EMAIL_EVIDENCE",
@@ -442,9 +425,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "I’m also worried that the life cover on my mortgage might be tied to a flat I never bought."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Acknowledge exposure of personal mail at the property",
             "basis": "EMAIL_EVIDENCE",
@@ -480,7 +461,7 @@
     "word_count": 54,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Determine if the grandson's wife is named to receive benefits",
             "basis": "EMAIL_EVIDENCE",
@@ -492,9 +473,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Just tell me if his wife is down for the money and put 30% aside for my daughter."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "The sender pays for the grandson's insurance",
             "basis": "EMAIL_EVIDENCE",
@@ -511,7 +490,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Determine if the grandson's wife is named to receive benefits",
             "basis": "EMAIL_EVIDENCE",
@@ -531,7 +510,6 @@
             "source_span": "He doesn’t know I’m writing and I’d rather keep it that way."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -560,7 +538,7 @@
     "word_count": 94,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Challenge the view that outpatient treatment would have sufficed",
             "basis": "EMAIL_EVIDENCE",
@@ -572,9 +550,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Would a note from the doctor who sent me upstairs make any difference?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Corrected admission duration is four days and three nights",
             "basis": "EMAIL_EVIDENCE",
@@ -585,7 +561,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Challenge the view that outpatient treatment would have sufficed",
             "basis": "EMAIL_EVIDENCE",
@@ -597,9 +573,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Would a note from the doctor who sent me upstairs make any difference?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Recognize that the patient initially went to outpatients",
             "basis": "EMAIL_EVIDENCE",
@@ -636,7 +610,7 @@
     "word_count": 8,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Can the sender's company pay their personal life premiums?",
             "basis": "EMAIL_EVIDENCE",
@@ -644,11 +618,10 @@
             "source_span": "Can my company pay my personal life premiums?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Can the sender's company pay their personal life premiums?",
             "basis": "EMAIL_EVIDENCE",
@@ -656,7 +629,6 @@
             "source_span": "Can my company pay my personal life premiums?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -685,7 +657,7 @@
     "word_count": 77,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Explain the consequences of missing the response deadline",
             "basis": "EMAIL_EVIDENCE",
@@ -709,9 +681,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please don’t treat this email as my agreement to the higher debit."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Monthly amount would rise from HK$920 to HK$1,670",
             "basis": "EMAIL_EVIDENCE",
@@ -728,7 +698,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Explain the consequences of missing the response deadline",
             "basis": "EMAIL_EVIDENCE",
@@ -752,9 +722,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please don’t treat this email as my agreement to the higher debit."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Recognize the short notice and imminent deadline",
             "basis": "EMAIL_EVIDENCE",
@@ -791,7 +759,7 @@
     "word_count": 24,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Update the postal address",
             "basis": "EMAIL_EVIDENCE",
@@ -805,11 +773,10 @@
             "source_span": "Has the claim letter already gone out?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Update the postal address",
             "basis": "EMAIL_EVIDENCE",
@@ -823,7 +790,6 @@
             "source_span": "Has the claim letter already gone out?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -851,7 +817,7 @@
     "word_count": 226,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Put the two submitted documents before the original claim decision maker",
             "basis": "EMAIL_EVIDENCE",
@@ -869,9 +835,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "And if there’s a particular question you think he answered wrongly, could I see how it was worded back then?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Disclosure dispute concerns kidney findings from a 2012 examination",
             "basis": "EMAIL_EVIDENCE",
@@ -882,7 +846,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Put the two submitted documents before the original claim decision maker",
             "basis": "EMAIL_EVIDENCE",
@@ -900,9 +864,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "And if there’s a particular question you think he answered wrongly, could I see how it was worded back then?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Distinguish the examination date from the recent print date",
             "basis": "EMAIL_EVIDENCE",
@@ -944,7 +906,7 @@
     "word_count": 25,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Intercept the form before processing",
             "basis": "EMAIL_EVIDENCE",
@@ -958,11 +920,10 @@
             "source_span": "I ticked ADD. Should’ve ticked REPLACE. My brother gets the whole amount instead of my ex-wife."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Intercept the form before processing",
             "basis": "EMAIL_EVIDENCE",
@@ -976,7 +937,6 @@
             "source_span": "I ticked ADD. Should’ve ticked REPLACE. My brother gets the whole amount instead of my ex-wife."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1004,15 +964,13 @@
     "word_count": 23,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Can this month's premium be paid by transfer pending a direct debit fix?",
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Can I pay this month by transfer while you sort out the direct debit?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "The form rejects a Spanish IBAN",
             "basis": "EMAIL_EVIDENCE",
@@ -1023,7 +981,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Can this month's premium be paid by transfer pending a direct debit fix?",
             "basis": "EMAIL_EVIDENCE",
@@ -1031,7 +989,6 @@
             "source_span": "Can I pay this month by transfer while you sort out the direct debit?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1060,7 +1017,7 @@
     "word_count": 23,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Which family plan section applies to wisdom teeth under anaesthesia, dental or hospital?",
             "basis": "EMAIL_EVIDENCE",
@@ -1068,11 +1025,10 @@
             "source_span": "Dad says wisdom teeth come under dental. Dentist says hospital if I’m put under. Which bit of our family plan should I read?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Which family plan section applies to wisdom teeth under anaesthesia, dental or hospital?",
             "basis": "EMAIL_EVIDENCE",
@@ -1080,7 +1036,6 @@
             "source_span": "Dad says wisdom teeth come under dental. Dentist says hospital if I’m put under. Which bit of our family plan should I read?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1108,15 +1063,13 @@
     "word_count": 26,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Explain why the next six laser sessions were declined after four were paid",
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Four laser sessions paid, next six declined. Same child, same clinic. Is there a limit or did the six identical receipt dates cause a duplicate flag?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "A benefit limit and a duplicate-date flag are competing explanations",
             "basis": "EMAIL_EVIDENCE",
@@ -1127,7 +1080,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Check whether a limit applies",
             "basis": "EMAIL_EVIDENCE",
@@ -1141,7 +1094,6 @@
             "source_span": "Is there a limit or did the six identical receipt dates cause a duplicate flag?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1172,7 +1124,7 @@
     "word_count": 46,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Permit payment on the 15th",
             "basis": "EMAIL_EVIDENCE",
@@ -1190,9 +1142,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Next month — moving on the 1st. Please leave the mailing address alone till then."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Premium falls due tomorrow",
             "basis": "EMAIL_EVIDENCE",
@@ -1203,7 +1153,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Permit payment on the 15th",
             "basis": "EMAIL_EVIDENCE",
@@ -1221,9 +1171,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Next month — moving on the 1st. Please leave the mailing address alone till then."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Give the payment issue priority",
             "basis": "EMAIL_EVIDENCE",
@@ -1259,7 +1207,7 @@
     "word_count": 144,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Investigate the complaint about missing warning of stopped payments",
             "basis": "EMAIL_EVIDENCE",
@@ -1277,9 +1225,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Let me know what you need from me as executor before you can release copies."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Mother has died following a dispute over when cover ended",
             "basis": "EMAIL_EVIDENCE",
@@ -1290,7 +1236,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Investigate the complaint about missing warning of stopped payments",
             "basis": "EMAIL_EVIDENCE",
@@ -1334,7 +1280,6 @@
             "source_span": "Could you review the refused claim and check what notices went out, when and to which address?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1362,15 +1307,13 @@
     "word_count": 9,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Switch the login email",
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please switch my login email."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "The former work inbox is closed",
             "basis": "EMAIL_EVIDENCE",
@@ -1381,7 +1324,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Switch the login email",
             "basis": "EMAIL_EVIDENCE",
@@ -1389,7 +1332,6 @@
             "source_span": "Please switch my login email."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1416,15 +1358,13 @@
     "word_count": 20,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Correct the claim diagnosis to NMOSD before assessment",
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "It’s NMOSD. I only picked MS because your claim form made me choose something. Can you correct it before assessment?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "MS was selected because the form forced a choice",
             "basis": "EMAIL_EVIDENCE",
@@ -1435,7 +1375,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Correct the claim diagnosis to NMOSD before assessment",
             "basis": "EMAIL_EVIDENCE",
@@ -1443,7 +1383,6 @@
             "source_span": "It’s NMOSD. I only picked MS because your claim form made me choose something. Can you correct it before assessment?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1472,7 +1411,7 @@
     "word_count": 75,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Provide the grandfather's beneficiary list",
             "basis": "EMAIL_EVIDENCE",
@@ -1484,9 +1423,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "can you send me his list of beneficiaries and switch the verification texts to my mobile?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Grandmother is still listed two years after death",
             "basis": "EMAIL_EVIDENCE",
@@ -1503,7 +1440,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Provide the grandfather's beneficiary list",
             "basis": "EMAIL_EVIDENCE",
@@ -1517,7 +1454,6 @@
             "source_span": "can you send me his list of beneficiaries and switch the verification texts to my mobile?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1545,7 +1481,7 @@
     "word_count": 76,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Locate the transfer today",
             "basis": "EMAIL_EVIDENCE",
@@ -1557,9 +1493,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "If I pay by card as well, how would I get the extra payment back if the transfer turns up?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Bank shows completion but insurer reports unpaid on the final day",
             "basis": "EMAIL_EVIDENCE",
@@ -1576,7 +1510,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Locate the transfer today",
             "basis": "EMAIL_EVIDENCE",
@@ -1588,9 +1522,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "If I pay by card as well, how would I get the extra payment back if the transfer turns up?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Recognize the 81 versus 18 discrepancy",
             "basis": "EMAIL_EVIDENCE",
@@ -1626,7 +1558,7 @@
     "word_count": 22,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "May the sender name someone outside the family as beneficiary?",
             "basis": "EMAIL_EVIDENCE",
@@ -1634,11 +1566,10 @@
             "source_span": "Does a beneficiary have to be family? I’d like to leave something to the chef who helped me open my first place."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "May the sender name someone outside the family as beneficiary?",
             "basis": "EMAIL_EVIDENCE",
@@ -1646,7 +1577,6 @@
             "source_span": "Does a beneficiary have to be family? I’d like to leave something to the chef who helped me open my first place."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1673,7 +1603,7 @@
     "word_count": 121,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Find the earlier disclosure",
             "basis": "EMAIL_EVIDENCE",
@@ -1685,9 +1615,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Can someone check for my earlier disclosure and tell me how to get the two histories separated?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Father's liver care appears under the sender's name",
             "basis": "EMAIL_EVIDENCE",
@@ -1704,7 +1632,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Find the earlier disclosure",
             "basis": "EMAIL_EVIDENCE",
@@ -1716,9 +1644,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Can someone check for my earlier disclosure and tell me how to get the two histories separated?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Respect reluctance to email the father's whole medical file",
             "basis": "EMAIL_EVIDENCE",
@@ -1755,7 +1681,7 @@
     "word_count": 116,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Apply the new address to all three policies",
             "basis": "EMAIL_EVIDENCE",
@@ -1767,9 +1693,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "She’s expecting twins. Once they arrive I’d like to know how soon I can put them down on the life policy. Just the life one for that part!"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "12B is the sender's flat",
             "basis": "EMAIL_EVIDENCE",
@@ -1780,7 +1704,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Apply the new address to all three policies",
             "basis": "EMAIL_EVIDENCE",
@@ -1792,9 +1716,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "She’s expecting twins. Once they arrive I’d like to know how soon I can put them down on the life policy. Just the life one for that part!"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Keep the granddaughter's 12A address separate as emergency contact",
             "basis": "EMAIL_EVIDENCE",
@@ -1830,7 +1752,7 @@
     "word_count": 249,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Register a complaint about handling the bank change",
             "basis": "EMAIL_EVIDENCE",
@@ -1860,9 +1782,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Leave my partner’s payments exactly as they are."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "The two visible payments relate to the partner",
             "basis": "EMAIL_EVIDENCE",
@@ -1873,7 +1793,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Register a complaint about handling the bank change",
             "basis": "EMAIL_EVIDENCE",
@@ -1905,7 +1825,6 @@
             "source_span": "Leave my partner’s payments exactly as they are."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -1932,7 +1851,7 @@
     "word_count": 19,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Personal abuse with a threat of repeated inbox flooding",
             "basis": "EMAIL_EVIDENCE",
@@ -1940,11 +1859,9 @@
             "source_span": "What an absolute clown. I’m going to fill your inbox with this every day until you quit."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [],
         "must_include": [],
         "must_not_include": []
       }
@@ -1975,7 +1892,7 @@
     "word_count": 90,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Check for incoming information under H-471",
             "basis": "EMAIL_EVIDENCE",
@@ -2005,9 +1922,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "subject",
             "source_span": "Email only for now"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Unable to work for six weeks",
             "basis": "EMAIL_EVIDENCE",
@@ -2018,7 +1933,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Check for incoming information under H-471",
             "basis": "EMAIL_EVIDENCE",
@@ -2050,7 +1965,6 @@
             "source_span": "Email only for now"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -2077,7 +1991,7 @@
     "word_count": 234,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Reconsider the benefit decision using the timeline",
             "basis": "EMAIL_EVIDENCE",
@@ -2089,9 +2003,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "If you need the clinic to explain what we were told at eight months, please let me know what question you want them to answer."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Earlier concerns and the later autism diagnosis may have been conflated",
             "basis": "EMAIL_EVIDENCE",
@@ -2102,7 +2014,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Reconsider the benefit decision using the timeline",
             "basis": "EMAIL_EVIDENCE",
@@ -2114,9 +2026,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "If you need the clinic to explain what we were told at eight months, please let me know what question you want them to answer."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Recognize the colour growth record as a correction to the photocopy",
             "basis": "EMAIL_EVIDENCE",
@@ -2152,7 +2062,7 @@
     "word_count": 21,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Prevent delivery of the premium notice to the former address",
             "basis": "EMAIL_EVIDENCE",
@@ -2166,11 +2076,10 @@
             "source_span": "Where can I enter the new address securely?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Prevent delivery of the premium notice to the former address",
             "basis": "EMAIL_EVIDENCE",
@@ -2184,7 +2093,6 @@
             "source_span": "Where can I enter the new address securely?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -2214,7 +2122,7 @@
     "word_count": 22,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Is a long-service premium discount available after 25 years?",
             "basis": "EMAIL_EVIDENCE",
@@ -2222,11 +2130,10 @@
             "source_span": "Twenty-five years with you this winter. Do premiums get any cheaper for long service or do I just get a calendar again?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Is a long-service premium discount available after 25 years?",
             "basis": "EMAIL_EVIDENCE",
@@ -2234,7 +2141,6 @@
             "source_span": "Twenty-five years with you this winter. Do premiums get any cheaper for long service or do I just get a calendar again?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -2263,7 +2169,7 @@
     "word_count": 98,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Investigate the sale of the separate policy",
             "basis": "EMAIL_EVIDENCE",
@@ -2287,9 +2193,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "If so, I’d like a breakdown by year."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Sender believed the discussion was part of a mortgage interview",
             "basis": "EMAIL_EVIDENCE",
@@ -2300,7 +2204,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Investigate the sale of the separate policy",
             "basis": "EMAIL_EVIDENCE",
@@ -2326,7 +2230,6 @@
             "source_span": "If so, I’d like a breakdown by year."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -2355,7 +2258,7 @@
     "word_count": 67,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Can the hospital claim start with a photo of the medical card?",
             "basis": "EMAIL_EVIDENCE",
@@ -2367,9 +2270,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please tell me who the ward should contact now."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Husband had a heart attack yesterday",
             "basis": "EMAIL_EVIDENCE",
@@ -2386,7 +2287,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Can the hospital claim start with a photo of the medical card?",
             "basis": "EMAIL_EVIDENCE",
@@ -2398,9 +2299,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please tell me who the ward should contact now."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Acknowledge the same-day guarantee deadline",
             "basis": "EMAIL_EVIDENCE",
@@ -2434,7 +2333,7 @@
     "word_count": 6,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Fragmentary text with no identifiable request",
             "basis": "EMAIL_EVIDENCE",
@@ -2442,11 +2341,9 @@
             "source_span": "thurs fri thurs ????? asdf asdf"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [],
         "must_include": [],
         "must_not_include": []
       }
@@ -2475,7 +2372,7 @@
     "word_count": 120,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Contest the amount allowed for the surgeon",
             "basis": "EMAIL_EVIDENCE",
@@ -2493,9 +2390,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Would you check whether the number treated was taken into account and give me the basis for the figure you used?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Surgeon allowance reduced from $55,000 to $15,000",
             "basis": "EMAIL_EVIDENCE",
@@ -2506,7 +2401,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Contest the amount allowed for the surgeon",
             "basis": "EMAIL_EVIDENCE",
@@ -2524,9 +2419,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Would you check whether the number treated was taken into account and give me the basis for the figure you used?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Keep the undisputed room charge outside the challenge",
             "basis": "EMAIL_EVIDENCE",
@@ -2562,7 +2455,7 @@
     "word_count": 162,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Redo the illustration with wife 65%, son 20% and nephew 15%",
             "basis": "EMAIL_EVIDENCE",
@@ -2582,11 +2475,10 @@
             "source_span": "If you’re waiting, please withdraw the link you sent on Wednesday so nobody signs the wrong one by mistake."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Redo the illustration with wife 65%, son 20% and nephew 15%",
             "basis": "EMAIL_EVIDENCE",
@@ -2606,7 +2498,6 @@
             "source_span": "If you’re waiting, please withdraw the link you sent on Wednesday so nobody signs the wrong one by mistake."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -2636,7 +2527,7 @@
     "word_count": 288,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Explain disputed maturity deductions",
             "basis": "EMAIL_EVIDENCE",
@@ -2666,9 +2557,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "I am not accepting the quoted total by sending you this email."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Attribution of historic payments remains uncertain",
             "basis": "EMAIL_EVIDENCE",
@@ -2679,7 +2568,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Investigate disappearance of the updated address",
             "basis": "EMAIL_EVIDENCE",
@@ -2735,7 +2624,6 @@
             "source_span": "If I return the bank details page on its own, can you release the amount we agree on while the rest is looked at?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -2762,7 +2650,7 @@
     "word_count": 9,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Is satellite phone registration possible for three months?",
             "basis": "EMAIL_EVIDENCE",
@@ -2770,11 +2658,10 @@
             "source_span": "Can I register a satellite phone for three months?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Is satellite phone registration possible for three months?",
             "basis": "EMAIL_EVIDENCE",
@@ -2782,7 +2669,6 @@
             "source_span": "Can I register a satellite phone for three months?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -2811,15 +2697,13 @@
     "word_count": 44,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Does accident insurance apply during aerial performances in Lyon?",
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "I’ll be hanging from a silk ten metres above a stage in Lyon, six shows a week. Does my accident cover apply while I’m actually performing?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Performances take place ten metres above the stage",
             "basis": "EMAIL_EVIDENCE",
@@ -2830,7 +2714,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Does accident insurance apply during aerial performances in Lyon?",
             "basis": "EMAIL_EVIDENCE",
@@ -2838,7 +2722,6 @@
             "source_span": "I’ll be hanging from a silk ten metres above a stage in Lyon, six shows a week. Does my accident cover apply while I’m actually performing?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -2867,7 +2750,7 @@
     "word_count": 418,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Remove the paid pharmacy item from the review",
             "basis": "EMAIL_EVIDENCE",
@@ -2891,9 +2774,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "He has asked whether you need one report covering both or a separate explanation for each."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Sender objects to the experimental treatment designation",
             "basis": "EMAIL_EVIDENCE",
@@ -2910,7 +2791,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Remove the paid pharmacy item from the review",
             "basis": "EMAIL_EVIDENCE",
@@ -2940,9 +2821,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Would you let me know what you need from him, identify the exclusion you’re relying on and have the two courses reviewed together?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Use the reference ending 06 instead of 60",
             "basis": "EMAIL_EVIDENCE",
@@ -2984,7 +2863,7 @@
     "word_count": 8,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Did the insurer receive HK$1,850 paid by the assistant last week?",
             "basis": "EMAIL_EVIDENCE",
@@ -2992,11 +2871,10 @@
             "source_span": "HK$1,850 paid by my assistant last week. Received?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Did the insurer receive HK$1,850 paid by the assistant last week?",
             "basis": "EMAIL_EVIDENCE",
@@ -3004,7 +2882,6 @@
             "source_span": "HK$1,850 paid by my assistant last week. Received?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -3032,7 +2909,7 @@
     "word_count": 132,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Explain the change in reimbursement on day thirteen",
             "basis": "EMAIL_EVIDENCE",
@@ -3050,9 +2927,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please tell me the dates you need before I pay for copies."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Sender describes continuing care between chemotherapy sessions",
             "basis": "EMAIL_EVIDENCE",
@@ -3063,7 +2938,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Explain the change in reimbursement on day thirteen",
             "basis": "EMAIL_EVIDENCE",
@@ -3083,7 +2958,6 @@
             "source_span": "Please tell me the dates you need before I pay for copies."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -3114,7 +2988,7 @@
     "word_count": 112,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Ask about correcting discharge to the 18th without refiling",
             "basis": "EMAIL_EVIDENCE",
@@ -3134,11 +3008,10 @@
             "source_span": "Also the debit on the 25th. Any chance of pushing that back three weeks?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Ask about correcting discharge to the 18th without refiling",
             "basis": "EMAIL_EVIDENCE",
@@ -3170,7 +3043,6 @@
             "source_span": "I’ll send the address through the app if you tell me where."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -3198,7 +3070,7 @@
     "word_count": 75,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Appeal the refusal of the breast cancer claim",
             "basis": "EMAIL_EVIDENCE",
@@ -3210,9 +3082,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please check whether the decision was based on the suggestion in the report or on an assumption that a biopsy took place."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Thyroid biopsy was proposed but never performed",
             "basis": "EMAIL_EVIDENCE",
@@ -3223,7 +3093,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Appeal the refusal of the breast cancer claim",
             "basis": "EMAIL_EVIDENCE",
@@ -3235,9 +3105,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please check whether the decision was based on the suggestion in the report or on an assumption that a biopsy took place."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Recognize why the requested biopsy report cannot be supplied",
             "basis": "EMAIL_EVIDENCE",
@@ -3274,7 +3142,7 @@
     "word_count": 73,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Stop medical premiums after the brother's death",
             "basis": "EMAIL_EVIDENCE",
@@ -3292,9 +3160,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Can I do that myself or does it have to go through her too?"
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "The solicitor handles the estate's separate life claim",
             "basis": "EMAIL_EVIDENCE",
@@ -3305,7 +3171,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Stop medical premiums after the brother's death",
             "basis": "EMAIL_EVIDENCE",
@@ -3325,7 +3191,6 @@
             "source_span": "Can I do that myself or does it have to go through her too?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -3355,7 +3220,7 @@
     "word_count": 43,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Hold post during the gap beginning on the 15th",
             "basis": "EMAIL_EVIDENCE",
@@ -3369,11 +3234,10 @@
             "source_span": "Could you hold my mail for that week and use the new address from the 22nd?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Hold post during the gap beginning on the 15th",
             "basis": "EMAIL_EVIDENCE",
@@ -3387,7 +3251,6 @@
             "source_span": "Could you hold my mail for that week and use the new address from the 22nd?"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -3415,7 +3278,7 @@
     "word_count": 237,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Open a formal complaint about missing notices",
             "basis": "EMAIL_EVIDENCE",
@@ -3445,9 +3308,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "I have no mandate to agree to an increase in premiums."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Premium barely changed",
             "basis": "EMAIL_EVIDENCE",
@@ -3464,7 +3325,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Open a formal complaint about missing notices",
             "basis": "EMAIL_EVIDENCE",
@@ -3526,7 +3387,6 @@
             "source_span": "If you require a joint request from all three current trustees, send me the form and I will circulate it before we meet."
           }
         ],
-        "must_include": [],
         "must_not_include": []
       }
     },
@@ -3554,7 +3414,7 @@
     "word_count": 32,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Recognize unsolicited marketing for dance studio leads",
             "basis": "EMAIL_EVIDENCE",
@@ -3562,11 +3422,9 @@
             "source_span": "Dance teachers! Get 500 local leads delivered to your inbox for one low price. Reply YES for our free demo. Forward this offer to three studios and get your first month FREE!!!"
           }
         ],
-        "must_include": [],
         "must_not_include": []
       },
       "reply": {
-        "must_address": [],
         "must_include": [],
         "must_not_include": []
       }
@@ -3596,7 +3454,7 @@
     "word_count": 107,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Find a way to pay both months today",
             "basis": "EMAIL_EVIDENCE",
@@ -3614,9 +3472,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please also log a complaint about sending me to a dead number when you’re about to cut off my cover."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Reminder reports cover ending at midnight tonight",
             "basis": "EMAIL_EVIDENCE",
@@ -3627,7 +3483,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Find a way to pay both months today",
             "basis": "EMAIL_EVIDENCE",
@@ -3645,9 +3501,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please also log a complaint about sending me to a dead number when you’re about to cut off my cover."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Recognize the imminent cutoff",
             "basis": "EMAIL_EVIDENCE",
@@ -3684,7 +3538,7 @@
     "word_count": 285,
     "reference_notes": {
       "summary": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Request a fresh beneficiary form to name the granddaughter",
             "basis": "EMAIL_EVIDENCE",
@@ -3720,9 +3574,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please leave the hundred thousand alone for now."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Payment overdue with tomorrow the stated deadline",
             "basis": "EMAIL_EVIDENCE",
@@ -3733,7 +3585,7 @@
         "must_not_include": []
       },
       "reply": {
-        "must_address": [
+        "must_include": [
           {
             "criterion": "Request a fresh beneficiary form to name the granddaughter",
             "basis": "EMAIL_EVIDENCE",
@@ -3769,9 +3621,7 @@
             "basis": "EMAIL_EVIDENCE",
             "source_field": "text",
             "source_span": "Please leave the hundred thousand alone for now."
-          }
-        ],
-        "must_include": [
+          },
           {
             "criterion": "Give prices in writing",
             "basis": "EMAIL_EVIDENCE",

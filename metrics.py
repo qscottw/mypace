@@ -47,9 +47,9 @@ def cost(model, usage):
 
 
 def report(folder, cases=None):
-    from evaluate import GOLD, V4, SYSTEM_HASH, golden, checks, grade, invalid_quotes
+    from evaluate import GOLD, V5, V4, SYSTEM_HASH, golden, checks, grade, invalid_quotes
     run = json.loads((folder / "run.json").read_text())
-    if run["gold"] in (GOLD, V4) and run.get("system_hash") != SYSTEM_HASH:
+    if run["gold"] in (GOLD, V5, V4) and run.get("system_hash") != SYSTEM_HASH:
         raise ValueError("This run uses a different golden set")
     frozen_cases = golden(run["gold"])
     if cases is not None and cases != frozen_cases:

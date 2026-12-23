@@ -159,7 +159,7 @@ async def results():
 REPORT_FILES = {
     "app.py", "metrics.py", "live_evaluation.py", "web/app.js", "web/cases.json",
     "docs/Deliverable-A.md", "docs/Deliverable-B.md", "docs/Deliverable-C.md",
-    "data/cases.json", "data/cases.v3.json", "data/cases.v4.json", "data/system-constraints.json",
+    "data/cases.json", "data/cases.v5.json", "data/cases.v3.json", "data/cases.v4.json", "data/system-constraints.json",
     "evaluation/thresholds.json", "evaluation/judge-checks.json",
     "evaluation/judge-checks-v4.json", "evaluation/judge-checks-v5.json",
     "evaluation/diagnostic-b005-20261222/review.md", "evaluation/robustness-02/http/review.md",

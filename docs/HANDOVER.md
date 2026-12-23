@@ -69,9 +69,9 @@ Brier score was 0.07885 across 245 available positive probabilities. Fourteen of
 
 ### Where the scores come from
 
-1. [data/cases.json](../data/cases.json) holds V5 labels, priority and separate reference notes. Write each criterion from the original email and cite an exact subject or body span. Select applicable [global rules](../data/system-constraints.json). Freeze references before viewing candidate outputs. The historical V4 annotation generator is outside this V5 workflow.
+1. [data/cases.json](../data/cases.json) holds the current labels, priority and separate reference notes. Write each criterion from the original email and cite an exact subject or body span. Select applicable [global rules](../data/system-constraints.json). Freeze references before viewing candidate outputs. The historical V4 annotation generator is outside this V5 workflow.
 2. [evaluate.py](../evaluate.py) checks frozen hashes and calls DeepSeek V4 Pro separately for summary and reply. Each judge sees the subject, email body, its own candidate sentences and applicable checks. Triage is separate from the optional /api/rubrics and /api/evaluate endpoints. See the README for their request contracts.
-3. Each covered `must_address` or `must_include` earns one point. Each `must_not_include` violation deducts one. Divide the nonnegative total by the possible positive points, then average case percentages. Inspect the sentence evidence alongside the score.
+3. Each covered `must_include` earns one point. Each `must_not_include` violation deducts one. Divide the nonnegative total by the possible positive points, then average case percentages. Inspect the sentence evidence alongside the score.
 4. [metrics.py](../metrics.py) applies [thresholds.json](../evaluation/thresholds.json). [export_review.py](../export_review.py) builds [web/judgments.json](../web/judgments.json) from the V5 records. The inbox reads [web/cases.json](../web/cases.json) and [web/results.json](../web/results.json).
 
 ### Reproduce or refresh

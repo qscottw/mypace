@@ -137,11 +137,15 @@ uv run python metrics.py evaluation/sol-v5
 uv run python metrics.py evaluation/astra-v5
 ```
 
-The active [V5 dataset](data/cases.json) and [global rules](data/system-constraints.json)
+The active [dataset](data/cases.json) and [global rules](data/system-constraints.json)
 are frozen by normalized SHA-256. The harness selects the reference version recorded
-in each run. The original baseline uses data/cases.v3.json and
+in each run. [Archived V5](data/cases.v5.json) retains the original check IDs for replay.
+The active rubric uses **Must include** for requests and facts and **Must not include** for violations.
+A summary reports the question. A reply addresses it within the available evidence.
+
+The original baseline uses data/cases.v3.json and
 evaluation/evidence-v4 uses data/cases.v4.json. Run `uv run python judge_checks.py`
-for nine live controls (replaces evaluation/judge-checks-v5.json).
+for nine live controls (writes evaluation/judge-checks.json).
 
 For V5 each criterion was written directly from the email subject and body. The
 historical V4 proposal generator in annotate.py is excluded from V5 annotation.
