@@ -53,7 +53,8 @@ function displayView(next) {
     if (!rows.length) continue
     const section = add(panel, 'section', '')
     section.className = 'card rubric'
-    add(section, 'h3', title)
+    const heading = view === 'summary' && key === 'must_address' ? 'Requests to capture' : title
+    add(section, 'h3', heading)
     for (const check of rows) {
       const negative = key === 'must_not_include'
       const problem = negative === Boolean(check.quote)

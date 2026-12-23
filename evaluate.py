@@ -89,14 +89,15 @@ def invalid_quotes(evidence, result):
             if quote and (not quote.strip() or quote not in result[PARTS[key.split(".")[0]]])]
 
 
-async def judge_part(client, case, result, part, items, *, max_attempts=4, url=URL, model=JUDGE):
+async def judge_part(client, case, result, part, items, *, max_attempts=4, url=URL, model=JUDGE,
+                     prompt=PROMPT):
     sentences = dict(enumerate(segments(result[PARTS[part]]), 1))
     required = {k: v for k, v in items.items() if k.startswith(part + ".")}
     payload = dict(subject=case["subject"], email=case["generated_text"],
                    task=part, checks=required, candidate=sentences)
     body = dict(model=model, **options(model),
                 response_format={"type": "json_object"}, max_tokens=1200,
-                messages=[dict(role="system", content=PROMPT),
+                messages=[dict(role="system", content=prompt),
                           dict(role="user", content=json.dumps(payload, ensure_ascii=False))])
     attempts = []
     evidence = {}

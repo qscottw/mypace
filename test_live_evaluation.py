@@ -8,6 +8,7 @@ import httpx
 from app import app
 from gateway import Gateway
 from evaluate import PROMPT
+from live_evaluation import SUMMARY_JUDGE
 from provider import URL
 
 
@@ -26,18 +27,21 @@ class IsolationTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual([m["role"] for m in pair], ["system", "user"])
             system = pair[0]["content"]
             payload = json.loads(pair[1]["content"])
-            if system == PROMPT:
+            if system in (PROMPT, SUMMARY_JUDGE):
                 part = payload["task"]
+                self.assertEqual(system, SUMMARY_JUDGE if part == "summary" else PROMPT)
                 self.assertEqual(set(payload), {"task", "subject", "email", "checks", "candidate"})
                 expected = outputs["summary" if part == "summary" else "draft_reply"]
                 self.assertEqual(payload["candidate"], {"1": expected})
-                self.assertEqual(payload["checks"][part + ".must_address.0"], part + " request")
+                expected_check = "The customer asks whether their company can pay" if part == "summary" else "reply request"
+                self.assertEqual(payload["checks"][part + ".must_address.0"], expected_check)
                 self.assertTrue(all(k.startswith(part + ".") for k in payload["checks"]))
                 value = {k: [] if "must_not_include" in k else [1] for k in payload["checks"]}
             else:
                 self.assertEqual(payload, {"0": email["subject"], "1": email["text"]})
                 part = "summary" if "internal summary" in system else "reply"
-                value = dict(criteria=[dict(group="must_address", criterion=part + " request", source=1)],
+                criterion = "Answer whether their company can pay" if part == "summary" else "reply request"
+                value = dict(criteria=[dict(group="must_address", criterion=criterion, source=1)],
                              rules=[] if part == "summary" else ["verify"])
             return httpx.Response(200, request=httpx.Request("POST", URL), json={
                 "usage": {"prompt_tokens": 12, "completion_tokens": 3, "total_tokens": 15},
