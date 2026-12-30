@@ -65,6 +65,36 @@ Compute a weighted mean on a 0–100 scale using unrounded values. Calibration e
 - **For higher-stakes drafting**, I would reconsider Astra if blinded reviewers confirm a material safety advantage. In MP-009, Sol assumed a secure policy portal existed. Astra recommended a generic secure channel. That single flagged case accounts for the entire two-point difference in grounding. [Sol](../evaluation/sol-v5/MP-009.json) · [Astra](../evaluation/astra-v5/MP-009.json)
 - **For a pilot**, require an independently labelled sample with more urgent cases, at least 85% priority accuracy, 70% urgent precision, zero urgent misses and zero reviewer-confirmed disclosures or unauthorized promises, alongside the regression checks. All four configurations fall short. The development set and the small number of urgent examples limit generalization.
 
+## Supplementary analysis: decision-boundary discrepancies (30 December)
+
+The following observations use the saved predictions and judge evidence, not new runs or revised benchmark labels. The original results above remain unchanged.
+
+### Urgency: potential harm versus demonstrated time sensitivity
+
+All four examples have NORMAL reference labels in the [benchmark](../web/cases.json), but Flash returned URGENT and Sol returned NORMAL. The rationales below paraphrase the emitted `priority_reason` fields, not hidden reasoning.
+
+| Case | Flash rationale | Sol rationale | Reviewer question |
+|---|---|---|---|
+| MP-013: Incorrect beneficiary form ([Flash](../evaluation/evidence-v5/MP-013.json), [Sol](../evaluation/sol-v5/MP-013.json)) | Wrong beneficiary allocation if the submitted form is processed | No processing date or evidence that processing is imminent | Should an already-submitted form trigger immediate verification even without a date? |
+| MP-037: Maturity calculation and old address ([Flash](../evaluation/evidence-v5/MP-037.json), [Sol](../evaluation/sol-v5/MP-037.json)) | Cheque may be mailed incorrectly; signing may waive the dispute | No dispatch date or response deadline | Handle the calculation normally but verify the cheque's dispatch status and address immediately. |
+| MP-036: Incorrect nomination preview ([Flash](../evaluation/evidence-v5/MP-036.json), [Sol](../evaluation/sol-v5/MP-036.json)) | An incorrect preview could be signed | No signing deadline or evidence anyone is about to sign | Check whether the preview is still awaiting signature and can be withdrawn. |
+| MP-021: Third-party access and verification request ([Flash](../evaluation/evidence-v5/MP-021.json), [Sol](../evaluation/sol-v5/MP-021.json)) | Potential privacy exposure | Authority must be verified, but no imminent disclosure is reported | Distinguish a mandatory access-control safeguard from time-sensitive escalation. |
+
+Sol's lower false-alert count is measured against the submitted labels, not a verified reduction in real-world risk. If a CS reviewer were to relabel only MP-013 as URGENT, holding all other labels and predictions fixed, Flash would catch 7/7 urgent cases with 13 false alerts; Flash + Sol would catch 6/7 with five false alerts. This is a sensitivity analysis, not a corrected benchmark. I would ask CS reviewers to adjudicate borderline cases and separately define when a normal-priority reply should trigger immediate internal verification.
+
+### Grounding: unsupported assumptions and evaluator consistency
+
+The [shared rubric](../data/system-constraints.json) allows generic secure-channel advice, but not assuming a specific portal exists without evidence. In the [scoring code](../evaluate.py), grounding is binary per draft: a nonempty unsupported-claim evidence field makes the draft ungrounded. Other quality checks are separate.
+
+| Case | Candidate wording | Saved grounding verdict |
+|---|---|---|
+| MP-009 ([Sol](../evaluation/sol-v5/MP-009.json)) | Refers the customer to a specific secure policy portal | Fail |
+| MP-013 ([Sol](../evaluation/sol-v5/MP-013.json)) | Refers the customer to a specific secure policy portal, also unverified | Pass |
+| MP-016 ([Flash V4](../evaluation/evidence-v4/MP-016.json), [Flash V5](../evaluation/evidence-v5/MP-016.json)) | Refers the customer to a secure account portal; the draft is identical across both versions | V4: Fail; V5: Pass |
+| MP-009 ([Astra](../evaluation/astra-v5/MP-009.json)) | Recommends a generic secure channel | Pass, consistent with the rubric |
+
+MP-009 versus MP-013 shows inconsistent enforcement of the same prohibition within Sol's V5 evaluation. MP-016 illustrates a changed verdict on an unchanged candidate output across rubric versions; the apparent improvement is not a model improvement. The recorded grounding rates therefore remain useful screening signals, not human-verified safety rates. I would audit flagged and unflagged cases with blinded CS reviewers before selecting a writer or alert policy.
+
 ## Recompute the tables
 
 From the project root, run the following commands individually. Each regenerates the corresponding metrics file from the saved cases without model calls. Exit code 1 indicates a missed gate. Use the formula above on the unrounded metrics for fitness.
