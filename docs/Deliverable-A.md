@@ -19,6 +19,42 @@ They never reach the candidate or judge. The candidate sees only subject, sender
 receiver and text. The judge sees the subject, text, two candidate outputs and checks.
 The harness verifies the dataset hash before scoring.
 
+### Dataset provenance: story and style
+
+The 50 evaluation emails are synthetic, not production customer correspondence. I separated the business scenario (the story) from the way a customer might express it (the style). The source breakdown below is counted from the [annotated cases](../data/cases.json).
+
+| Reference source | Cases | Role in generating stories | Example |
+|---|---:|---|---|
+| [Galileo Agent Leaderboard v2, Insurance split](https://huggingface.co/datasets/galileo-ai/agent-leaderboard-v2/viewer/adaptive_tool_use/insurance) | 28 | Synthetic first-person insurance enquiries and multi-intent servicing scenarios, such as beneficiary changes, premiums, claims and addresses | [MP-001](https://huggingface.co/datasets/galileo-ai/agent-leaderboard-v2/viewer/adaptive_tool_use/insurance?row=81): temporary mailing address for a touring customer |
+| Hong Kong Insurance Complaints Bureau (ICB), published cases | 11 | Real dispute patterns, including medical claims, critical illness definitions and benefit limits | [MP-016](https://www.icb.org.hk/files1/2024-2025-Case11-E.pdf): a second course of laser treatment was declined |
+| UK Financial Ombudsman Service (FOS), published decisions | 11 | Complex life insurance servicing and sales disputes, including lapse, maturity, missed notices and misleading cover | [MP-004](https://www.financial-ombudsman.org.uk/decision/DRN-4139962.pdf): a dispute about the life cover sold to a couple |
+
+**Story:** Extract a short plot and adapt it into a new customer situation. ICB and FOS documents are adjudicator accounts, not original customer emails. Galileo is itself synthetic. The adapted cases introduce fresh circumstances, separate requests, missing information, timing constraints and negative cases. The source decision does not establish the correct response or the actual terms of a MyPace policy.
+
+**Style:** Write from the customer's first-person perspective, rather than reproducing an ombudsman's description. Vary length, fluency, formality, shorthand, mixed-language fragments and the amount of historical context. The frozen emails range from 6 to 418 words (median 75): MP-009 is a terse question about company payment of a personal premium; MP-014 begins with a Spanish greeting and a short payment question; MP-037 and MP-040 are detailed, chronological disputes. No separate external email-style corpus is recorded in the repository. The [saved robustness-generation request](../evaluation/robustness-02/request.json) explicitly illustrates this separation: select source plots, invent new circumstances and write in distinct customer voices.
+
+**Traceability:** Each case records its source ID and URL, a short source excerpt, the plot and the adaptation. The candidate and judge never receive the source excerpts or adjudication outcomes. Labels and assessment criteria are derived from the generated email, not the source decision. This is a development benchmark; an independently collected and labelled sample of real enquiries is still needed to validate production performance.
+
+### Metric definitions and evaluated configuration
+
+Deliverable A evaluates the **Flash-only candidate pipeline** with **DeepSeek V4 Pro as the offline judge**. Five independent DeepSeek V4 Flash Yes/No calls produce the intent labels and token probabilities; a sixth Flash call produces priority, summary and draft reply. Pro assesses the written outputs against the rubric, but does not produce the candidate answers. V3 is the historical evaluation of those saved predictions; V5 rejudges the same candidate outputs using revised email-evidence criteria and separate summary and reply judge calls. [Deliverable B](Deliverable-B.md) compares other candidate configurations, including Flash + Sol and Flash + Astra.
+
+| Metric | How it is measured | Unit or denominator |
+|---|---|---|
+| Exact label-set accuracy | All predicted intent labels must match the reference set; no extra or missing labels | Correct emails / 50 |
+| Micro F1 | Pool TP, FP and FN over all five binary intents; compute 2TP / (2TP + FP + FN) | 250 possible email-intent decisions |
+| Macro F1 | Compute F1 separately for each intent and average the five scores equally | Five intent classes |
+| Priority accuracy | Match the reference priority tier (URGENT, NORMAL or LOW) exactly | Correct emails / 50 |
+| Urgent recall / precision | Recall = correct urgent alerts / reference urgent cases; precision = correct urgent alerts / predicted urgent alerts | 6 reference urgent cases; Flash predicted 20 alerts |
+| Summary / draft quality | Judge identifies covered positive criteria and violated prohibitions separately; score = 100 x max(0, hits - violations) / positive criteria, then average per-email scores | 50 individual output scores for each task |
+| Draft grounding | Binary per draft: no unsupported claim flagged by the judge = grounded | Grounded drafts / 50; not a human-verified safety rate |
+| Expected calibration error (ECE) | Bin emitted Yes/No token confidence; average absolute confidence-accuracy gaps weighted by bin sample size | 250 binary intent decisions; percentage points |
+| Brier score | Mean squared error between P(Yes) and the reference binary label | 245 available P(Yes) estimates in the saved Flash run |
+| Median / p95 latency | Sort saved per-email triage durations; report the median and nearest-rank 95th percentile | 50 end-to-end candidate invocations; excludes offline judging |
+| Mean cost | Sum estimated input/output/cache token charges across the six candidate calls and average over emails | CNY/email; excludes offline judges and discarded attempts |
+
+The metrics evaluate different properties: label matching and priority use deterministic reference comparisons; writing quality and grounding depend on judge evidence; calibration checks token confidence; latency and cost measure operational constraints. See [metrics.py](../metrics.py) and [evaluate.py](../evaluate.py) for the calculation code and the exact saved results below.
+
 ## Task-quality metrics
 
 ### Classification and priority
